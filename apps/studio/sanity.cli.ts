@@ -1,9 +1,10 @@
 import {defineCliConfig} from 'sanity/cli'
+import {dataset, projectId} from './env'
 
 export default defineCliConfig({
   api: {
-    projectId: 'vsl27jc5',
-    dataset: 'development'
+    projectId,
+    dataset,
   },
   deployment: {
     /**
