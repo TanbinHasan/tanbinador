@@ -1,6 +1,6 @@
 import { CubeIcon } from "@sanity/icons/Cube";
 import { defineField, defineType } from "sanity";
-import { ProjectSlugInput } from "./components/project-slug-input";
+import { ProjectSlugInput } from "../../../components/project-slug-input";
 import {
   publishedSlugField,
   readPublishedSlug,
