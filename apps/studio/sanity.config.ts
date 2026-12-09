@@ -4,6 +4,7 @@ import { visionTool } from "@sanity/vision";
 import { dataset, projectId } from "./env";
 import { schemaTypes } from "./schema-types";
 import { hideActionsOnSingletons, SINGLETONS } from "./singletons";
+import { structure } from "./structure";
 
 export default defineConfig({
   name: "default",
@@ -12,7 +13,7 @@ export default defineConfig({
   projectId,
   dataset,
 
-  plugins: [structureTool(), visionTool()],
+  plugins: [structureTool({ structure }), visionTool()],
 
   schema: {
     types: schemaTypes,

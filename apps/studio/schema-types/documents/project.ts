@@ -1,5 +1,9 @@
 import { CubeIcon } from "@sanity/icons/Cube";
 import {
+  orderRankField,
+  orderRankOrdering,
+} from "@sanity/orderable-document-list";
+import {
   defineArrayMember,
   defineField,
   defineType,
@@ -20,6 +24,8 @@ import {
 } from "../shared/constants";
 import { dateRangeFields } from "../shared/date-range";
 import { tagListField } from "../shared/tag-list";
+
+const PROJECT_TYPE = "project";
 
 const GROUP = {
   identity: "identity",
@@ -57,10 +63,11 @@ function caseStudySection({
 }
 
 export const project = defineType({
-  name: "project",
+  name: PROJECT_TYPE,
   title: "Project",
   type: "document",
   icon: CubeIcon,
+  orderings: [orderRankOrdering],
   groups: [
     { name: GROUP.identity, title: "Identity", default: true },
     { name: GROUP.context, title: "Context" },
@@ -190,6 +197,7 @@ export const project = defineType({
       description:
         "Optional. Falls back to title, summary, and cover image (then site default).",
     }),
+    orderRankField({ type: PROJECT_TYPE, newItemPosition: "before" }),
   ],
   preview: {
     select: { title: "title", subtitle: "summary", media: "coverImage" },
