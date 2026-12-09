@@ -4,6 +4,7 @@ import { defineArrayMember, defineField, defineType } from "sanity";
 import { educationEntry } from "../objects/education-entry";
 import { experienceEntry } from "../objects/experience-entry";
 import { link } from "../objects/link";
+import { researchEntry } from "../objects/research-entry";
 import { skillGroup } from "../objects/skill-group";
 import { HTTPS_ONLY } from "../shared/https-url";
 
@@ -15,6 +16,7 @@ const GROUP = {
   experience: "experience",
   education: "education",
   skills: "skills",
+  research: "research",
 } as const;
 
 export const profile = defineType({
@@ -27,6 +29,7 @@ export const profile = defineType({
     { name: GROUP.experience, title: "Experience" },
     { name: GROUP.education, title: "Education" },
     { name: GROUP.skills, title: "Skills" },
+    { name: GROUP.research, title: "Research" },
   ],
   fields: [
     defineField({
@@ -123,6 +126,12 @@ export const profile = defineType({
       type: "array",
       group: GROUP.skills,
       of: [defineArrayMember({ type: skillGroup.name })],
+    }),
+    defineField({
+      name: GROUP.research,
+      type: "array",
+      group: GROUP.research,
+      of: [defineArrayMember({ type: researchEntry.name })],
     }),
   ],
   preview: {
