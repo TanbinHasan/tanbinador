@@ -19,7 +19,7 @@ export const profile = defineType({
     defineField({
       name: "role",
       type: "string",
-      description: "Headline, e.g. “AI Engineer · Backend & Cloud”.",
+      description: "Headline, e.g. AI Engineer, Backend & Cloud.",
       validation: (rule) => rule.required().max(ROLE_MAX_LENGTH),
     }),
     defineField({
@@ -77,7 +77,7 @@ export const profile = defineType({
     }),
     defineField({
       name: "resumeFile",
-      title: "Résumé (PDF)",
+      title: "Resume (PDF)",
       type: "file",
       options: { accept: "application/pdf" },
     }),
