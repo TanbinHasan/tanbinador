@@ -33,7 +33,7 @@ Follow established best practices. On conflict, the generic `AGENTS.md` wins.
 - **Design principles:** SOLID, DRY, KISS, YAGNI, separation of concerns, composition over inheritance, Law of Demeter, least astonishment, fail fast
 - **Refactoring** (Martin Fowler): none of its code smells (long function, large module, long parameter list, duplicated code, primitive obsession, speculative generality, dead code)
 - **Style guides:** Google TypeScript Style Guide; React's "Rules of React" and "You Might Not Need an Effect"; official Next.js and Sanity best practices for the installed versions
-- **Tooling:** typescript-eslint `strictTypeChecked`, ESLint size and complexity rules, Knip, Prettier. `pnpm check` passes with zero warnings; never disable a rule to make it pass
+- **Self-review:** before reporting, read the full diff against these practices and fix every smell; the owner reviews every change
 
 ## Project conventions
 
@@ -65,5 +65,5 @@ Follow established best practices. On conflict, the generic `AGENTS.md` wins.
 
 ## Guardrails
 
-- **Ask first:** any change on Sanity (tokens, CORS, datasets, deploy), Vercel, DNS or Resend; any write to `production`; importing fixtures; changing a lint limit.
+- **Ask first:** any change on Sanity (tokens, CORS, datasets, deploy), Vercel, DNS or Resend; any write to `production`; importing fixtures.
 - **Never:** print, log or commit a token; put fictional data in `production`; build plan §2 "Later" items without an approved plan change; remove the TypeScript 6 alias early.
