@@ -9,6 +9,7 @@ import { imageWithAlt } from "./objects/image-with-alt";
 import { judgeProfile } from "./objects/judge-profile";
 import { link } from "./objects/link";
 import { researchEntry } from "./objects/research-entry";
+import { richText } from "./objects/rich-text";
 import { seo } from "./objects/seo";
 import { skillGroup } from "./objects/skill-group";
 import { video } from "./objects/video";
@@ -25,6 +26,7 @@ export const schemaTypes = [
   judgeProfile,
   link,
   researchEntry,
+  richText,
   seo,
   skillGroup,
   video,

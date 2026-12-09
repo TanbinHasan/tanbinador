@@ -1,0 +1,34 @@
+import { BlockContentIcon } from "@sanity/icons/BlockContent";
+import { defineArrayMember, defineType } from "sanity";
+import { linkAnnotation } from "../shared/link-annotation";
+import { imageWithAlt } from "./image-with-alt";
+
+export const richText = defineType({
+  name: "richText",
+  title: "Rich text",
+  type: "array",
+  icon: BlockContentIcon,
+  of: [
+    defineArrayMember({
+      type: "block",
+      styles: [
+        { title: "Normal", value: "normal" },
+        { title: "Heading 2", value: "h2" },
+        { title: "Heading 3", value: "h3" },
+      ],
+      lists: [
+        { title: "Bullet", value: "bullet" },
+        { title: "Numbered", value: "number" },
+      ],
+      marks: {
+        decorators: [
+          { title: "Bold", value: "strong" },
+          { title: "Italic", value: "em" },
+          { title: "Code", value: "code" },
+        ],
+        annotations: [linkAnnotation],
+      },
+    }),
+    defineArrayMember({ type: imageWithAlt.name }),
+  ],
+});

@@ -8,6 +8,7 @@ import {
 import { ProjectSlugInput } from "../../components/project-slug-input";
 import { imageWithAlt } from "../objects/image-with-alt";
 import { link } from "../objects/link";
+import { richText } from "../objects/rich-text";
 import { video } from "../objects/video";
 import { bulletListField } from "../shared/bullet-list";
 import {
@@ -24,6 +25,7 @@ const GROUP = {
   context: "context",
   caseStudy: "caseStudy",
   media: "media",
+  body: "body",
 } as const;
 
 const PROJECT_KINDS = [
@@ -62,6 +64,7 @@ export const project = defineType({
     { name: GROUP.context, title: "Context" },
     { name: GROUP.caseStudy, title: "Case study" },
     { name: GROUP.media, title: "Media" },
+    { name: GROUP.body, title: "Body" },
   ],
   fields: [
     defineField({
@@ -169,6 +172,12 @@ export const project = defineType({
         defineArrayMember({ type: video.name }),
       ],
       options: { layout: "grid" },
+    }),
+    defineField({
+      name: GROUP.body,
+      type: richText.name,
+      group: GROUP.body,
+      description: "Optional deep dive beyond the case study.",
     }),
   ],
   preview: {
