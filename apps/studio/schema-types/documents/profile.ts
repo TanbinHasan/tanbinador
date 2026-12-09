@@ -1,6 +1,7 @@
 import { LinkIcon } from "@sanity/icons/Link";
 import { UserIcon } from "@sanity/icons/User";
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { certificationEntry } from "../objects/certification-entry";
 import { educationEntry } from "../objects/education-entry";
 import { experienceEntry } from "../objects/experience-entry";
 import { link } from "../objects/link";
@@ -17,6 +18,7 @@ const GROUP = {
   education: "education",
   skills: "skills",
   research: "research",
+  certifications: "certifications",
 } as const;
 
 export const profile = defineType({
@@ -30,6 +32,7 @@ export const profile = defineType({
     { name: GROUP.education, title: "Education" },
     { name: GROUP.skills, title: "Skills" },
     { name: GROUP.research, title: "Research" },
+    { name: GROUP.certifications, title: "Certifications" },
   ],
   fields: [
     defineField({
@@ -132,6 +135,12 @@ export const profile = defineType({
       type: "array",
       group: GROUP.research,
       of: [defineArrayMember({ type: researchEntry.name })],
+    }),
+    defineField({
+      name: GROUP.certifications,
+      type: "array",
+      group: GROUP.certifications,
+      of: [defineArrayMember({ type: certificationEntry.name })],
     }),
   ],
   preview: {
