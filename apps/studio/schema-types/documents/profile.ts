@@ -1,9 +1,11 @@
 import { LinkIcon } from "@sanity/icons/Link";
 import { UserIcon } from "@sanity/icons/User";
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { achievementEntry } from "../objects/achievement-entry";
 import { certificationEntry } from "../objects/certification-entry";
 import { educationEntry } from "../objects/education-entry";
 import { experienceEntry } from "../objects/experience-entry";
+import { judgeProfile } from "../objects/judge-profile";
 import { link } from "../objects/link";
 import { researchEntry } from "../objects/research-entry";
 import { skillGroup } from "../objects/skill-group";
@@ -19,6 +21,7 @@ const GROUP = {
   skills: "skills",
   research: "research",
   certifications: "certifications",
+  competitiveProgramming: "competitiveProgramming",
 } as const;
 
 export const profile = defineType({
@@ -33,6 +36,7 @@ export const profile = defineType({
     { name: GROUP.skills, title: "Skills" },
     { name: GROUP.research, title: "Research" },
     { name: GROUP.certifications, title: "Certifications" },
+    { name: GROUP.competitiveProgramming, title: "Competitive Programming" },
   ],
   fields: [
     defineField({
@@ -141,6 +145,26 @@ export const profile = defineType({
       type: "array",
       group: GROUP.certifications,
       of: [defineArrayMember({ type: certificationEntry.name })],
+    }),
+    defineField({
+      name: "judgeProfiles",
+      title: "Online judge profiles",
+      type: "array",
+      group: GROUP.competitiveProgramming,
+      of: [defineArrayMember({ type: judgeProfile.name })],
+    }),
+    defineField({
+      name: "practiceRepos",
+      title: "Practice repositories",
+      type: "array",
+      group: GROUP.competitiveProgramming,
+      of: [defineArrayMember({ type: link.name })],
+    }),
+    defineField({
+      name: "achievements",
+      type: "array",
+      group: GROUP.competitiveProgramming,
+      of: [defineArrayMember({ type: achievementEntry.name })],
     }),
   ],
   preview: {
