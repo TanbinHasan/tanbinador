@@ -26,13 +26,6 @@
     "@types/react": "^19.2.14",
     "@typescript/native": "npm:typescript@^7.0.2",
     "eslint": "^10.8.1",
-    "prettier": "^3.5",
     "typescript": "npm:@typescript/typescript6@^6.0.2"
-  },
-  "prettier": {
-    "bracketSpacing": false,
-    "printWidth": 100,
-    "semi": false,
-    "singleQuote": true
   }
 }

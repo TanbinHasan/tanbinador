@@ -1,12 +1,12 @@
-import {defineConfig} from 'sanity'
-import {structureTool} from 'sanity/structure'
-import {visionTool} from '@sanity/vision'
-import {dataset, projectId} from './env'
-import {schemaTypes} from './schemaTypes'
+import { defineConfig } from "sanity";
+import { structureTool } from "sanity/structure";
+import { visionTool } from "@sanity/vision";
+import { dataset, projectId } from "./env";
+import { schemaTypes } from "./schemaTypes";
 
 export default defineConfig({
-  name: 'default',
-  title: 'tanbinador',
+  name: "default",
+  title: "tanbinador",
 
   projectId,
   dataset,
@@ -16,4 +16,4 @@ export default defineConfig({
   schema: {
     types: schemaTypes,
   },
-})
+});
