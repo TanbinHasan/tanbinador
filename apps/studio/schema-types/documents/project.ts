@@ -1,11 +1,11 @@
 import { CubeIcon } from "@sanity/icons/Cube";
 import { defineField, defineType } from "sanity";
-import { ProjectSlugInput } from "../../../components/project-slug-input";
+import { ProjectSlugInput } from "../../components/project-slug-input";
 import {
-  publishedSlugField,
+  PUBLISHED_SLUG_FIELD,
   readPublishedSlug,
   validatePublishedSlug,
-} from "./slug-lock";
+} from "../../features/project/slug-lock";
 
 const SUMMARY_MAX_LENGTH = 300;
 const PROJECT_SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -46,7 +46,16 @@ export const project = defineType({
       rows: 3,
       validation: (rule) => rule.required().max(SUMMARY_MAX_LENGTH),
     }),
-    publishedSlugField,
+    defineField({
+      name: PUBLISHED_SLUG_FIELD,
+      type: "object",
+      hidden: true,
+      readOnly: true,
+      fields: [
+        defineField({ name: "documentId", type: "string" }),
+        defineField({ name: "value", type: "string" }),
+      ],
+    }),
   ],
   preview: {
     select: { title: "title", subtitle: "summary" },

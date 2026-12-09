@@ -1,5 +1,5 @@
 import { getPublishedId, type SanityClient, type SanityDocument } from "sanity";
-import { PUBLICATION_TIMEOUT_MS, publishedSlugField } from "./slug-lock";
+import { PUBLICATION_TIMEOUT_MS, PUBLISHED_SLUG_FIELD } from "./slug-lock";
 
 interface ProjectPublication {
   readonly draft: SanityDocument;
@@ -22,7 +22,7 @@ export async function publishProjectWithSlugLock(
         patch: {
           ifRevisionID: draft._rev,
           set: {
-            [publishedSlugField.name]: { documentId: publishedId, value: slug },
+            [PUBLISHED_SLUG_FIELD]: { documentId: publishedId, value: slug },
           },
         },
       },

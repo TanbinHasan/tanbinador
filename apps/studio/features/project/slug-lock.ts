@@ -1,5 +1,4 @@
 import {
-  defineField,
   getPublishedId,
   type SanityDocument,
   type ValidationContext,
@@ -7,25 +6,15 @@ import {
 
 export const PUBLICATION_API_VERSION = "2025-02-19";
 export const PUBLICATION_TIMEOUT_MS = 5000;
+export const PUBLISHED_SLUG_FIELD = "publishedSlug";
 
 const LOCKED_SLUG_MESSAGE = "The slug cannot change after first publication.";
 const PUBLISHED_SLUG_QUERY = "*[_id == $id][0].slug.current";
 
-export const publishedSlugField = defineField({
-  name: "publishedSlug",
-  type: "object",
-  hidden: true,
-  readOnly: true,
-  fields: [
-    defineField({ name: "documentId", type: "string" }),
-    defineField({ name: "value", type: "string" }),
-  ],
-});
-
 export function readPublishedSlug(
   document: SanityDocument,
 ): string | undefined {
-  const record = document[publishedSlugField.name];
+  const record = document[PUBLISHED_SLUG_FIELD];
   if (
     typeof record === "object" &&
     record !== null &&

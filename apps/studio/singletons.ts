@@ -1,5 +1,5 @@
 import type { DocumentActionComponent, DocumentActionsContext } from "sanity";
-import { profile } from "./schema-types/documents/profile/profile";
+import { profile } from "./schema-types/documents/profile";
 import { siteSettings } from "./schema-types/documents/site-settings";
 
 export const SINGLETONS = [profile.name, siteSettings.name];

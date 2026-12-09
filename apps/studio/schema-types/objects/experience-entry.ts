@@ -1,7 +1,7 @@
 import { CaseIcon } from "@sanity/icons/Case";
 import { defineArrayMember, defineField, defineType } from "sanity";
-import { dateRangeFields, formatYearRange } from "../../../shared/date-range";
-import { joinSubtitle } from "../../../shared/subtitle";
+import { dateRangeFields, formatYearRange } from "../shared/date-range";
+import { joinSubtitle } from "../shared/subtitle";
 
 const MAX_HIGHLIGHTS = 5;
 

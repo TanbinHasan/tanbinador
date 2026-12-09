@@ -1,8 +1,8 @@
 import { DocumentTextIcon } from "@sanity/icons/DocumentText";
 import { defineField, defineType } from "sanity";
-import { dateRangeFields, formatYearRange } from "../../../shared/date-range";
-import { HTTPS_ONLY } from "../../../shared/https-url";
-import { joinSubtitle } from "../../../shared/subtitle";
+import { dateRangeFields, formatYearRange } from "../shared/date-range";
+import { HTTPS_ONLY } from "../shared/https-url";
+import { joinSubtitle } from "../shared/subtitle";
 
 const SUMMARY_MAX_LENGTH = 300;
 

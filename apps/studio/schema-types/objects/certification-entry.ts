@@ -1,7 +1,7 @@
 import { CheckmarkCircleIcon } from "@sanity/icons/CheckmarkCircle";
 import { defineField, defineType } from "sanity";
-import { HTTPS_ONLY } from "../../../shared/https-url";
-import { joinSubtitle } from "../../../shared/subtitle";
+import { HTTPS_ONLY } from "../shared/https-url";
+import { joinSubtitle } from "../shared/subtitle";
 
 interface CertificationEntryPreview {
   title?: string;

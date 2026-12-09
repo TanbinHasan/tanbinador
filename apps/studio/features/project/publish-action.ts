@@ -7,20 +7,13 @@ import {
   type DocumentActionComponent,
   type DocumentActionDescription,
   type DocumentActionProps,
-  type DocumentActionsContext,
 } from "sanity";
 import { PUBLICATION_API_VERSION, readPublishedSlug } from "./slug-lock";
-import { project } from "./project";
 import { publishProjectWithSlugLock } from "./publish-project";
 
 export function projectDocumentActions(
   actions: DocumentActionComponent[],
-  { schemaType }: DocumentActionsContext,
 ): DocumentActionComponent[] {
-  if (schemaType !== project.name) {
-    return actions;
-  }
-
   return actions.map((action) =>
     action.action === "publish" ? withProjectSlugLock(action) : action,
   );

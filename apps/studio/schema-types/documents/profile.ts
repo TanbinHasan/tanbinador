@@ -1,15 +1,15 @@
 import { LinkIcon } from "@sanity/icons/Link";
 import { UserIcon } from "@sanity/icons/User";
 import { defineArrayMember, defineField, defineType } from "sanity";
-import { link } from "../../objects/link";
-import { HTTPS_ONLY } from "../../shared/https-url";
-import { achievementEntry } from "./objects/achievement-entry";
-import { certificationEntry } from "./objects/certification-entry";
-import { educationEntry } from "./objects/education-entry";
-import { experienceEntry } from "./objects/experience-entry";
-import { judgeProfile } from "./objects/judge-profile";
-import { researchEntry } from "./objects/research-entry";
-import { skillGroup } from "./objects/skill-group";
+import { achievementEntry } from "../objects/achievement-entry";
+import { certificationEntry } from "../objects/certification-entry";
+import { educationEntry } from "../objects/education-entry";
+import { experienceEntry } from "../objects/experience-entry";
+import { judgeProfile } from "../objects/judge-profile";
+import { link } from "../objects/link";
+import { researchEntry } from "../objects/research-entry";
+import { skillGroup } from "../objects/skill-group";
+import { HTTPS_ONLY } from "../shared/https-url";
 
 const ROLE_MAX_LENGTH = 60;
 const STATEMENT_MAX_LENGTH = 160;
