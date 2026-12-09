@@ -2,7 +2,7 @@ import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
 import { visionTool } from "@sanity/vision";
 import { dataset, projectId } from "./env";
-import { schemaTypes } from "./schemaTypes";
+import { schemaTypes } from "./schema-types";
 
 export default defineConfig({
   name: "default",
