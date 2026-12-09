@@ -3,7 +3,7 @@ import { structureTool } from "sanity/structure";
 import { visionTool } from "@sanity/vision";
 import { dataset, projectId } from "./env";
 import { schemaTypes } from "./schema-types";
-import { hideActionsOnSingletons, SINGLETONS } from "./singletons";
+import { hideDeleteOnSingletons, SINGLETONS } from "./singletons";
 import { structure } from "./structure";
 
 export default defineConfig({
@@ -21,6 +21,6 @@ export default defineConfig({
 
   document: {
     singletons: SINGLETONS,
-    actions: hideActionsOnSingletons,
+    actions: hideDeleteOnSingletons,
   },
 });

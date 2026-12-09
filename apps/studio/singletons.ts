@@ -4,18 +4,14 @@ import { siteSettings } from "./schema-types/documents/site-settings";
 
 export const SINGLETONS = [profile.name, siteSettings.name];
 
-const ACTIONS_HIDDEN_ON_SINGLETONS = new Set<DocumentActionComponent["action"]>(
-  ["duplicate", "delete"],
-);
+const DELETE_ACTION: DocumentActionComponent["action"] = "delete";
 
-export function hideActionsOnSingletons(
+export function hideDeleteOnSingletons(
   actions: DocumentActionComponent[],
   context: DocumentActionsContext,
 ): DocumentActionComponent[] {
   if (context.singleton === undefined) {
     return actions;
   }
-  return actions.filter(
-    ({ action }) => !ACTIONS_HIDDEN_ON_SINGLETONS.has(action),
-  );
+  return actions.filter(({ action }) => action !== DELETE_ACTION);
 }
