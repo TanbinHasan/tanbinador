@@ -15,6 +15,12 @@ const GROUP = {
   context: "context",
 } as const;
 
+const PROJECT_KINDS = [
+  { title: "Professional", value: "professional" },
+  { title: "Personal", value: "personal" },
+  { title: "Open source", value: "openSource" },
+];
+
 export const project = defineType({
   name: "project",
   title: "Project",
@@ -45,6 +51,13 @@ export const project = defineType({
           }
           return SLUG_FORMAT_MESSAGE;
         }),
+    }),
+    defineField({
+      name: "kind",
+      type: "string",
+      group: GROUP.identity,
+      options: { layout: "radio", list: PROJECT_KINDS },
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: "summary",
