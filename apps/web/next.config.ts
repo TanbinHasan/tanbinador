@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
+// Validates public env when `next dev` / `next build` starts (public values are inlined at build).
+import "./src/shared/lib/env";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
