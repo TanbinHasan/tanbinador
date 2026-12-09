@@ -11,6 +11,7 @@ import { link } from "./objects/link";
 import { researchEntry } from "./objects/research-entry";
 import { seo } from "./objects/seo";
 import { skillGroup } from "./objects/skill-group";
+import { video } from "./objects/video";
 
 export const schemaTypes = [
   profile,
@@ -26,4 +27,5 @@ export const schemaTypes = [
   researchEntry,
   seo,
   skillGroup,
+  video,
 ];
