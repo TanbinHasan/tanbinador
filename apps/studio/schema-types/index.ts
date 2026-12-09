@@ -1,4 +1,5 @@
 import { profile } from "./documents/profile";
+import { project } from "./documents/project/project";
 import { siteSettings } from "./documents/site-settings";
 import { achievementEntry } from "./objects/achievement-entry";
 import { certificationEntry } from "./objects/certification-entry";
@@ -13,6 +14,7 @@ import { skillGroup } from "./objects/skill-group";
 
 export const schemaTypes = [
   profile,
+  project,
   siteSettings,
   achievementEntry,
   certificationEntry,
