@@ -4,6 +4,7 @@ import { defineArrayMember, defineField, defineType } from "sanity";
 import { educationEntry } from "../objects/education-entry";
 import { experienceEntry } from "../objects/experience-entry";
 import { link } from "../objects/link";
+import { skillGroup } from "../objects/skill-group";
 
 const ROLE_MAX_LENGTH = 60;
 const STATEMENT_MAX_LENGTH = 160;
@@ -12,6 +13,7 @@ const GROUP = {
   identity: "identity",
   experience: "experience",
   education: "education",
+  skills: "skills",
 } as const;
 
 export const profile = defineType({
@@ -23,6 +25,7 @@ export const profile = defineType({
     { name: GROUP.identity, title: "Identity", default: true },
     { name: GROUP.experience, title: "Experience" },
     { name: GROUP.education, title: "Education" },
+    { name: GROUP.skills, title: "Skills" },
   ],
   fields: [
     defineField({
@@ -114,6 +117,12 @@ export const profile = defineType({
       type: "array",
       group: GROUP.education,
       of: [defineArrayMember({ type: educationEntry.name })],
+    }),
+    defineField({
+      name: "skillGroups",
+      type: "array",
+      group: GROUP.skills,
+      of: [defineArrayMember({ type: skillGroup.name })],
     }),
   ],
   preview: {
