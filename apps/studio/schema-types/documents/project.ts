@@ -9,6 +9,7 @@ import { ProjectSlugInput } from "../../components/project-slug-input";
 import { imageWithAlt } from "../objects/image-with-alt";
 import { link } from "../objects/link";
 import { richText } from "../objects/rich-text";
+import { seo } from "../objects/seo";
 import { video } from "../objects/video";
 import { bulletListField } from "../shared/bullet-list";
 import {
@@ -26,6 +27,7 @@ const GROUP = {
   caseStudy: "caseStudy",
   media: "media",
   body: "body",
+  seo: "seo",
 } as const;
 
 const PROJECT_KINDS = [
@@ -65,6 +67,7 @@ export const project = defineType({
     { name: GROUP.caseStudy, title: "Case study" },
     { name: GROUP.media, title: "Media" },
     { name: GROUP.body, title: "Body" },
+    { name: GROUP.seo, title: "SEO" },
   ],
   fields: [
     defineField({
@@ -178,6 +181,14 @@ export const project = defineType({
       type: richText.name,
       group: GROUP.body,
       description: "Optional deep dive beyond the case study.",
+    }),
+    defineField({
+      name: seo.name,
+      title: "SEO",
+      type: seo.name,
+      group: GROUP.seo,
+      description:
+        "Optional. Falls back to title, summary, and cover image (then site default).",
     }),
   ],
   preview: {
