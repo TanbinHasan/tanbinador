@@ -1,6 +1,6 @@
 import { CaseIcon } from "@sanity/icons/Case";
-import { defineArrayMember, defineField, defineType } from "sanity";
-import { MAX_BULLETS } from "../shared/constants";
+import { defineField, defineType } from "sanity";
+import { bulletListField } from "../shared/bullet-list";
 import { dateRangeFields, formatYearRange } from "../shared/date-range";
 import { joinSubtitle } from "../shared/subtitle";
 
@@ -33,17 +33,9 @@ export const experienceEntry = defineType({
       description: "e.g. London, UK (Remote).",
     }),
     ...dateRangeFields,
-    defineField({
+    bulletListField({
       name: "highlights",
-      type: "array",
       description: "Resume bullets, one achievement each.",
-      of: [
-        defineArrayMember({
-          type: "string",
-          validation: (rule) => rule.required(),
-        }),
-      ],
-      validation: (rule) => rule.required().min(1).max(MAX_BULLETS),
     }),
   ],
   preview: {

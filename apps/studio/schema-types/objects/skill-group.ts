@@ -1,5 +1,6 @@
 import { TagsIcon } from "@sanity/icons/Tags";
-import { defineArrayMember, defineField, defineType } from "sanity";
+import { defineField, defineType } from "sanity";
+import { tagListField } from "../shared/tag-list";
 
 interface SkillGroupPreview {
   label?: string;
@@ -18,13 +19,7 @@ export const skillGroup = defineType({
       description: "e.g. Languages, AI/ML, Cloud & DevOps",
       validation: (rule) => rule.required(),
     }),
-    defineField({
-      name: "skills",
-      type: "array",
-      of: [defineArrayMember({ type: "string" })],
-      options: { layout: "tags" },
-      validation: (rule) => rule.required().min(1).unique(),
-    }),
+    tagListField({ name: "skills" }),
   ],
   preview: {
     select: { label: "label", skills: "skills" },
