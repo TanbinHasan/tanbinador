@@ -49,6 +49,7 @@ Follow established best practices. On conflict, the generic `AGENTS.md` wins.
   - Images only through `src/sanity/image.tsx`
   - Stega: `stega: false` for metadata, sitemap, RSS, OG and `llms.txt`; `stegaClean()` before using a CMS string in logic
   - `<SanityLive />` and `<VisualEditing />` render only in draft mode
+- **Constants:** Studio validation limits, formats and labels live in `apps/studio/schema-types/shared/constants.ts`, grouped in blocks with a one-line comment each (exception to generic §4 Comments).
 - **Theme:** dark by default; every token in both `:root` and `.dark`; verify UI in both themes.
 - **Datasets:** `production` holds real content only; `development` holds fictional fixtures and shows a "Development data" banner.
 - **Location-independent:** paths relative to the repo root; never the folder name or an absolute home path in any file.
