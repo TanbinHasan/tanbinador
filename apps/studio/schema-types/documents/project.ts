@@ -7,6 +7,7 @@ import {
 } from "sanity";
 import { ProjectSlugInput } from "../../components/project-slug-input";
 import { imageWithAlt } from "../objects/image-with-alt";
+import { link } from "../objects/link";
 import { video } from "../objects/video";
 import { bulletListField } from "../shared/bullet-list";
 import {
@@ -105,6 +106,13 @@ export const project = defineType({
       group: GROUP.identity,
       description:
         "Shown on project cards; sharing image when SEO has none. Optional.",
+    }),
+    defineField({
+      name: "links",
+      type: "array",
+      group: GROUP.identity,
+      description: "e.g. Live site, Source code. Optional.",
+      of: [defineArrayMember({ type: link.name })],
     }),
     defineField({
       name: "role",
