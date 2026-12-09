@@ -2,6 +2,7 @@ import { profile } from "./documents/profile";
 import { project } from "./documents/project";
 import { siteSettings } from "./documents/site-settings";
 import { achievementEntry } from "./objects/achievement-entry";
+import { bulletList } from "./objects/bullet-list";
 import { certificationEntry } from "./objects/certification-entry";
 import { educationEntry } from "./objects/education-entry";
 import { experienceEntry } from "./objects/experience-entry";
@@ -12,6 +13,7 @@ import { researchEntry } from "./objects/research-entry";
 import { richText } from "./objects/rich-text";
 import { seo } from "./objects/seo";
 import { skillGroup } from "./objects/skill-group";
+import { tagList } from "./objects/tag-list";
 import { video } from "./objects/video";
 
 export const schemaTypes = [
@@ -19,6 +21,7 @@ export const schemaTypes = [
   project,
   siteSettings,
   achievementEntry,
+  bulletList,
   certificationEntry,
   educationEntry,
   experienceEntry,
@@ -29,5 +32,6 @@ export const schemaTypes = [
   richText,
   seo,
   skillGroup,
+  tagList,
   video,
 ];

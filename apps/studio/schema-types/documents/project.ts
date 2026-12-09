@@ -10,12 +10,13 @@ import {
   type FieldDefinition,
 } from "sanity";
 import { ProjectSlugInput } from "../../components/project-slug-input";
+import { bulletList } from "../objects/bullet-list";
 import { imageWithAlt } from "../objects/image-with-alt";
 import { link } from "../objects/link";
 import { richText } from "../objects/rich-text";
 import { seo } from "../objects/seo";
+import { tagList } from "../objects/tag-list";
 import { video } from "../objects/video";
-import { bulletListField } from "../shared/bullet-list";
 import {
   CASE_STUDY_SECTION_MAX_LENGTH,
   SLUG_FORMAT_MESSAGE,
@@ -23,7 +24,6 @@ import {
   SUMMARY_MAX_LENGTH,
 } from "../shared/constants";
 import { dateRangeFields } from "../shared/date-range";
-import { tagListField } from "../shared/tag-list";
 
 const PROJECT_TYPE = "project";
 
@@ -134,10 +134,11 @@ export const project = defineType({
       description: "Your role, e.g. Backend developer.",
       validation: (rule) => rule.required(),
     }),
-    bulletListField({
+    defineField({
       name: "responsibilities",
-      description: "What you owned, one item each.",
+      type: bulletList.name,
       group: GROUP.context,
+      description: "What you owned, one item each.",
     }),
     defineField({
       name: "collaborators",
@@ -148,10 +149,11 @@ export const project = defineType({
       validation: (rule) => rule.required(),
     }),
     ...dateRangeFields({ group: GROUP.context }),
-    tagListField({
+    defineField({
       name: "stack",
-      description: "Technologies used, e.g. NestJS, PostgreSQL, AWS.",
+      type: tagList.name,
       group: GROUP.context,
+      description: "Technologies used, e.g. NestJS, PostgreSQL, AWS.",
     }),
     caseStudySection({
       name: "problem",

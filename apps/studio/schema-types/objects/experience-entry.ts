@@ -1,8 +1,8 @@
 import { CaseIcon } from "@sanity/icons/Case";
 import { defineField, defineType } from "sanity";
-import { bulletListField } from "../shared/bullet-list";
 import { dateRangeFields, formatYearRange } from "../shared/date-range";
 import { joinSubtitle } from "../shared/subtitle";
+import { bulletList } from "./bullet-list";
 
 interface ExperienceEntryPreview {
   role?: string;
@@ -33,8 +33,9 @@ export const experienceEntry = defineType({
       description: "e.g. London, UK (Remote).",
     }),
     ...dateRangeFields(),
-    bulletListField({
+    defineField({
       name: "highlights",
+      type: bulletList.name,
       description: "Resume bullets, one achievement each.",
     }),
   ],
