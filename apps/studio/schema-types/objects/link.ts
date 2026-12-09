@@ -1,6 +1,6 @@
 import { LinkIcon } from "@sanity/icons/Link";
 import { defineField, defineType } from "sanity";
-import { HTTPS_ONLY } from "../shared/https-url";
+import { HTTPS_ONLY } from "../shared/constants";
 
 export const link = defineType({
   name: "link",

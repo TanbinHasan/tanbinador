@@ -9,10 +9,11 @@ import { judgeProfile } from "../objects/judge-profile";
 import { link } from "../objects/link";
 import { researchEntry } from "../objects/research-entry";
 import { skillGroup } from "../objects/skill-group";
-import { HTTPS_ONLY } from "../shared/https-url";
-
-const ROLE_MAX_LENGTH = 60;
-const STATEMENT_MAX_LENGTH = 160;
+import {
+  HTTPS_ONLY,
+  ROLE_MAX_LENGTH,
+  STATEMENT_MAX_LENGTH,
+} from "../shared/constants";
 
 const GROUP = {
   identity: "identity",

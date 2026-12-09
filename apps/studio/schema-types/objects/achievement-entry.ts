@@ -1,6 +1,6 @@
 import { StarIcon } from "@sanity/icons/Star";
 import { defineField, defineType } from "sanity";
-import { HTTPS_ONLY } from "../shared/https-url";
+import { HTTPS_ONLY } from "../shared/constants";
 import { joinSubtitle } from "../shared/subtitle";
 
 interface AchievementEntryPreview {

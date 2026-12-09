@@ -1,9 +1,8 @@
 import { CaseIcon } from "@sanity/icons/Case";
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { MAX_BULLETS } from "../shared/constants";
 import { dateRangeFields, formatYearRange } from "../shared/date-range";
 import { joinSubtitle } from "../shared/subtitle";
-
-const MAX_HIGHLIGHTS = 5;
 
 interface ExperienceEntryPreview {
   role?: string;
@@ -44,7 +43,7 @@ export const experienceEntry = defineType({
           validation: (rule) => rule.required(),
         }),
       ],
-      validation: (rule) => rule.required().min(1).max(MAX_HIGHLIGHTS),
+      validation: (rule) => rule.required().min(1).max(MAX_BULLETS),
     }),
   ],
   preview: {

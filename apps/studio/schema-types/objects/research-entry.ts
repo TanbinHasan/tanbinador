@@ -1,10 +1,8 @@
 import { DocumentTextIcon } from "@sanity/icons/DocumentText";
 import { defineField, defineType } from "sanity";
 import { dateRangeFields, formatYearRange } from "../shared/date-range";
-import { HTTPS_ONLY } from "../shared/https-url";
+import { HTTPS_ONLY, SUMMARY_MAX_LENGTH } from "../shared/constants";
 import { joinSubtitle } from "../shared/subtitle";
-
-const SUMMARY_MAX_LENGTH = 300;
 
 const RESEARCH_KINDS = [
   { title: "Thesis", value: "thesis" },

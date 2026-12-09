@@ -1,9 +1,10 @@
 import { SearchIcon } from "@sanity/icons/Search";
 import { defineField, defineType } from "sanity";
+import {
+  SEO_DESCRIPTION_MAX_LENGTH,
+  SEO_TITLE_MAX_LENGTH,
+} from "../shared/constants";
 import { imageWithAlt } from "./image-with-alt";
-
-const RECOMMENDED_TITLE_LENGTH = 60;
-const RECOMMENDED_DESCRIPTION_LENGTH = 160;
 
 export const seo = defineType({
   name: "seo",
@@ -14,13 +15,13 @@ export const seo = defineType({
     defineField({
       name: "title",
       type: "string",
-      validation: (rule) => rule.max(RECOMMENDED_TITLE_LENGTH).warning(),
+      validation: (rule) => rule.max(SEO_TITLE_MAX_LENGTH).warning(),
     }),
     defineField({
       name: "description",
       type: "text",
       rows: 3,
-      validation: (rule) => rule.max(RECOMMENDED_DESCRIPTION_LENGTH).warning(),
+      validation: (rule) => rule.max(SEO_DESCRIPTION_MAX_LENGTH).warning(),
     }),
     defineField({
       name: "image",

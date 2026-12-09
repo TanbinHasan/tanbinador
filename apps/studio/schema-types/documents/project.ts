@@ -1,11 +1,11 @@
 import { CubeIcon } from "@sanity/icons/Cube";
 import { defineField, defineType } from "sanity";
 import { ProjectSlugInput } from "../../components/project-slug-input";
-
-const SUMMARY_MAX_LENGTH = 300;
-const PROJECT_SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const SLUG_FORMAT_MESSAGE =
-  "Use lowercase letters, digits, and single hyphens.";
+import {
+  SLUG_FORMAT_MESSAGE,
+  SLUG_PATTERN,
+  SUMMARY_MAX_LENGTH,
+} from "../shared/constants";
 
 export const project = defineType({
   name: "project",
@@ -26,7 +26,7 @@ export const project = defineType({
       components: { input: ProjectSlugInput },
       validation: (rule) =>
         rule.required().custom((value) => {
-          if (!value?.current || PROJECT_SLUG_PATTERN.test(value.current)) {
+          if (!value?.current || SLUG_PATTERN.test(value.current)) {
             return true;
           }
           return SLUG_FORMAT_MESSAGE;

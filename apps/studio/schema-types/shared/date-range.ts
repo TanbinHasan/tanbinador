@@ -1,6 +1,5 @@
 import { defineField } from "sanity";
-
-const ONGOING_LABEL = "Present";
+import { ONGOING_LABEL } from "./constants";
 
 export const dateRangeFields = [
   defineField({
