@@ -1,21 +1,27 @@
 import { profile } from "./documents/profile";
+import { siteSettings } from "./documents/site-settings";
 import { achievementEntry } from "./objects/achievement-entry";
 import { certificationEntry } from "./objects/certification-entry";
 import { educationEntry } from "./objects/education-entry";
 import { experienceEntry } from "./objects/experience-entry";
+import { imageWithAlt } from "./objects/image-with-alt";
 import { judgeProfile } from "./objects/judge-profile";
 import { link } from "./objects/link";
 import { researchEntry } from "./objects/research-entry";
+import { seo } from "./objects/seo";
 import { skillGroup } from "./objects/skill-group";
 
 export const schemaTypes = [
   profile,
+  siteSettings,
   achievementEntry,
   certificationEntry,
   educationEntry,
   experienceEntry,
+  imageWithAlt,
   judgeProfile,
   link,
   researchEntry,
+  seo,
   skillGroup,
 ];

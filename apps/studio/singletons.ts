@@ -1,7 +1,8 @@
 import type { DocumentActionComponent, DocumentActionsContext } from "sanity";
 import { profile } from "./schema-types/documents/profile";
+import { siteSettings } from "./schema-types/documents/site-settings";
 
-export const SINGLETONS = [profile.name];
+export const SINGLETONS = [profile.name, siteSettings.name];
 
 const ACTIONS_HIDDEN_ON_SINGLETONS = new Set<DocumentActionComponent["action"]>(
   ["duplicate", "delete"],
