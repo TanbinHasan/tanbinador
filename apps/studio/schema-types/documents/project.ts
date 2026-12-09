@@ -1,7 +1,13 @@
 import { CubeIcon } from "@sanity/icons/Cube";
-import { defineField, defineType, type FieldDefinition } from "sanity";
+import {
+  defineArrayMember,
+  defineField,
+  defineType,
+  type FieldDefinition,
+} from "sanity";
 import { ProjectSlugInput } from "../../components/project-slug-input";
 import { imageWithAlt } from "../objects/image-with-alt";
+import { video } from "../objects/video";
 import { bulletListField } from "../shared/bullet-list";
 import {
   CASE_STUDY_SECTION_MAX_LENGTH,
@@ -16,6 +22,7 @@ const GROUP = {
   identity: "identity",
   context: "context",
   caseStudy: "caseStudy",
+  media: "media",
 } as const;
 
 const PROJECT_KINDS = [
@@ -53,6 +60,7 @@ export const project = defineType({
     { name: GROUP.identity, title: "Identity", default: true },
     { name: GROUP.context, title: "Context" },
     { name: GROUP.caseStudy, title: "Case study" },
+    { name: GROUP.media, title: "Media" },
   ],
   fields: [
     defineField({
@@ -143,6 +151,16 @@ export const project = defineType({
       name: "outcome",
       title: "Outcome",
       description: "The result. Real numbers only.",
+    }),
+    defineField({
+      name: GROUP.media,
+      type: "array",
+      group: GROUP.media,
+      of: [
+        defineArrayMember({ type: imageWithAlt.name }),
+        defineArrayMember({ type: video.name }),
+      ],
+      options: { layout: "grid" },
     }),
   ],
   preview: {
