@@ -1,6 +1,7 @@
 import { CubeIcon } from "@sanity/icons/Cube";
 import { defineField, defineType, type FieldDefinition } from "sanity";
 import { ProjectSlugInput } from "../../components/project-slug-input";
+import { imageWithAlt } from "../objects/image-with-alt";
 import { bulletListField } from "../shared/bullet-list";
 import {
   CASE_STUDY_SECTION_MAX_LENGTH,
@@ -90,6 +91,14 @@ export const project = defineType({
       validation: (rule) => rule.required().max(SUMMARY_MAX_LENGTH),
     }),
     defineField({
+      name: "coverImage",
+      title: "Cover image",
+      type: imageWithAlt.name,
+      group: GROUP.identity,
+      description:
+        "Shown on project cards; sharing image when SEO has none. Optional.",
+    }),
+    defineField({
       name: "role",
       type: "string",
       group: GROUP.context,
@@ -137,6 +146,6 @@ export const project = defineType({
     }),
   ],
   preview: {
-    select: { title: "title", subtitle: "summary" },
+    select: { title: "title", subtitle: "summary", media: "coverImage" },
   },
 });
