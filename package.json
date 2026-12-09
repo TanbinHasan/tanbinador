@@ -1,0 +1,13 @@
+{
+  "name": "tanbinador",
+  "private": true,
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.28.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.28.0",
+  "type": "module"
+}
