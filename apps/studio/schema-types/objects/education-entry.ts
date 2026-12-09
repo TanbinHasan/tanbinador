@@ -26,7 +26,7 @@ export const educationEntry = defineType({
       type: "string",
       validation: (rule) => rule.required(),
     }),
-    ...dateRangeFields,
+    ...dateRangeFields(),
     defineField({
       name: "grade",
       type: "string",

@@ -39,7 +39,7 @@ export const researchEntry = defineType({
       name: "institution",
       type: "string",
     }),
-    ...dateRangeFields,
+    ...dateRangeFields(),
     defineField({
       name: "summary",
       type: "text",

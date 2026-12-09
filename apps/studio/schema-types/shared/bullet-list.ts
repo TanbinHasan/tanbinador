@@ -1,14 +1,23 @@
-import { defineArrayMember, defineField, type FieldDefinition } from "sanity";
+import {
+  defineArrayMember,
+  defineField,
+  type FieldDefinition,
+  type FieldDefinitionBase,
+} from "sanity";
 import { MAX_BULLETS } from "./constants";
 
 export function bulletListField({
   name,
   description,
-}: Readonly<{ name: string; description: string }>): FieldDefinition<"array"> {
+  group,
+}: Readonly<
+  { name: string; description: string } & Pick<FieldDefinitionBase, "group">
+>): FieldDefinition<"array"> {
   return defineField({
     name,
     type: "array",
     description,
+    group,
     of: [
       defineArrayMember({
         type: "string",

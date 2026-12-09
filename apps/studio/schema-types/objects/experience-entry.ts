@@ -32,7 +32,7 @@ export const experienceEntry = defineType({
       type: "string",
       description: "e.g. London, UK (Remote).",
     }),
-    ...dateRangeFields,
+    ...dateRangeFields(),
     bulletListField({
       name: "highlights",
       description: "Resume bullets, one achievement each.",
