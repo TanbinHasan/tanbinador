@@ -1,3 +1,5 @@
+import { LinkIcon } from "@sanity/icons/Link";
+import { UserIcon } from "@sanity/icons/User";
 import { defineArrayMember, defineField, defineType } from "sanity";
 
 const ROLE_MAX_LENGTH = 60;
@@ -7,6 +9,7 @@ export const profile = defineType({
   name: "profile",
   title: "Profile",
   type: "document",
+  icon: UserIcon,
   fields: [
     defineField({
       name: "name",
@@ -41,6 +44,7 @@ export const profile = defineType({
                 name: "link",
                 title: "Link",
                 type: "object",
+                icon: LinkIcon,
                 fields: [
                   defineField({
                     name: "href",
