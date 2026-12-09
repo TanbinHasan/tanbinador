@@ -1,19 +1,13 @@
 import { BookIcon } from "@sanity/icons/Book";
 import { defineField, defineType } from "sanity";
-
-const ONGOING_LABEL = "Present";
+import { dateRangeFields, formatYearRange } from "../shared/date-range";
+import { joinSubtitle } from "../shared/subtitle";
 
 interface EducationEntryPreview {
   degree?: string;
   institution?: string;
   start?: string;
   end?: string;
-}
-
-function formatYearRange(start: string, end: string | undefined): string {
-  const startYear = new Date(start).getUTCFullYear();
-  const endYear = end ? new Date(end).getUTCFullYear() : ONGOING_LABEL;
-  return `${startYear}-${endYear}`;
 }
 
 export const educationEntry = defineType({
@@ -32,20 +26,7 @@ export const educationEntry = defineType({
       type: "string",
       validation: (rule) => rule.required(),
     }),
-    defineField({
-      name: "start",
-      type: "date",
-      validation: (rule) => rule.required(),
-    }),
-    defineField({
-      name: "end",
-      type: "date",
-      description: "Leave empty while ongoing.",
-      validation: (rule) =>
-        rule
-          .min(rule.valueOfField("start"))
-          .error("End must not be before start."),
-    }),
+    ...dateRangeFields,
     defineField({
       name: "grade",
       type: "string",
@@ -60,10 +41,9 @@ export const educationEntry = defineType({
       end: "end",
     },
     prepare({ degree, institution, start, end }: EducationEntryPreview) {
-      const yearRange = start ? formatYearRange(start, end) : undefined;
       return {
         title: degree,
-        subtitle: [institution, yearRange].filter(Boolean).join(", "),
+        subtitle: joinSubtitle([institution, formatYearRange(start, end)]),
       };
     },
   },

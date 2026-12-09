@@ -1,5 +1,6 @@
 import { LinkIcon } from "@sanity/icons/Link";
 import { defineField, defineType } from "sanity";
+import { HTTPS_ONLY } from "../shared/https-url";
 
 export const link = defineType({
   name: "link",
@@ -16,7 +17,7 @@ export const link = defineType({
       name: "url",
       title: "URL",
       type: "url",
-      validation: (rule) => rule.required().uri({ scheme: ["https"] }),
+      validation: (rule) => rule.required().uri(HTTPS_ONLY),
     }),
   ],
   preview: {

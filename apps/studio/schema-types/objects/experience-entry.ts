@@ -1,20 +1,15 @@
 import { CaseIcon } from "@sanity/icons/Case";
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { dateRangeFields, formatYearRange } from "../shared/date-range";
+import { joinSubtitle } from "../shared/subtitle";
 
 const MAX_HIGHLIGHTS = 5;
-const ONGOING_LABEL = "Present";
 
 interface ExperienceEntryPreview {
   role?: string;
   organization?: string;
   start?: string;
   end?: string;
-}
-
-function formatYearRange(start: string, end: string | undefined): string {
-  const startYear = new Date(start).getUTCFullYear();
-  const endYear = end ? new Date(end).getUTCFullYear() : ONGOING_LABEL;
-  return `${startYear}-${endYear}`;
 }
 
 export const experienceEntry = defineType({
@@ -38,20 +33,7 @@ export const experienceEntry = defineType({
       type: "string",
       description: "e.g. London, UK (Remote).",
     }),
-    defineField({
-      name: "start",
-      type: "date",
-      validation: (rule) => rule.required(),
-    }),
-    defineField({
-      name: "end",
-      type: "date",
-      description: "Leave empty while ongoing.",
-      validation: (rule) =>
-        rule
-          .min(rule.valueOfField("start"))
-          .error("End must not be before start."),
-    }),
+    ...dateRangeFields,
     defineField({
       name: "highlights",
       type: "array",
@@ -73,10 +55,9 @@ export const experienceEntry = defineType({
       end: "end",
     },
     prepare({ role, organization, start, end }: ExperienceEntryPreview) {
-      const yearRange = start ? formatYearRange(start, end) : undefined;
       return {
         title: role,
-        subtitle: [organization, yearRange].filter(Boolean).join(", "),
+        subtitle: joinSubtitle([organization, formatYearRange(start, end)]),
       };
     },
   },

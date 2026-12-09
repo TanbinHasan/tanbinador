@@ -5,6 +5,7 @@ import { educationEntry } from "../objects/education-entry";
 import { experienceEntry } from "../objects/experience-entry";
 import { link } from "../objects/link";
 import { skillGroup } from "../objects/skill-group";
+import { HTTPS_ONLY } from "../shared/https-url";
 
 const ROLE_MAX_LENGTH = 60;
 const STATEMENT_MAX_LENGTH = 160;
@@ -71,8 +72,7 @@ export const profile = defineType({
                     name: "href",
                     title: "URL",
                     type: "url",
-                    validation: (rule) =>
-                      rule.required().uri({ scheme: ["https"] }),
+                    validation: (rule) => rule.required().uri(HTTPS_ONLY),
                   }),
                 ],
               }),
