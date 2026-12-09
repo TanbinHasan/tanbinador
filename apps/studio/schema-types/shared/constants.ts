@@ -4,6 +4,7 @@ import type { UriValidationOptions } from "sanity";
 export const ROLE_MAX_LENGTH = 60;
 export const STATEMENT_MAX_LENGTH = 160;
 export const SUMMARY_MAX_LENGTH = 300;
+export const CASE_STUDY_SECTION_MAX_LENGTH = 600;
 export const SEO_TITLE_MAX_LENGTH = 60;
 export const SEO_DESCRIPTION_MAX_LENGTH = 160;
 

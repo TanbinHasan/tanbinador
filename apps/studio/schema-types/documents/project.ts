@@ -1,8 +1,9 @@
 import { CubeIcon } from "@sanity/icons/Cube";
-import { defineField, defineType } from "sanity";
+import { defineField, defineType, type FieldDefinition } from "sanity";
 import { ProjectSlugInput } from "../../components/project-slug-input";
 import { bulletListField } from "../shared/bullet-list";
 import {
+  CASE_STUDY_SECTION_MAX_LENGTH,
   SLUG_FORMAT_MESSAGE,
   SLUG_PATTERN,
   SUMMARY_MAX_LENGTH,
@@ -13,6 +14,7 @@ import { tagListField } from "../shared/tag-list";
 const GROUP = {
   identity: "identity",
   context: "context",
+  caseStudy: "caseStudy",
 } as const;
 
 const PROJECT_KINDS = [
@@ -20,6 +22,26 @@ const PROJECT_KINDS = [
   { title: "Personal", value: "personal" },
   { title: "Open source", value: "openSource" },
 ];
+
+function caseStudySection({
+  name,
+  title,
+  description,
+}: Readonly<{
+  name: string;
+  title: string;
+  description: string;
+}>): FieldDefinition<"text"> {
+  return defineField({
+    name,
+    title,
+    type: "text",
+    rows: 4,
+    group: GROUP.caseStudy,
+    description,
+    validation: (rule) => rule.required().max(CASE_STUDY_SECTION_MAX_LENGTH),
+  });
+}
 
 export const project = defineType({
   name: "project",
@@ -29,6 +51,7 @@ export const project = defineType({
   groups: [
     { name: GROUP.identity, title: "Identity", default: true },
     { name: GROUP.context, title: "Context" },
+    { name: GROUP.caseStudy, title: "Case study" },
   ],
   fields: [
     defineField({
@@ -91,6 +114,26 @@ export const project = defineType({
       name: "stack",
       description: "Technologies used, e.g. NestJS, PostgreSQL, AWS.",
       group: GROUP.context,
+    }),
+    caseStudySection({
+      name: "problem",
+      title: "Problem",
+      description: "What was broken or missing, and for whom.",
+    }),
+    caseStudySection({
+      name: "decision",
+      title: "Decision",
+      description: "What you chose and why.",
+    }),
+    caseStudySection({
+      name: "tradeoff",
+      title: "Trade-off",
+      description: "What you gave up or risked.",
+    }),
+    caseStudySection({
+      name: "outcome",
+      title: "Outcome",
+      description: "The result. Real numbers only.",
     }),
   ],
   preview: {
