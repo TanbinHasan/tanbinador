@@ -1,4 +1,3 @@
-import { LinkIcon } from "@sanity/icons/Link";
 import { UserIcon } from "@sanity/icons/User";
 import { defineArrayMember, defineField, defineType } from "sanity";
 import { achievementEntry } from "../objects/achievement-entry";
@@ -9,11 +8,8 @@ import { judgeProfile } from "../objects/judge-profile";
 import { link } from "../objects/link";
 import { researchEntry } from "../objects/research-entry";
 import { skillGroup } from "../objects/skill-group";
-import {
-  HTTPS_ONLY,
-  ROLE_MAX_LENGTH,
-  STATEMENT_MAX_LENGTH,
-} from "../shared/constants";
+import { ROLE_MAX_LENGTH, STATEMENT_MAX_LENGTH } from "../shared/constants";
+import { linkAnnotation } from "../shared/link-annotation";
 
 const GROUP = {
   identity: "identity",
@@ -72,22 +68,7 @@ export const profile = defineType({
           lists: [],
           marks: {
             decorators: [],
-            annotations: [
-              defineArrayMember({
-                name: "link",
-                title: "Link",
-                type: "object",
-                icon: LinkIcon,
-                fields: [
-                  defineField({
-                    name: "href",
-                    title: "URL",
-                    type: "url",
-                    validation: (rule) => rule.required().uri(HTTPS_ONLY),
-                  }),
-                ],
-              }),
-            ],
+            annotations: [linkAnnotation],
           },
         }),
       ],
