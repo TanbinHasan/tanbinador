@@ -515,6 +515,19 @@ export type AllSanitySchemaTypes =
   | SanityImageAsset
   | Geopoint;
 
+// Source: ../web/src/sanity/queries/contact.ts
+// Variable: contactQuery
+// Query: *[_type == "profile" && _id == "profile"][0]{    email,    location,    socialLinks[]{ _key, label, url }  }
+export type ContactQueryResult = {
+  email: string;
+  location: string | null;
+  socialLinks: Array<{
+    _key: string;
+    label: string;
+    url: string;
+  }> | null;
+} | null;
+
 // Source: ../web/src/sanity/queries/navigation.ts
 // Variable: navigationQuery
 // Query: {  "projects": defined(*[_type == "project"][0]._id),  "blog": defined(*[_type == "post"][0]._id),  "resume": defined(*[_type == "profile" && _id == "profile" && (    defined(resumeFile.asset) ||    defined(experience[0]) ||    defined(education[0]) ||    defined(skillGroups[0]) ||    defined(research[0]) ||    defined(certifications[0]) ||    defined(judgeProfiles[0]) ||    defined(practiceRepos[0]) ||    defined(achievements[0])  )][0]._id)}
@@ -612,6 +625,7 @@ export type ProfileHeroQueryResult = {
 // Query TypeMap
 declare global {
   interface SanityQueries {
+    '*[_type == "profile" && _id == "profile"][0]{\n    email,\n    location,\n    socialLinks[]{ _key, label, url }\n  }': ContactQueryResult;
     '{\n  "projects": defined(*[_type == "project"][0]._id),\n  "blog": defined(*[_type == "post"][0]._id),\n  "resume": defined(*[_type == "profile" && _id == "profile" && (\n    defined(resumeFile.asset) ||\n    defined(experience[0]) ||\n    defined(education[0]) ||\n    defined(skillGroups[0]) ||\n    defined(research[0]) ||\n    defined(certifications[0]) ||\n    defined(judgeProfiles[0]) ||\n    defined(practiceRepos[0]) ||\n    defined(achievements[0])\n  )][0]._id)\n}': NavigationQueryResult;
     '*[_type == "profile" && _id == "profile"][0]{ name }': ProfileNameQueryResult;
     '*[_type == "profile" && _id == "profile"][0]{\n    experience[]{ _key, role, organization, location, start, end, highlights },\n    education[]{ _key, institution, degree, start, end, grade },\n    research[]{ _key, title, kind, institution, start, end, summary, proofUrl },\n    skillGroups[]{ _key, label, skills },\n    certifications[]{ _key, title, issuer, date, credentialUrl },\n    judgeProfiles[]{ _key, platform, handle, maxRating, title, url },\n    achievements[]{ _key, title, event, date, proofUrl },\n    practiceRepos[]{ _key, label, url },\n    "resumePdf": resumeFile.asset->{ url, size }\n  }': ResumeQueryResult;
