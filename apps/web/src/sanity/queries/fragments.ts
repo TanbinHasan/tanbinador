@@ -10,3 +10,10 @@ export const postLinkFields = /* groq */ `
   "slug": slug.current,
   publishedAt
 `;
+
+export const postListFields = /* groq */ `
+  ${postLinkFields},
+  excerpt
+`;
+
+export const postsNewestFirst = /* groq */ `order(publishedAt desc, _id desc)`;

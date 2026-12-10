@@ -1,23 +1,32 @@
 import { defineQuery } from "next-sanity";
 
 // Relative: Sanity TypeGen (run from apps/studio) cannot resolve the @/ alias.
-import { postLinkFields } from "./fragments";
+import { postLinkFields, postListFields, postsNewestFirst } from "./fragments";
 
 export const postsQuery = defineQuery(
-  `*[_type == "post" && defined(slug.current)] | order(publishedAt desc){
-    ${postLinkFields},
-    excerpt
+  `*[_type == "post" && defined(slug.current)] | ${postsNewestFirst}[0...$limit]{
+    ${postListFields}
+  }`,
+);
+
+export const olderPostsQuery = defineQuery(
+  `*[_type == "post" && slug.current == $before][0]{
+    "posts": *[_type == "post" && defined(slug.current) && (
+      publishedAt < ^.publishedAt || (publishedAt == ^.publishedAt && _id < ^._id)
+    )] | ${postsNewestFirst}[0...$limit]{
+      ${postListFields}
+    }
   }`,
 );
 
 export const latestPostsQuery = defineQuery(
-  `*[_type == "post" && defined(slug.current)] | order(publishedAt desc)[0...$limit]{
+  `*[_type == "post" && defined(slug.current)] | ${postsNewestFirst}[0...$limit]{
     ${postLinkFields}
   }`,
 );
 
 export const postSlugsQuery = defineQuery(
-  `*[_type == "post" && defined(slug.current)].slug.current`,
+  `*[_type == "post" && defined(slug.current)] | ${postsNewestFirst}.slug.current`,
 );
 
 export const postQuery = defineQuery(
