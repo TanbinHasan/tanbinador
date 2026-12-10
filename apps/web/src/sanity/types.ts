@@ -514,3 +514,422 @@ export type AllSanitySchemaTypes =
   | SanityAssetSourceData
   | SanityImageAsset
   | Geopoint;
+
+// Source: ../web/src/sanity/queries/contact.ts
+// Variable: contactQuery
+// Query: *[_type == "profile" && _id == "profile"][0]{   email,  location,  socialLinks[]{ _key, label, url } }
+export type ContactQueryResult = {
+  email: string;
+  location: string | null;
+  socialLinks: Array<{
+    _key: string;
+    label: string;
+    url: string;
+  }> | null;
+} | null;
+
+// Source: ../web/src/sanity/queries/navigation.ts
+// Variable: navigationQuery
+// Query: {  "projects": defined(*[_type == "project"][0]._id),  "blog": defined(*[_type == "post"][0]._id),  "resume": defined(*[_type == "profile" && _id == "profile" && (    defined(resumeFile.asset) ||    defined(experience[0]) ||    defined(education[0]) ||    defined(skillGroups[0]) ||    defined(research[0]) ||    defined(certifications[0]) ||    defined(judgeProfiles[0]) ||    defined(practiceRepos[0]) ||    defined(achievements[0])  )][0]._id)}
+export type NavigationQueryResult = {
+  projects: false | true;
+  blog: false | true;
+  resume: false | true;
+};
+
+// Source: ../web/src/sanity/queries/posts.ts
+// Variable: postsQuery
+// Query: *[_type == "post" && defined(slug.current)] | order(publishedAt desc, _id desc)[0...$limit]{        _id,  title,  "slug": slug.current,  publishedAt,  excerpt,  coverImage{   alt,  crop,  hotspot,  "asset": asset->{ _id, url, metadata { lqip } } }  }
+export type PostsQueryResult = Array<{
+  _id: string;
+  title: string;
+  slug: string;
+  publishedAt: string;
+  excerpt: string;
+  coverImage: {
+    alt: string;
+    crop: SanityImageCrop | null;
+    hotspot: SanityImageHotspot | null;
+    asset: {
+      _id: string;
+      url: string;
+      metadata: {
+        lqip: string | null;
+      } | null;
+    };
+  } | null;
+}>;
+
+// Source: ../web/src/sanity/queries/posts.ts
+// Variable: olderPostsQuery
+// Query: *[_type == "post" && slug.current == $before][0]{    "posts": *[_type == "post" && defined(slug.current) && (      publishedAt < ^.publishedAt || (publishedAt == ^.publishedAt && _id < ^._id)    )] | order(publishedAt desc, _id desc)[0...$limit]{          _id,  title,  "slug": slug.current,  publishedAt,  excerpt,  coverImage{   alt,  crop,  hotspot,  "asset": asset->{ _id, url, metadata { lqip } } }    }  }
+export type OlderPostsQueryResult = {
+  posts: Array<{
+    _id: string;
+    title: string;
+    slug: string;
+    publishedAt: string;
+    excerpt: string;
+    coverImage: {
+      alt: string;
+      crop: SanityImageCrop | null;
+      hotspot: SanityImageHotspot | null;
+      asset: {
+        _id: string;
+        url: string;
+        metadata: {
+          lqip: string | null;
+        } | null;
+      };
+    } | null;
+  }>;
+} | null;
+
+// Source: ../web/src/sanity/queries/posts.ts
+// Variable: latestPostsQuery
+// Query: *[_type == "post" && defined(slug.current)] | order(publishedAt desc, _id desc)[0...$limit]{      _id,  title,  "slug": slug.current,  publishedAt  }
+export type LatestPostsQueryResult = Array<{
+  _id: string;
+  title: string;
+  slug: string;
+  publishedAt: string;
+}>;
+
+// Source: ../web/src/sanity/queries/posts.ts
+// Variable: postSlugsQuery
+// Query: *[_type == "post" && defined(slug.current)] | order(publishedAt desc, _id desc).slug.current
+export type PostSlugsQueryResult = Array<string>;
+
+// Source: ../web/src/sanity/queries/posts.ts
+// Variable: postQuery
+// Query: *[_type == "post" && slug.current == $slug][0]{    title,    publishedAt,    coverImage{   alt,  crop,  hotspot,  "asset": asset->{ _id, url, metadata { lqip } } },    body[]{   ...,  _type == "imageWithAlt" => {   alt,  crop,  hotspot,  "asset": asset->{ _id, url, metadata { lqip } } } }  }
+export type PostQueryResult = {
+  title: string;
+  publishedAt: string;
+  coverImage: {
+    alt: string;
+    crop: SanityImageCrop | null;
+    hotspot: SanityImageHotspot | null;
+    asset: {
+      _id: string;
+      url: string;
+      metadata: {
+        lqip: string | null;
+      } | null;
+    };
+  } | null;
+  body: Array<
+    | {
+        children?: Array<{
+          marks?: Array<string>;
+          text?: string;
+          _type: "span";
+          _key: string;
+        }>;
+        style?: "h2" | "h3" | "normal";
+        listItem?: "bullet" | "number";
+        markDefs?: Array<{
+          href: string;
+          _type: "link";
+          _key: string;
+        }>;
+        level?: number;
+        _type: "block";
+        _key: string;
+      }
+    | {
+        _key: string;
+        _type: "callout";
+        tone: "note" | "tip" | "warning";
+        text: string;
+      }
+    | {
+        _key: string;
+        _type: "code";
+        language?: string;
+        filename?: string;
+        code?: string;
+        highlightedLines?: Array<number>;
+      }
+    | {
+        _key: string;
+        _type: "imageWithAlt";
+        asset: {
+          _id: string;
+          url: string;
+          metadata: {
+            lqip: string | null;
+          } | null;
+        };
+        media?: unknown;
+        hotspot: SanityImageHotspot | null;
+        crop: SanityImageCrop | null;
+        alt: string;
+      }
+  >;
+} | null;
+
+// Source: ../web/src/sanity/queries/profile.ts
+// Variable: profileNameQuery
+// Query: *[_type == "profile" && _id == "profile"][0]{ name }
+export type ProfileNameQueryResult = {
+  name: string;
+} | null;
+
+// Source: ../web/src/sanity/queries/profile.ts
+// Variable: resumeQuery
+// Query: *[_type == "profile" && _id == "profile"][0]{    experience[]{ _key, role, organization, location, start, end, highlights },    education[]{ _key, institution, degree, start, end, grade },    research[]{ _key, title, kind, institution, start, end, summary, proofUrl },    skillGroups[]{ _key, label, skills },    certifications[]{ _key, title, issuer, date, credentialUrl },    judgeProfiles[]{ _key, platform, handle, maxRating, title, url },    achievements[]{ _key, title, event, date, proofUrl },    practiceRepos[]{ _key, label, url },    "resumePdf": resumeFile.asset->{ url, size }  }
+export type ResumeQueryResult = {
+  experience: Array<{
+    _key: string;
+    role: string;
+    organization: string;
+    location: string | null;
+    start: string;
+    end: string | null;
+    highlights: BulletList;
+  }> | null;
+  education: Array<{
+    _key: string;
+    institution: string;
+    degree: string;
+    start: string;
+    end: string | null;
+    grade: string | null;
+  }> | null;
+  research: Array<{
+    _key: string;
+    title: string;
+    kind: "paper" | "preprint" | "thesis";
+    institution: string | null;
+    start: string;
+    end: string | null;
+    summary: string | null;
+    proofUrl: string | null;
+  }> | null;
+  skillGroups: Array<{
+    _key: string;
+    label: string;
+    skills: TagList;
+  }> | null;
+  certifications: Array<{
+    _key: string;
+    title: string;
+    issuer: string;
+    date: string;
+    credentialUrl: string | null;
+  }> | null;
+  judgeProfiles: Array<{
+    _key: string;
+    platform: string;
+    handle: string;
+    maxRating: number | null;
+    title: string | null;
+    url: string | null;
+  }> | null;
+  achievements: Array<{
+    _key: string;
+    title: string;
+    event: string;
+    date: string;
+    proofUrl: string | null;
+  }> | null;
+  practiceRepos: Array<{
+    _key: string;
+    label: string;
+    url: string;
+  }> | null;
+  resumePdf: {
+    url: string;
+    size: number;
+  } | null;
+} | null;
+
+// Source: ../web/src/sanity/queries/profile.ts
+// Variable: homeProfileQuery
+// Query: *[_type == "profile" && _id == "profile"][0]{    name,    role,    statement,    experience[]{ _key, role, organization, start, end },      email,  location,  socialLinks[]{ _key, label, url }  }
+export type HomeProfileQueryResult = {
+  name: string;
+  role: string;
+  statement: string;
+  experience: Array<{
+    _key: string;
+    role: string;
+    organization: string;
+    start: string;
+    end: string | null;
+  }> | null;
+  email: string;
+  location: string | null;
+  socialLinks: Array<{
+    _key: string;
+    label: string;
+    url: string;
+  }> | null;
+} | null;
+
+// Source: ../web/src/sanity/queries/projects.ts
+// Variable: projectsQuery
+// Query: *[_type == "project" && defined(slug.current)] | order(orderRank){    _id,    title,    "slug": slug.current,    kind,    summary,    stack,    coverImage{   alt,  crop,  hotspot,  "asset": asset->{ _id, url, metadata { lqip } } }  }
+export type ProjectsQueryResult = Array<{
+  _id: string;
+  title: string;
+  slug: string;
+  kind: "openSource" | "personal" | "professional";
+  summary: string;
+  stack: TagList;
+  coverImage: {
+    alt: string;
+    crop: SanityImageCrop | null;
+    hotspot: SanityImageHotspot | null;
+    asset: {
+      _id: string;
+      url: string;
+      metadata: {
+        lqip: string | null;
+      } | null;
+    };
+  } | null;
+}>;
+
+// Source: ../web/src/sanity/queries/projects.ts
+// Variable: projectSlugsQuery
+// Query: *[_type == "project" && defined(slug.current)].slug.current
+export type ProjectSlugsQueryResult = Array<string>;
+
+// Source: ../web/src/sanity/queries/projects.ts
+// Variable: projectQuery
+// Query: *[_type == "project" && slug.current == $slug][0]{    title,    kind,    summary,    coverImage{   alt,  crop,  hotspot,  "asset": asset->{ _id, url, metadata { lqip } } },    role,    collaborators,    start,    end,    stack,    links[]{ _key, label, url },    responsibilities,    problem,    decision,    tradeoff,    outcome,    media[]{      _key,      _type,      _type == "imageWithAlt" => {   alt,  crop,  hotspot,  "asset": asset->{ _id, url, metadata { lqip } } },      _type == "video" => { url, title, transcript }    },    body[]{   ...,  _type == "imageWithAlt" => {   alt,  crop,  hotspot,  "asset": asset->{ _id, url, metadata { lqip } } } },    "notes": *[_type == "post" && references(^._id) && defined(slug.current)] | order(publishedAt desc, _id desc){        _id,  title,  "slug": slug.current,  publishedAt    }  }
+export type ProjectQueryResult = {
+  title: string;
+  kind: "openSource" | "personal" | "professional";
+  summary: string;
+  coverImage: {
+    alt: string;
+    crop: SanityImageCrop | null;
+    hotspot: SanityImageHotspot | null;
+    asset: {
+      _id: string;
+      url: string;
+      metadata: {
+        lqip: string | null;
+      } | null;
+    };
+  } | null;
+  role: string;
+  collaborators: string;
+  start: string;
+  end: string | null;
+  stack: TagList;
+  links: Array<{
+    _key: string;
+    label: string;
+    url: string;
+  }> | null;
+  responsibilities: BulletList;
+  problem: string;
+  decision: string;
+  tradeoff: string;
+  outcome: string;
+  media: Array<
+    | {
+        _key: string;
+        _type: "imageWithAlt";
+        alt: string;
+        crop: SanityImageCrop | null;
+        hotspot: SanityImageHotspot | null;
+        asset: {
+          _id: string;
+          url: string;
+          metadata: {
+            lqip: string | null;
+          } | null;
+        };
+      }
+    | {
+        _key: string;
+        _type: "video";
+        url: string;
+        title: string;
+        transcript: string;
+      }
+  > | null;
+  body: Array<
+    | {
+        children?: Array<{
+          marks?: Array<string>;
+          text?: string;
+          _type: "span";
+          _key: string;
+        }>;
+        style?: "h2" | "h3" | "normal";
+        listItem?: "bullet" | "number";
+        markDefs?: Array<{
+          href: string;
+          _type: "link";
+          _key: string;
+        }>;
+        level?: number;
+        _type: "block";
+        _key: string;
+      }
+    | {
+        _key: string;
+        _type: "callout";
+        tone: "note" | "tip" | "warning";
+        text: string;
+      }
+    | {
+        _key: string;
+        _type: "code";
+        language?: string;
+        filename?: string;
+        code?: string;
+        highlightedLines?: Array<number>;
+      }
+    | {
+        _key: string;
+        _type: "imageWithAlt";
+        asset: {
+          _id: string;
+          url: string;
+          metadata: {
+            lqip: string | null;
+          } | null;
+        };
+        media?: unknown;
+        hotspot: SanityImageHotspot | null;
+        crop: SanityImageCrop | null;
+        alt: string;
+      }
+  > | null;
+  notes: Array<{
+    _id: string;
+    title: string;
+    slug: string;
+    publishedAt: string;
+  }>;
+} | null;
+
+// Query TypeMap
+declare global {
+  interface SanityQueries {
+    '*[_type == "profile" && _id == "profile"][0]{ \n  email,\n  location,\n  socialLinks[]{ _key, label, url }\n }': ContactQueryResult;
+    '{\n  "projects": defined(*[_type == "project"][0]._id),\n  "blog": defined(*[_type == "post"][0]._id),\n  "resume": defined(*[_type == "profile" && _id == "profile" && (\n    defined(resumeFile.asset) ||\n    defined(experience[0]) ||\n    defined(education[0]) ||\n    defined(skillGroups[0]) ||\n    defined(research[0]) ||\n    defined(certifications[0]) ||\n    defined(judgeProfiles[0]) ||\n    defined(practiceRepos[0]) ||\n    defined(achievements[0])\n  )][0]._id)\n}': NavigationQueryResult;
+    '*[_type == "post" && defined(slug.current)] | order(publishedAt desc, _id desc)[0...$limit]{\n    \n  \n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt\n,\n  excerpt,\n  coverImage{ \n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip } }\n }\n\n  }': PostsQueryResult;
+    '*[_type == "post" && slug.current == $before][0]{\n    "posts": *[_type == "post" && defined(slug.current) && (\n      publishedAt < ^.publishedAt || (publishedAt == ^.publishedAt && _id < ^._id)\n    )] | order(publishedAt desc, _id desc)[0...$limit]{\n      \n  \n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt\n,\n  excerpt,\n  coverImage{ \n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip } }\n }\n\n    }\n  }': OlderPostsQueryResult;
+    '*[_type == "post" && defined(slug.current)] | order(publishedAt desc, _id desc)[0...$limit]{\n    \n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt\n\n  }': LatestPostsQueryResult;
+    '*[_type == "post" && defined(slug.current)] | order(publishedAt desc, _id desc).slug.current': PostSlugsQueryResult;
+    '*[_type == "post" && slug.current == $slug][0]{\n    title,\n    publishedAt,\n    coverImage{ \n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip } }\n },\n    body[]{ \n  ...,\n  _type == "imageWithAlt" => { \n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip } }\n }\n }\n  }': PostQueryResult;
+    '*[_type == "profile" && _id == "profile"][0]{ name }': ProfileNameQueryResult;
+    '*[_type == "profile" && _id == "profile"][0]{\n    experience[]{ _key, role, organization, location, start, end, highlights },\n    education[]{ _key, institution, degree, start, end, grade },\n    research[]{ _key, title, kind, institution, start, end, summary, proofUrl },\n    skillGroups[]{ _key, label, skills },\n    certifications[]{ _key, title, issuer, date, credentialUrl },\n    judgeProfiles[]{ _key, platform, handle, maxRating, title, url },\n    achievements[]{ _key, title, event, date, proofUrl },\n    practiceRepos[]{ _key, label, url },\n    "resumePdf": resumeFile.asset->{ url, size }\n  }': ResumeQueryResult;
+    '*[_type == "profile" && _id == "profile"][0]{\n    name,\n    role,\n    statement,\n    experience[]{ _key, role, organization, start, end },\n    \n  email,\n  location,\n  socialLinks[]{ _key, label, url }\n\n  }': HomeProfileQueryResult;
+    '*[_type == "project" && defined(slug.current)] | order(orderRank){\n    _id,\n    title,\n    "slug": slug.current,\n    kind,\n    summary,\n    stack,\n    coverImage{ \n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip } }\n }\n  }': ProjectsQueryResult;
+    '*[_type == "project" && defined(slug.current)].slug.current': ProjectSlugsQueryResult;
+    '*[_type == "project" && slug.current == $slug][0]{\n    title,\n    kind,\n    summary,\n    coverImage{ \n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip } }\n },\n    role,\n    collaborators,\n    start,\n    end,\n    stack,\n    links[]{ _key, label, url },\n    responsibilities,\n    problem,\n    decision,\n    tradeoff,\n    outcome,\n    media[]{\n      _key,\n      _type,\n      _type == "imageWithAlt" => { \n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip } }\n },\n      _type == "video" => { url, title, transcript }\n    },\n    body[]{ \n  ...,\n  _type == "imageWithAlt" => { \n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip } }\n }\n },\n    "notes": *[_type == "post" && references(^._id) && defined(slug.current)] | order(publishedAt desc, _id desc){\n      \n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt\n\n    }\n  }': ProjectQueryResult;
+  }
+}
+// Lets @sanity/client releases that predate the global registry read it too
+declare module "@sanity/client" {
+  interface SanityQueries extends globalThis.SanityQueries {}
+}

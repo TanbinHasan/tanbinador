@@ -18,9 +18,11 @@ export const env = parseEnv(
   z.object({
     NEXT_PUBLIC_SANITY_PROJECT_ID: z.string().regex(/^[a-z0-9]+$/),
     NEXT_PUBLIC_SANITY_DATASET: z.enum(["production", "development"]),
+    NEXT_PUBLIC_SANITY_STUDIO_URL: z.url(),
   }),
   {
     NEXT_PUBLIC_SANITY_PROJECT_ID: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
     NEXT_PUBLIC_SANITY_DATASET: process.env.NEXT_PUBLIC_SANITY_DATASET,
+    NEXT_PUBLIC_SANITY_STUDIO_URL: process.env.NEXT_PUBLIC_SANITY_STUDIO_URL,
   },
 );

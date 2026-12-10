@@ -2,21 +2,15 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { Container } from "@/shared/components/layout/container";
-import {
-  type NavItem,
-  NavLinks,
-} from "@/shared/components/layout/header/nav-links";
+import { NavLinks } from "@/shared/components/layout/header/nav-links";
 import { SiteNav } from "@/shared/components/layout/header/site-nav";
+import type { NavItem } from "@/shared/lib/navigation";
 import { routes } from "@/shared/lib/routes";
 
-const NAV_ITEMS: readonly NavItem[] = [
-  { label: "Projects", href: routes.projects },
-  { label: "Blog", href: routes.blog },
-  { label: "Resume", href: routes.resume },
-  { label: "Contact", href: routes.contact },
-];
-
-export function SiteHeader({ name }: Readonly<{ name: string }>) {
+export function SiteHeader({
+  name,
+  navItems,
+}: Readonly<{ name: string; navItems: readonly NavItem[] }>) {
   return (
     <>
       <a
@@ -29,14 +23,14 @@ export function SiteHeader({ name }: Readonly<{ name: string }>) {
         <Container className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-5">
           <Link
             href={routes.home}
-            className="rounded-sm text-sm font-light tracking-[0.25em] uppercase [text-shadow:0_0_0.6em_var(--color-primary)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+            className="rounded-sm text-sm font-light tracking-[0.25em] uppercase text-glow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
           >
             {name}
           </Link>
-          <nav aria-label="Main">
+          <nav aria-label="Main" className="print:hidden">
             {/* usePathname suspends on routes with unknown dynamic params (Cache Components). */}
-            <Suspense fallback={<NavLinks items={NAV_ITEMS} />}>
-              <SiteNav items={NAV_ITEMS} />
+            <Suspense fallback={<NavLinks items={navItems} />}>
+              <SiteNav items={navItems} />
             </Suspense>
           </nav>
         </Container>

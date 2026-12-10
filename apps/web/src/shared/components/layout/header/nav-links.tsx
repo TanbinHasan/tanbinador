@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export type NavItem = Readonly<{ label: string; href: string }>;
+import type { NavItem } from "@/shared/lib/navigation";
 
 function isCurrentSection(href: string, pathname: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);

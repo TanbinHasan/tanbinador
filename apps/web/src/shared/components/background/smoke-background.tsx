@@ -40,7 +40,7 @@ function SmokeLayer({ children }: Readonly<{ children?: ReactNode }>) {
     // 35% opacity keeps every text token at WCAG AA over the clip's brightest frame.
     <div
       aria-hidden
-      className="pointer-events-none fixed inset-0 -z-10 bg-cover bg-center opacity-35 mix-blend-screen"
+      className="pointer-events-none fixed inset-0 -z-10 bg-cover bg-center opacity-35 mix-blend-screen print:hidden"
       style={{ backgroundImage: `url(${SMOKE_POSTER})` }}
     >
       {children}
@@ -79,7 +79,7 @@ function AnimatedSmoke() {
       <Button
         variant="outline"
         size="icon-lg"
-        className="fixed right-4 bottom-4"
+        className="fixed right-4 bottom-4 print:hidden"
         aria-label={
           paused ? "Play background animation" : "Pause background animation"
         }

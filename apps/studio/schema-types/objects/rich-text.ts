@@ -1,9 +1,16 @@
 import { codeTypeName } from "@sanity/code-input";
 import { BlockContentIcon } from "@sanity/icons/BlockContent";
 import { defineArrayMember, defineType } from "sanity";
+import { bundledLanguagesInfo } from "shiki/langs";
+import { PLAIN_TEXT_LANGUAGE } from "../shared/constants";
 import { linkAnnotation } from "../shared/link-annotation";
 import { callout } from "./callout";
 import { imageWithAlt } from "./image-with-alt";
+
+const CODE_LANGUAGES = [
+  PLAIN_TEXT_LANGUAGE,
+  ...bundledLanguagesInfo.map(({ id, name }) => ({ title: name, value: id })),
+];
 
 export const richText = defineType({
   name: "richText",
@@ -32,7 +39,10 @@ export const richText = defineType({
       },
     }),
     defineArrayMember({ type: imageWithAlt.name }),
-    defineArrayMember({ type: codeTypeName, options: { withFilename: true } }),
+    defineArrayMember({
+      type: codeTypeName,
+      options: { withFilename: true, languageAlternatives: CODE_LANGUAGES },
+    }),
     defineArrayMember({ type: callout.name }),
   ],
 });
