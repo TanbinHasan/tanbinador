@@ -4,6 +4,7 @@ import { project } from "./documents/project";
 import { siteSettings } from "./documents/site-settings";
 import { achievementEntry } from "./objects/achievement-entry";
 import { bulletList } from "./objects/bullet-list";
+import { callout } from "./objects/callout";
 import { certificationEntry } from "./objects/certification-entry";
 import { educationEntry } from "./objects/education-entry";
 import { experienceEntry } from "./objects/experience-entry";
@@ -24,6 +25,7 @@ export const schemaTypes = [
   siteSettings,
   achievementEntry,
   bulletList,
+  callout,
   certificationEntry,
   educationEntry,
   experienceEntry,

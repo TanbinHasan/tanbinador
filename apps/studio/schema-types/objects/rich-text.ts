@@ -2,6 +2,7 @@ import { codeTypeName } from "@sanity/code-input";
 import { BlockContentIcon } from "@sanity/icons/BlockContent";
 import { defineArrayMember, defineType } from "sanity";
 import { linkAnnotation } from "../shared/link-annotation";
+import { callout } from "./callout";
 import { imageWithAlt } from "./image-with-alt";
 
 export const richText = defineType({
@@ -32,5 +33,6 @@ export const richText = defineType({
     }),
     defineArrayMember({ type: imageWithAlt.name }),
     defineArrayMember({ type: codeTypeName, options: { withFilename: true } }),
+    defineArrayMember({ type: callout.name }),
   ],
 });
