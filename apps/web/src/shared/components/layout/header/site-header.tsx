@@ -27,7 +27,7 @@ export function SiteHeader({
           >
             {name}
           </Link>
-          <nav aria-label="Main">
+          <nav aria-label="Main" className="print:hidden">
             {/* usePathname suspends on routes with unknown dynamic params (Cache Components). */}
             <Suspense fallback={<NavLinks items={navItems} />}>
               <SiteNav items={navItems} />
