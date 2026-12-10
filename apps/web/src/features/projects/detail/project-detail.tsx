@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 
 import { CaseStudy } from "@/features/projects/detail/case-study";
 import { ProjectFacts } from "@/features/projects/detail/project-facts";
+import { ProjectMedia } from "@/features/projects/detail/project-media";
 import { PROJECT_KIND_LABELS } from "@/features/projects/project-kinds";
 import { sanityFetch } from "@/sanity/live";
 import { projectQuery } from "@/sanity/queries/projects";
@@ -31,6 +32,7 @@ export async function ProjectDetail({
     decision,
     tradeoff,
     outcome,
+    media,
     notes,
     ...facts
   } = project;
@@ -48,18 +50,26 @@ export async function ProjectDetail({
       </header>
       <div className="grid gap-x-12 lg:grid-cols-[1fr_16rem]">
         <ProjectFacts {...facts} />
-        <CaseStudy
-          problem={problem}
-          decision={decision}
-          tradeoff={tradeoff}
-          outcome={outcome}
-        />
-        <EntriesSection
-          id="notes"
-          title="Notes"
-          entries={notes}
-          list={PostLinkList}
-        />
+        <div className="lg:col-start-1 lg:row-start-1">
+          <CaseStudy
+            problem={problem}
+            decision={decision}
+            tradeoff={tradeoff}
+            outcome={outcome}
+          />
+          <EntriesSection
+            id="media"
+            title="Media"
+            entries={media}
+            list={ProjectMedia}
+          />
+          <EntriesSection
+            id="notes"
+            title="Notes"
+            entries={notes}
+            list={PostLinkList}
+          />
+        </div>
       </div>
     </>
   );

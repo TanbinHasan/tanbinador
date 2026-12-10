@@ -36,6 +36,12 @@ export const projectQuery = defineQuery(
     decision,
     tradeoff,
     outcome,
+    media[]{
+      _key,
+      _type,
+      _type == "imageWithAlt" => { ${imageFields} },
+      _type == "video" => { url, title, transcript }
+    },
     "notes": *[_type == "post" && references(^._id) && defined(slug.current)] | ${postsNewestFirst}{
       ${postLinkFields}
     }

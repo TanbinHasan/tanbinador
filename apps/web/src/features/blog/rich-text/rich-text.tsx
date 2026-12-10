@@ -15,9 +15,9 @@ import {
 import { CalloutBlock } from "@/features/blog/rich-text/callout-block";
 import { CodeBlock } from "@/features/blog/rich-text/code-block";
 import { headingAnchors } from "@/features/blog/rich-text/heading-anchors";
-import { ImageBlock } from "@/features/blog/rich-text/image-block";
 import type { PostQueryResult } from "@/sanity/types";
 import { ExternalLink } from "@/shared/components/content/external-link";
+import { ImageBlock } from "@/shared/components/content/image-block";
 
 export type RichTextValue = InferValue<PostQueryResult>;
 

@@ -18,12 +18,12 @@ const CASE_STUDY_SECTIONS: readonly Readonly<{
 
 export function CaseStudy(caseStudy: Readonly<CaseStudyFields>) {
   return (
-    <div className="lg:col-start-1 lg:row-start-1">
+    <>
       {CASE_STUDY_SECTIONS.map(({ id, title }) => (
         <Section key={id} id={id} title={title}>
           <p className="max-w-prose whitespace-pre-line">{caseStudy[id]}</p>
         </Section>
       ))}
-    </div>
+    </>
   );
 }
