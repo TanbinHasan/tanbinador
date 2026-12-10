@@ -32,6 +32,7 @@ const BLOCK_TYPES = {
       code={value.code}
       filename={value.filename}
       language={stegaClean(value.language)}
+      highlightedLines={value.highlightedLines}
     />
   ),
   imageWithAlt: ({ value }) => <ImageBlock image={value} />,
