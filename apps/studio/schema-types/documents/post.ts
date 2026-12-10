@@ -5,6 +5,7 @@ import {
   type PreviewValue,
   type SortOrdering,
 } from "sanity";
+import { richText } from "../objects/rich-text";
 import { SUMMARY_MAX_LENGTH } from "../shared/constants";
 import { coverImageField } from "../shared/cover-image-field";
 import { slugField } from "../shared/slug-field";
@@ -12,6 +13,7 @@ import { project } from "./project";
 
 const GROUP = {
   identity: "identity",
+  body: "body",
 } as const;
 
 export const POST_NEWEST_FIRST = {
@@ -32,7 +34,10 @@ export const post = defineType({
   type: "document",
   icon: ComposeIcon,
   orderings: [POST_NEWEST_FIRST],
-  groups: [{ name: GROUP.identity, title: "Identity", default: true }],
+  groups: [
+    { name: GROUP.identity, title: "Identity", default: true },
+    { name: GROUP.body, title: "Body" },
+  ],
   fields: [
     defineField({
       name: "title",
@@ -66,6 +71,12 @@ export const post = defineType({
       weak: true,
       group: GROUP.identity,
       description: "Optional. Makes this post a note on that project.",
+    }),
+    defineField({
+      name: GROUP.body,
+      type: richText.name,
+      group: GROUP.body,
+      validation: (rule) => rule.required(),
     }),
   ],
   preview: {
