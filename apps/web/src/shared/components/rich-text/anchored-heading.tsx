@@ -2,11 +2,12 @@ import { cn } from "cn";
 import { Hash } from "lucide-react";
 import type { ReactNode } from "react";
 
-export type HeadingLevel = 2 | 3;
+export type HeadingLevel = 2 | 3 | 4;
 
 const LEVEL_STYLES: Readonly<Record<HeadingLevel, string>> = {
   2: "pt-6 text-xl font-semibold tracking-tight",
   3: "pt-4 text-lg font-medium",
+  4: "pt-2 font-medium",
 };
 
 export function AnchoredHeading({

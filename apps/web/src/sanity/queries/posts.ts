@@ -6,6 +6,7 @@ import {
   postLinkFields,
   postListFields,
   postsNewestFirst,
+  richTextFields,
 } from "./fragments";
 
 export const postsQuery = defineQuery(
@@ -39,9 +40,6 @@ export const postQuery = defineQuery(
     title,
     publishedAt,
     coverImage{ ${imageFields} },
-    body[]{
-      ...,
-      _type == "imageWithAlt" => { ${imageFields} }
-    }
+    body[]{ ${richTextFields} }
   }`,
 );

@@ -602,7 +602,7 @@ export type PostSlugsQueryResult = Array<string>;
 
 // Source: ../web/src/sanity/queries/posts.ts
 // Variable: postQuery
-// Query: *[_type == "post" && slug.current == $slug][0]{    title,    publishedAt,    coverImage{   alt,  crop,  hotspot,  "asset": asset->{ _id, url, metadata { lqip } } },    body[]{      ...,      _type == "imageWithAlt" => {   alt,  crop,  hotspot,  "asset": asset->{ _id, url, metadata { lqip } } }    }  }
+// Query: *[_type == "post" && slug.current == $slug][0]{    title,    publishedAt,    coverImage{   alt,  crop,  hotspot,  "asset": asset->{ _id, url, metadata { lqip } } },    body[]{   ...,  _type == "imageWithAlt" => {   alt,  crop,  hotspot,  "asset": asset->{ _id, url, metadata { lqip } } } }  }
 export type PostQueryResult = {
   title: string;
   publishedAt: string;
@@ -799,7 +799,7 @@ export type ProjectSlugsQueryResult = Array<string>;
 
 // Source: ../web/src/sanity/queries/projects.ts
 // Variable: projectQuery
-// Query: *[_type == "project" && slug.current == $slug][0]{    title,    kind,    summary,    coverImage{   alt,  crop,  hotspot,  "asset": asset->{ _id, url, metadata { lqip } } },    role,    collaborators,    start,    end,    stack,    links[]{ _key, label, url },    responsibilities,    problem,    decision,    tradeoff,    outcome,    media[]{      _key,      _type,      _type == "imageWithAlt" => {   alt,  crop,  hotspot,  "asset": asset->{ _id, url, metadata { lqip } } },      _type == "video" => { url, title, transcript }    },    "notes": *[_type == "post" && references(^._id) && defined(slug.current)] | order(publishedAt desc, _id desc){        _id,  title,  "slug": slug.current,  publishedAt    }  }
+// Query: *[_type == "project" && slug.current == $slug][0]{    title,    kind,    summary,    coverImage{   alt,  crop,  hotspot,  "asset": asset->{ _id, url, metadata { lqip } } },    role,    collaborators,    start,    end,    stack,    links[]{ _key, label, url },    responsibilities,    problem,    decision,    tradeoff,    outcome,    media[]{      _key,      _type,      _type == "imageWithAlt" => {   alt,  crop,  hotspot,  "asset": asset->{ _id, url, metadata { lqip } } },      _type == "video" => { url, title, transcript }    },    body[]{   ...,  _type == "imageWithAlt" => {   alt,  crop,  hotspot,  "asset": asset->{ _id, url, metadata { lqip } } } },    "notes": *[_type == "post" && references(^._id) && defined(slug.current)] | order(publishedAt desc, _id desc){        _id,  title,  "slug": slug.current,  publishedAt    }  }
 export type ProjectQueryResult = {
   title: string;
   kind: "openSource" | "personal" | "professional";
@@ -854,6 +854,55 @@ export type ProjectQueryResult = {
         transcript: string;
       }
   > | null;
+  body: Array<
+    | {
+        children?: Array<{
+          marks?: Array<string>;
+          text?: string;
+          _type: "span";
+          _key: string;
+        }>;
+        style?: "h2" | "h3" | "normal";
+        listItem?: "bullet" | "number";
+        markDefs?: Array<{
+          href: string;
+          _type: "link";
+          _key: string;
+        }>;
+        level?: number;
+        _type: "block";
+        _key: string;
+      }
+    | {
+        _key: string;
+        _type: "callout";
+        tone: "note" | "tip" | "warning";
+        text: string;
+      }
+    | {
+        _key: string;
+        _type: "code";
+        language?: string;
+        filename?: string;
+        code?: string;
+        highlightedLines?: Array<number>;
+      }
+    | {
+        _key: string;
+        _type: "imageWithAlt";
+        asset: {
+          _id: string;
+          url: string;
+          metadata: {
+            lqip: string | null;
+          } | null;
+        };
+        media?: unknown;
+        hotspot: SanityImageHotspot | null;
+        crop: SanityImageCrop | null;
+        alt: string;
+      }
+  > | null;
   notes: Array<{
     _id: string;
     title: string;
@@ -871,13 +920,13 @@ declare global {
     '*[_type == "post" && slug.current == $before][0]{\n    "posts": *[_type == "post" && defined(slug.current) && (\n      publishedAt < ^.publishedAt || (publishedAt == ^.publishedAt && _id < ^._id)\n    )] | order(publishedAt desc, _id desc)[0...$limit]{\n      \n  \n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt\n,\n  excerpt,\n  coverImage{ \n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip } }\n }\n\n    }\n  }': OlderPostsQueryResult;
     '*[_type == "post" && defined(slug.current)] | order(publishedAt desc, _id desc)[0...$limit]{\n    \n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt\n\n  }': LatestPostsQueryResult;
     '*[_type == "post" && defined(slug.current)] | order(publishedAt desc, _id desc).slug.current': PostSlugsQueryResult;
-    '*[_type == "post" && slug.current == $slug][0]{\n    title,\n    publishedAt,\n    coverImage{ \n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip } }\n },\n    body[]{\n      ...,\n      _type == "imageWithAlt" => { \n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip } }\n }\n    }\n  }': PostQueryResult;
+    '*[_type == "post" && slug.current == $slug][0]{\n    title,\n    publishedAt,\n    coverImage{ \n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip } }\n },\n    body[]{ \n  ...,\n  _type == "imageWithAlt" => { \n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip } }\n }\n }\n  }': PostQueryResult;
     '*[_type == "profile" && _id == "profile"][0]{ name }': ProfileNameQueryResult;
     '*[_type == "profile" && _id == "profile"][0]{\n    experience[]{ _key, role, organization, location, start, end, highlights },\n    education[]{ _key, institution, degree, start, end, grade },\n    research[]{ _key, title, kind, institution, start, end, summary, proofUrl },\n    skillGroups[]{ _key, label, skills },\n    certifications[]{ _key, title, issuer, date, credentialUrl },\n    judgeProfiles[]{ _key, platform, handle, maxRating, title, url },\n    achievements[]{ _key, title, event, date, proofUrl },\n    practiceRepos[]{ _key, label, url },\n    "resumePdf": resumeFile.asset->{ url, size }\n  }': ResumeQueryResult;
     '*[_type == "profile" && _id == "profile"][0]{\n    name,\n    role,\n    statement,\n    experience[]{ _key, role, organization, start, end },\n    \n  email,\n  location,\n  socialLinks[]{ _key, label, url }\n\n  }': HomeProfileQueryResult;
     '*[_type == "project" && defined(slug.current)] | order(orderRank){\n    _id,\n    title,\n    "slug": slug.current,\n    kind,\n    summary,\n    stack,\n    coverImage{ \n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip } }\n }\n  }': ProjectsQueryResult;
     '*[_type == "project" && defined(slug.current)].slug.current': ProjectSlugsQueryResult;
-    '*[_type == "project" && slug.current == $slug][0]{\n    title,\n    kind,\n    summary,\n    coverImage{ \n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip } }\n },\n    role,\n    collaborators,\n    start,\n    end,\n    stack,\n    links[]{ _key, label, url },\n    responsibilities,\n    problem,\n    decision,\n    tradeoff,\n    outcome,\n    media[]{\n      _key,\n      _type,\n      _type == "imageWithAlt" => { \n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip } }\n },\n      _type == "video" => { url, title, transcript }\n    },\n    "notes": *[_type == "post" && references(^._id) && defined(slug.current)] | order(publishedAt desc, _id desc){\n      \n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt\n\n    }\n  }': ProjectQueryResult;
+    '*[_type == "project" && slug.current == $slug][0]{\n    title,\n    kind,\n    summary,\n    coverImage{ \n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip } }\n },\n    role,\n    collaborators,\n    start,\n    end,\n    stack,\n    links[]{ _key, label, url },\n    responsibilities,\n    problem,\n    decision,\n    tradeoff,\n    outcome,\n    media[]{\n      _key,\n      _type,\n      _type == "imageWithAlt" => { \n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip } }\n },\n      _type == "video" => { url, title, transcript }\n    },\n    body[]{ \n  ...,\n  _type == "imageWithAlt" => { \n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip } }\n }\n },\n    "notes": *[_type == "post" && references(^._id) && defined(slug.current)] | order(publishedAt desc, _id desc){\n      \n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt\n\n    }\n  }': ProjectQueryResult;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

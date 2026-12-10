@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
 
-import { RichText } from "@/features/blog/rich-text/rich-text";
 import { sanityFetch } from "@/sanity/live";
 import { postQuery } from "@/sanity/queries/posts";
 import { CoverImage } from "@/shared/components/content/cover-image";
 import { FullDate } from "@/shared/components/content/date-range";
+import { RichText } from "@/shared/components/rich-text/rich-text";
 
 export async function PostDetail({
   params,

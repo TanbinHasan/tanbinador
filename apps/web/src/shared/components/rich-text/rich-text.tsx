@@ -8,18 +8,20 @@ import {
   toPlainText,
 } from "next-sanity";
 
+import type { PostQueryResult, ProjectQueryResult } from "@/sanity/types";
+import { ExternalLink } from "@/shared/components/content/external-link";
+import { ImageBlock } from "@/shared/components/content/image-block";
 import {
   AnchoredHeading,
   type HeadingLevel,
-} from "@/features/blog/rich-text/anchored-heading";
-import { CalloutBlock } from "@/features/blog/rich-text/callout-block";
-import { CodeBlock } from "@/features/blog/rich-text/code-block";
-import { headingAnchors } from "@/features/blog/rich-text/heading-anchors";
-import type { PostQueryResult } from "@/sanity/types";
-import { ExternalLink } from "@/shared/components/content/external-link";
-import { ImageBlock } from "@/shared/components/content/image-block";
+} from "@/shared/components/rich-text/anchored-heading";
+import { CalloutBlock } from "@/shared/components/rich-text/callout-block";
+import { CodeBlock } from "@/shared/components/rich-text/code-block";
+import { headingAnchors } from "@/shared/components/rich-text/heading-anchors";
 
-export type RichTextValue = InferValue<PostQueryResult>;
+export type RichTextValue = InferValue<PostQueryResult | ProjectQueryResult>;
+
+type TopHeadingLevel = 2 | 3;
 
 type TextBlock = Extract<RichTextValue[number], { _type: "block" }>;
 
@@ -58,13 +60,21 @@ function headingComponent(
   };
 }
 
-export function RichText({ value }: Readonly<{ value: RichTextValue }>) {
-  const anchors = headingAnchors(value);
+export function RichText({
+  value,
+  topHeadingLevel = 2,
+  anchorPrefix = "",
+}: Readonly<{
+  value: RichTextValue;
+  topHeadingLevel?: TopHeadingLevel;
+  anchorPrefix?: string;
+}>) {
+  const anchors = headingAnchors(value, anchorPrefix);
   const components = {
     block: {
       normal: ({ children }) => <p>{children}</p>,
-      h2: headingComponent(2, anchors),
-      h3: headingComponent(3, anchors),
+      h2: headingComponent(topHeadingLevel, anchors),
+      h3: headingComponent(topHeadingLevel === 2 ? 3 : 4, anchors),
     },
     list: {
       bullet: ({ children }) => (

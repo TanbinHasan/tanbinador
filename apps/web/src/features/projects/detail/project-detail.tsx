@@ -8,7 +8,10 @@ import { sanityFetch } from "@/sanity/live";
 import { projectQuery } from "@/sanity/queries/projects";
 import { CoverImage } from "@/shared/components/content/cover-image";
 import { PostLinkList } from "@/shared/components/content/post-link-list";
-import { EntriesSection } from "@/shared/components/layout/section";
+import { EntriesSection, Section } from "@/shared/components/layout/section";
+import { RichText } from "@/shared/components/rich-text/rich-text";
+
+const DEEP_DIVE_ID = "deep-dive";
 
 export async function ProjectDetail({
   params,
@@ -33,6 +36,7 @@ export async function ProjectDetail({
     tradeoff,
     outcome,
     media,
+    body,
     notes,
     ...facts
   } = project;
@@ -57,6 +61,17 @@ export async function ProjectDetail({
             tradeoff={tradeoff}
             outcome={outcome}
           />
+          {body ? (
+            <Section id={DEEP_DIVE_ID} title="Deep dive">
+              <div className="max-w-prose">
+                <RichText
+                  value={body}
+                  topHeadingLevel={3}
+                  anchorPrefix={`${DEEP_DIVE_ID}-`}
+                />
+              </div>
+            </Section>
+          ) : null}
           <EntriesSection
             id="media"
             title="Media"

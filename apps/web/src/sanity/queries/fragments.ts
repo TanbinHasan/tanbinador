@@ -18,6 +18,11 @@ export const imageFields = /* groq */ `
   "asset": asset->{ _id, url, metadata { lqip } }
 `;
 
+export const richTextFields = /* groq */ `
+  ...,
+  _type == "imageWithAlt" => { ${imageFields} }
+`;
+
 export const postListFields = /* groq */ `
   ${postLinkFields},
   excerpt,

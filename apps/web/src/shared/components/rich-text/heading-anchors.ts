@@ -1,6 +1,6 @@
 import { stegaClean, toPlainText } from "next-sanity";
 
-import type { RichTextValue } from "@/features/blog/rich-text/rich-text";
+import type { RichTextValue } from "@/shared/components/rich-text/rich-text";
 
 const HEADING_STYLES: ReadonlySet<string> = new Set(["h2", "h3"]);
 const FALLBACK_SLUG = "section";
@@ -23,6 +23,7 @@ function uniqueSlug(base: string, taken: ReadonlySet<string>): string {
 
 export function headingAnchors(
   value: RichTextValue,
+  prefix: string,
 ): ReadonlyMap<string, string> {
   const anchors = new Map<string, string>();
   const taken = new Set<string>();
@@ -36,7 +37,7 @@ export function headingAnchors(
     const base = slugify(stegaClean(toPlainText([block]))) || FALLBACK_SLUG;
     const anchor = uniqueSlug(base, taken);
     taken.add(anchor);
-    anchors.set(block._key, anchor);
+    anchors.set(block._key, `${prefix}${anchor}`);
   }
   return anchors;
 }
