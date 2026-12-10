@@ -6,6 +6,7 @@ import {
   type SortOrdering,
 } from "sanity";
 import { richText } from "../objects/rich-text";
+import { seo } from "../objects/seo";
 import { SUMMARY_MAX_LENGTH } from "../shared/constants";
 import { coverImageField } from "../shared/cover-image-field";
 import { slugField } from "../shared/slug-field";
@@ -14,6 +15,7 @@ import { project } from "./project";
 const GROUP = {
   identity: "identity",
   body: "body",
+  seo: "seo",
 } as const;
 
 export const POST_NEWEST_FIRST = {
@@ -37,6 +39,7 @@ export const post = defineType({
   groups: [
     { name: GROUP.identity, title: "Identity", default: true },
     { name: GROUP.body, title: "Body" },
+    { name: GROUP.seo, title: "SEO" },
   ],
   fields: [
     defineField({
@@ -77,6 +80,14 @@ export const post = defineType({
       type: richText.name,
       group: GROUP.body,
       validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: seo.name,
+      title: "SEO",
+      type: seo.name,
+      group: GROUP.seo,
+      description:
+        "Optional. Falls back to title, excerpt, and cover image (then site default).",
     }),
   ],
   preview: {
