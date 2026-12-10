@@ -20,6 +20,7 @@ import {
   CASE_STUDY_SECTION_MAX_LENGTH,
   SUMMARY_MAX_LENGTH,
 } from "../shared/constants";
+import { coverImageField } from "../shared/cover-image-field";
 import { dateRangeFields } from "../shared/date-range";
 import { slugField } from "../shared/slug-field";
 
@@ -96,14 +97,7 @@ export const project = defineType({
       group: GROUP.identity,
       validation: (rule) => rule.required().max(SUMMARY_MAX_LENGTH),
     }),
-    defineField({
-      name: "coverImage",
-      title: "Cover image",
-      type: imageWithAlt.name,
-      group: GROUP.identity,
-      description:
-        "Shown on project cards; sharing image when SEO has none. Optional.",
-    }),
+    coverImageField({ group: GROUP.identity }),
     defineField({
       name: "links",
       type: "array",

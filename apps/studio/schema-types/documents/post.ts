@@ -1,6 +1,12 @@
 import { ComposeIcon } from "@sanity/icons/Compose";
-import { defineField, defineType, type SortOrdering } from "sanity";
+import {
+  defineField,
+  defineType,
+  type PreviewValue,
+  type SortOrdering,
+} from "sanity";
 import { SUMMARY_MAX_LENGTH } from "../shared/constants";
+import { coverImageField } from "../shared/cover-image-field";
 import { slugField } from "../shared/slug-field";
 import { project } from "./project";
 
@@ -17,6 +23,7 @@ export const POST_NEWEST_FIRST = {
 interface PostPreview {
   title?: string;
   publishedAt?: string;
+  media?: PreviewValue["media"];
 }
 
 export const post = defineType({
@@ -42,6 +49,7 @@ export const post = defineType({
       description: "Shown in post lists; search description when SEO has none.",
       validation: (rule) => rule.required().max(SUMMARY_MAX_LENGTH),
     }),
+    coverImageField({ group: GROUP.identity }),
     defineField({
       name: "publishedAt",
       title: "Published at",
@@ -61,13 +69,14 @@ export const post = defineType({
     }),
   ],
   preview: {
-    select: { title: "title", publishedAt: "publishedAt" },
-    prepare({ title, publishedAt }: PostPreview) {
+    select: { title: "title", publishedAt: "publishedAt", media: "coverImage" },
+    prepare({ title, publishedAt, media }: PostPreview) {
       return {
         title,
         subtitle: publishedAt
           ? new Date(publishedAt).toLocaleDateString()
           : undefined,
+        media,
       };
     },
   },
