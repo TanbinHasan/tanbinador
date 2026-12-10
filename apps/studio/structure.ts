@@ -6,6 +6,7 @@ import type {
   StructureBuilder,
   StructureResolverContext,
 } from "sanity/structure";
+import { POST_NEWEST_FIRST, post } from "./schema-types/documents/post";
 import { project } from "./schema-types/documents/project";
 
 export function structure(
@@ -15,12 +16,27 @@ export function structure(
   return S.defaults()
     .items(
       S.documentTypeListItems().map((item) =>
-        item.getId() === project.name
-          ? orderableProjectList(S, context, item)
-          : item,
+        customizeListItem(S, context, item),
       ),
     )
     .singletons();
+}
+
+function customizeListItem(
+  S: StructureBuilder,
+  context: StructureResolverContext,
+  item: ListItemBuilder,
+): ListItemBuilder | ListItem {
+  switch (item.getId()) {
+    case project.name:
+      return orderableProjectList(S, context, item);
+    case post.name:
+      return item.child(
+        S.documentTypeList(post.name).defaultOrdering(POST_NEWEST_FIRST.by),
+      );
+    default:
+      return item;
+  }
 }
 
 function orderableProjectList(

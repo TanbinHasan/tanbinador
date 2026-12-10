@@ -1,3 +1,4 @@
+import { post } from "./documents/post";
 import { profile } from "./documents/profile";
 import { project } from "./documents/project";
 import { siteSettings } from "./documents/site-settings";
@@ -17,6 +18,7 @@ import { tagList } from "./objects/tag-list";
 import { video } from "./objects/video";
 
 export const schemaTypes = [
+  post,
   profile,
   project,
   siteSettings,
