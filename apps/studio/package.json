@@ -12,7 +12,7 @@
     "start": "sanity start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "typegen": "sanity schema extract && sanity typegen generate"
+    "typegen": "sanity schema extract --force && sanity typegen generate"
   },
   "keywords": [
     "sanity"

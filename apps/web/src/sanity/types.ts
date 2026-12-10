@@ -514,3 +514,21 @@ export type AllSanitySchemaTypes =
   | SanityAssetSourceData
   | SanityImageAsset
   | Geopoint;
+
+// Source: ../web/src/sanity/queries/profile.ts
+// Variable: profileNameQuery
+// Query: *[_type == "profile" && _id == "profile"][0]{ name }
+export type ProfileNameQueryResult = {
+  name: string;
+} | null;
+
+// Query TypeMap
+declare global {
+  interface SanityQueries {
+    '*[_type == "profile" && _id == "profile"][0]{ name }': ProfileNameQueryResult;
+  }
+}
+// Lets @sanity/client releases that predate the global registry read it too
+declare module "@sanity/client" {
+  interface SanityQueries extends globalThis.SanityQueries {}
+}

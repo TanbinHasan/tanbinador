@@ -42,7 +42,7 @@ Follow established best practices. On conflict, the generic `AGENTS.md` wins.
 - **Next.js:** before writing Next code, read the docs for the installed version in `apps/web/node_modules/next/dist/docs/`. Keep the managed blocks in `apps/web/AGENTS.md`.
 - **Tests:** no unit tests (owner decision). Playwright + axe from P4.
 - **Sanity** (from P2):
-  - Fetch only with `sanityFetch` from `src/sanity/live.ts`, never `client.fetch` in UI. Page (`draftMode()`) → dynamic layer (`params` + preview options) → `'use cache'` component
+  - Fetch only with `sanityFetch` from `src/sanity/live.ts`, never `client.fetch` in UI. Page (`draftMode()`) → dynamic layer (`params` + preview options) → component calls `sanityFetch` (`live.ts` holds the one `'use cache'` boundary; no extra per-fetch functions)
   - Queries: `src/sanity/queries/<feature>.ts`, wrapped in `defineQuery`, named `<thing>Query`; shared projections only in `queries/fragments.ts`; always project fields, use `$params`, include `_key` in arrays
   - Types only from `src/sanity/types.ts` (TypeGen). Run `pnpm typegen` after any schema or query change
   - Schemas: `defineType` / `defineField` / `defineArrayMember`; icon + `preview` + validation on every type; images with `hotspot` + required `alt`; singletons with a fixed `_id`; slugs read-only after first publish; deprecate fields, never delete them
