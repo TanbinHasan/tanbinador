@@ -6,7 +6,7 @@ const MONTH_YEAR = new Intl.DateTimeFormat("en", {
 
 const ONGOING_LABEL = "Present";
 
-function MonthYear({ date }: Readonly<{ date: string }>) {
+export function MonthYear({ date }: Readonly<{ date: string }>) {
   return <time dateTime={date}>{MONTH_YEAR.format(new Date(date))}</time>;
 }
 

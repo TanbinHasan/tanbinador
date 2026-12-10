@@ -7,7 +7,10 @@ export const profileNameQuery = defineQuery(
 export const resumeQuery = defineQuery(
   `*[_type == "profile" && _id == "profile"][0]{
     experience[]{ _key, role, organization, location, start, end, highlights },
-    education[]{ _key, institution, degree, start, end, grade }
+    education[]{ _key, institution, degree, start, end, grade },
+    research[]{ _key, title, kind, institution, start, end, summary, proofUrl },
+    skillGroups[]{ _key, label, skills },
+    certifications[]{ _key, title, issuer, date, credentialUrl }
   }`,
 );
 
