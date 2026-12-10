@@ -636,6 +636,18 @@ export type HomeProfileQueryResult = {
   }> | null;
 } | null;
 
+// Source: ../web/src/sanity/queries/projects.ts
+// Variable: projectsQuery
+// Query: *[_type == "project" && defined(slug.current)] | order(orderRank){    _id,    title,    "slug": slug.current,    kind,    summary,    stack  }
+export type ProjectsQueryResult = Array<{
+  _id: string;
+  title: string;
+  slug: string;
+  kind: "openSource" | "personal" | "professional";
+  summary: string;
+  stack: TagList;
+}>;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
@@ -644,6 +656,7 @@ declare global {
     '*[_type == "profile" && _id == "profile"][0]{ name }': ProfileNameQueryResult;
     '*[_type == "profile" && _id == "profile"][0]{\n    experience[]{ _key, role, organization, location, start, end, highlights },\n    education[]{ _key, institution, degree, start, end, grade },\n    research[]{ _key, title, kind, institution, start, end, summary, proofUrl },\n    skillGroups[]{ _key, label, skills },\n    certifications[]{ _key, title, issuer, date, credentialUrl },\n    judgeProfiles[]{ _key, platform, handle, maxRating, title, url },\n    achievements[]{ _key, title, event, date, proofUrl },\n    practiceRepos[]{ _key, label, url },\n    "resumePdf": resumeFile.asset->{ url, size }\n  }': ResumeQueryResult;
     '*[_type == "profile" && _id == "profile"][0]{\n    name,\n    role,\n    statement,\n    experience[]{ _key, role, organization, start, end },\n    \n  email,\n  location,\n  socialLinks[]{ _key, label, url }\n\n  }': HomeProfileQueryResult;
+    '*[_type == "project" && defined(slug.current)] | order(orderRank){\n    _id,\n    title,\n    "slug": slug.current,\n    kind,\n    summary,\n    stack\n  }': ProjectsQueryResult;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too
