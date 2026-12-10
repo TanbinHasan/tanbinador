@@ -5,7 +5,7 @@ import {
   type SlugInputProps,
 } from "sanity";
 
-export function ProjectSlugInput(props: Readonly<SlugInputProps>) {
+export function LockedSlugInput(props: Readonly<SlugInputProps>) {
   const documentId = useFormValue(["_id"]);
 
   if (props.readOnly || typeof documentId !== "string") {

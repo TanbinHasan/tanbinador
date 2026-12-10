@@ -9,7 +9,6 @@ import {
   defineType,
   type FieldDefinition,
 } from "sanity";
-import { ProjectSlugInput } from "../../components/project-slug-input";
 import { bulletList } from "../objects/bullet-list";
 import { imageWithAlt } from "../objects/image-with-alt";
 import { link } from "../objects/link";
@@ -19,11 +18,10 @@ import { tagList } from "../objects/tag-list";
 import { video } from "../objects/video";
 import {
   CASE_STUDY_SECTION_MAX_LENGTH,
-  SLUG_FORMAT_MESSAGE,
-  SLUG_PATTERN,
   SUMMARY_MAX_LENGTH,
 } from "../shared/constants";
 import { dateRangeFields } from "../shared/date-range";
+import { slugField } from "../shared/slug-field";
 
 const PROJECT_TYPE = "project";
 
@@ -83,21 +81,7 @@ export const project = defineType({
       group: GROUP.identity,
       validation: (rule) => rule.required(),
     }),
-    defineField({
-      name: "slug",
-      type: "slug",
-      group: GROUP.identity,
-      options: { source: "title" },
-      description: "Used in the project URL. Locks after first publication.",
-      components: { input: ProjectSlugInput },
-      validation: (rule) =>
-        rule.required().custom((value) => {
-          if (!value?.current || SLUG_PATTERN.test(value.current)) {
-            return true;
-          }
-          return SLUG_FORMAT_MESSAGE;
-        }),
-    }),
+    slugField({ group: GROUP.identity }),
     defineField({
       name: "kind",
       type: "string",
