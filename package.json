@@ -17,7 +17,8 @@
     "typecheck": "pnpm --recursive run typecheck",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "pnpm format:check && pnpm lint && pnpm typecheck"
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck",
+    "typegen": "pnpm --filter @tanbinador/studio run typegen"
   },
   "devDependencies": {
     "prettier": "^3.10.2",

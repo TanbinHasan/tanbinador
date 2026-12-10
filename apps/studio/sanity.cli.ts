@@ -13,4 +13,12 @@ export default defineCliConfig({
      */
     autoUpdates: false,
   },
+  schemaExtraction: {
+    enforceRequiredFields: true,
+  },
+  typegen: {
+    path: "../web/src/**/*.{ts,tsx}",
+    generates: "../web/src/sanity/types.ts",
+    formatGeneratedCode: true,
+  },
 });

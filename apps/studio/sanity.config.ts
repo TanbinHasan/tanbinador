@@ -1,8 +1,11 @@
 import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
+import { codeInput } from "@sanity/code-input";
 import { visionTool } from "@sanity/vision";
 import { dataset, projectId } from "./env";
-import { schemaTypes } from "./schemaTypes";
+import { schemaTypes } from "./schema-types";
+import { hideDeleteOnSingletons, SINGLETONS } from "./singletons";
+import { structure } from "./structure";
 
 export default defineConfig({
   name: "default",
@@ -11,9 +14,14 @@ export default defineConfig({
   projectId,
   dataset,
 
-  plugins: [structureTool(), visionTool()],
+  plugins: [structureTool({ structure }), codeInput(), visionTool()],
 
   schema: {
     types: schemaTypes,
+  },
+
+  document: {
+    singletons: SINGLETONS,
+    actions: hideDeleteOnSingletons,
   },
 });
