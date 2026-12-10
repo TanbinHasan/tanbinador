@@ -532,6 +532,29 @@ export type ProfileNameQueryResult = {
 } | null;
 
 // Source: ../web/src/sanity/queries/profile.ts
+// Variable: resumeQuery
+// Query: *[_type == "profile" && _id == "profile"][0]{    experience[]{ _key, role, organization, location, start, end, highlights },    education[]{ _key, institution, degree, start, end, grade }  }
+export type ResumeQueryResult = {
+  experience: Array<{
+    _key: string;
+    role: string;
+    organization: string;
+    location: string | null;
+    start: string;
+    end: string | null;
+    highlights: BulletList;
+  }> | null;
+  education: Array<{
+    _key: string;
+    institution: string;
+    degree: string;
+    start: string;
+    end: string | null;
+    grade: string | null;
+  }> | null;
+} | null;
+
+// Source: ../web/src/sanity/queries/profile.ts
 // Variable: profileHeroQuery
 // Query: *[_type == "profile" && _id == "profile"][0]{ name, role, statement }
 export type ProfileHeroQueryResult = {
@@ -545,6 +568,7 @@ declare global {
   interface SanityQueries {
     '{\n  "projects": defined(*[_type == "project"][0]._id),\n  "blog": defined(*[_type == "post"][0]._id),\n  "resume": defined(*[_type == "profile" && _id == "profile" && (\n    defined(resumeFile.asset) ||\n    defined(experience[0]) ||\n    defined(education[0]) ||\n    defined(skillGroups[0]) ||\n    defined(research[0]) ||\n    defined(certifications[0]) ||\n    defined(judgeProfiles[0]) ||\n    defined(practiceRepos[0]) ||\n    defined(achievements[0])\n  )][0]._id)\n}': NavigationQueryResult;
     '*[_type == "profile" && _id == "profile"][0]{ name }': ProfileNameQueryResult;
+    '*[_type == "profile" && _id == "profile"][0]{\n    experience[]{ _key, role, organization, location, start, end, highlights },\n    education[]{ _key, institution, degree, start, end, grade }\n  }': ResumeQueryResult;
     '*[_type == "profile" && _id == "profile"][0]{ name, role, statement }': ProfileHeroQueryResult;
   }
 }

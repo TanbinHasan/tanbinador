@@ -1,0 +1,24 @@
+const MONTH_YEAR = new Intl.DateTimeFormat("en", {
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+const ONGOING_LABEL = "Present";
+
+function MonthYear({ date }: Readonly<{ date: string }>) {
+  return <time dateTime={date}>{MONTH_YEAR.format(new Date(date))}</time>;
+}
+
+export function DateRange({
+  start,
+  end,
+}: Readonly<{ start: string; end: string | null }>) {
+  return (
+    <>
+      <MonthYear date={start} />
+      {" - "}
+      {end ? <MonthYear date={end} /> : ONGOING_LABEL}
+    </>
+  );
+}
