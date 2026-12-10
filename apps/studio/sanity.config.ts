@@ -1,5 +1,6 @@
 import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
+import { codeInput } from "@sanity/code-input";
 import { visionTool } from "@sanity/vision";
 import { dataset, projectId } from "./env";
 import { schemaTypes } from "./schema-types";
@@ -13,7 +14,7 @@ export default defineConfig({
   projectId,
   dataset,
 
-  plugins: [structureTool({ structure }), visionTool()],
+  plugins: [structureTool({ structure }), codeInput(), visionTool()],
 
   schema: {
     types: schemaTypes,
