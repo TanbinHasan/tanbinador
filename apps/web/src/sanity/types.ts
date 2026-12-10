@@ -537,6 +537,17 @@ export type NavigationQueryResult = {
   resume: false | true;
 };
 
+// Source: ../web/src/sanity/queries/posts.ts
+// Variable: postsQuery
+// Query: *[_type == "post" && defined(slug.current)] | order(publishedAt desc){    _id,    title,    "slug": slug.current,    excerpt,    publishedAt  }
+export type PostsQueryResult = Array<{
+  _id: string;
+  title: string;
+  slug: string;
+  excerpt: string;
+  publishedAt: string;
+}>;
+
 // Source: ../web/src/sanity/queries/profile.ts
 // Variable: profileNameQuery
 // Query: *[_type == "profile" && _id == "profile"][0]{ name }
@@ -682,6 +693,7 @@ declare global {
   interface SanityQueries {
     '*[_type == "profile" && _id == "profile"][0]{ \n  email,\n  location,\n  socialLinks[]{ _key, label, url }\n }': ContactQueryResult;
     '{\n  "projects": defined(*[_type == "project"][0]._id),\n  "blog": defined(*[_type == "post"][0]._id),\n  "resume": defined(*[_type == "profile" && _id == "profile" && (\n    defined(resumeFile.asset) ||\n    defined(experience[0]) ||\n    defined(education[0]) ||\n    defined(skillGroups[0]) ||\n    defined(research[0]) ||\n    defined(certifications[0]) ||\n    defined(judgeProfiles[0]) ||\n    defined(practiceRepos[0]) ||\n    defined(achievements[0])\n  )][0]._id)\n}': NavigationQueryResult;
+    '*[_type == "post" && defined(slug.current)] | order(publishedAt desc){\n    _id,\n    title,\n    "slug": slug.current,\n    excerpt,\n    publishedAt\n  }': PostsQueryResult;
     '*[_type == "profile" && _id == "profile"][0]{ name }': ProfileNameQueryResult;
     '*[_type == "profile" && _id == "profile"][0]{\n    experience[]{ _key, role, organization, location, start, end, highlights },\n    education[]{ _key, institution, degree, start, end, grade },\n    research[]{ _key, title, kind, institution, start, end, summary, proofUrl },\n    skillGroups[]{ _key, label, skills },\n    certifications[]{ _key, title, issuer, date, credentialUrl },\n    judgeProfiles[]{ _key, platform, handle, maxRating, title, url },\n    achievements[]{ _key, title, event, date, proofUrl },\n    practiceRepos[]{ _key, label, url },\n    "resumePdf": resumeFile.asset->{ url, size }\n  }': ResumeQueryResult;
     '*[_type == "profile" && _id == "profile"][0]{\n    name,\n    role,\n    statement,\n    experience[]{ _key, role, organization, start, end },\n    \n  email,\n  location,\n  socialLinks[]{ _key, label, url }\n\n  }': HomeProfileQueryResult;
