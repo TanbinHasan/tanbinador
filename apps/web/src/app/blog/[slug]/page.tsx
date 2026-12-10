@@ -4,7 +4,7 @@ import { Suspense } from "react";
 
 import { PostDetail } from "@/features/blog/article/post-detail";
 import { PostDetailSkeleton } from "@/features/blog/article/post-detail-skeleton";
-import { sanityFetch } from "@/sanity/live";
+import { previewOptions, sanityFetch } from "@/sanity/live";
 import { postSlugsQuery } from "@/sanity/queries/posts";
 import { Container } from "@/shared/components/layout/container";
 import { routes } from "@/shared/lib/routes";
@@ -19,7 +19,8 @@ export async function generateStaticParams() {
   return slugParams(slugs);
 }
 
-export default function PostPage({ params }: PageProps<"/blog/[slug]">) {
+export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
+  const preview = await previewOptions();
   return (
     <Container className="py-16">
       <Link
@@ -30,7 +31,7 @@ export default function PostPage({ params }: PageProps<"/blog/[slug]">) {
         All posts
       </Link>
       <Suspense fallback={<PostDetailSkeleton />}>
-        <PostDetail params={params} />
+        <PostDetail params={params} preview={preview} />
       </Suspense>
     </Container>
   );

@@ -6,18 +6,21 @@ import {
 } from "@/features/blog/list/pagination";
 import { PostList } from "@/features/blog/list/post-list";
 import { PostsPagination } from "@/features/blog/list/posts-pagination";
-import { sanityFetch } from "@/sanity/live";
+import { type PreviewOptions, sanityFetch } from "@/sanity/live";
 import { olderPostsQuery } from "@/sanity/queries/posts";
 
 export async function OlderPosts({
   params,
-}: Readonly<{ params: PageProps<"/blog/before/[slug]">["params"] }>) {
+  preview,
+}: Readonly<{
+  params: PageProps<"/blog/before/[slug]">["params"];
+  preview: PreviewOptions;
+}>) {
   const { slug } = await params;
   const { data } = await sanityFetch({
     query: olderPostsQuery,
     params: { before: slug, limit: POSTS_FETCH_LIMIT },
-    perspective: "published",
-    stega: false,
+    ...preview,
   });
   if (!data?.posts.length) {
     notFound();

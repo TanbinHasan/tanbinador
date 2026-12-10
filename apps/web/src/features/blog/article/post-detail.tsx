@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 
-import { sanityFetch } from "@/sanity/live";
+import { type PreviewOptions, sanityFetch } from "@/sanity/live";
 import { postQuery } from "@/sanity/queries/posts";
 import { CoverImage } from "@/shared/components/content/cover-image";
 import { FullDate } from "@/shared/components/content/date-range";
@@ -8,13 +8,16 @@ import { RichText } from "@/shared/components/rich-text/rich-text";
 
 export async function PostDetail({
   params,
-}: Readonly<{ params: PageProps<"/blog/[slug]">["params"] }>) {
+  preview,
+}: Readonly<{
+  params: PageProps<"/blog/[slug]">["params"];
+  preview: PreviewOptions;
+}>) {
   const { slug } = await params;
   const { data: post } = await sanityFetch({
     query: postQuery,
     params: { slug },
-    perspective: "published",
-    stega: false,
+    ...preview,
   });
   if (!post) {
     notFound();
