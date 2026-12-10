@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+import { assertPublished } from "@/sanity/assert-published";
 import { sanityFetch } from "@/sanity/live";
 import { profileNameQuery } from "@/sanity/queries/profile";
 import { SiteFooter } from "@/shared/components/layout/site-footer";
@@ -19,9 +20,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     perspective: "published",
     stega: false,
   });
-  if (!profile) {
-    throw new Error("No published profile. Publish the Profile in Studio.");
-  }
+  assertPublished(profile, "profile");
   return (
     <html lang="en" className={ROOT_HTML_CLASS_NAME}>
       <body className="flex min-h-svh flex-col">

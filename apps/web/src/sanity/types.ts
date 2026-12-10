@@ -522,10 +522,20 @@ export type ProfileNameQueryResult = {
   name: string;
 } | null;
 
+// Source: ../web/src/sanity/queries/profile.ts
+// Variable: profileHeroQuery
+// Query: *[_type == "profile" && _id == "profile"][0]{ name, role, statement }
+export type ProfileHeroQueryResult = {
+  name: string;
+  role: string;
+  statement: string;
+} | null;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
     '*[_type == "profile" && _id == "profile"][0]{ name }': ProfileNameQueryResult;
+    '*[_type == "profile" && _id == "profile"][0]{ name, role, statement }': ProfileHeroQueryResult;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too
