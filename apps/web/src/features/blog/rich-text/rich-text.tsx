@@ -27,7 +27,11 @@ const BLOCK_TYPES = {
     <CalloutBlock tone={stegaClean(value.tone)} text={value.text} />
   ),
   code: ({ value }) => (
-    <CodeBlock code={value.code} filename={value.filename} />
+    <CodeBlock
+      code={value.code}
+      filename={value.filename}
+      language={stegaClean(value.language)}
+    />
   ),
 } satisfies InferStrictComponents<RichTextValue>["types"];
 

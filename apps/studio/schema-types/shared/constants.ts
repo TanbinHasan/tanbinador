@@ -21,3 +21,6 @@ export const HTTPS_ONLY = {
 
 // Labels
 export const ONGOING_LABEL = "Present";
+
+// Code block language for no highlighting (Shiki's `text`); the rest come from Shiki
+export const PLAIN_TEXT_LANGUAGE = { title: "Plain text", value: "text" };
