@@ -51,6 +51,7 @@ Follow established best practices. On conflict, the generic `AGENTS.md` wins.
   - `<SanityLive />` and `<VisualEditing />` render only in draft mode
 - **Constants:** Studio validation limits, formats and labels live in `apps/studio/schema-types/shared/constants.ts`, grouped in blocks with a one-line comment each (exception to generic §4 Comments).
 - **Theme:** dark only: `<html class="dark">` is fixed, one dark token set, no light theme or toggle.
+- **Caching:** Cache Components defaults only; no opt-out route segment config (`instant = false`, `dynamic`, `revalidate`). Read URL data inside `<Suspense>`.
 - **External links:** every link to another site opens in a new tab, only through `NewTabLink` / `ExternalLink` in `apps/web/src/shared/components/content/external-link.tsx`. Internal links, `mailto:` and downloads stay in the same tab.
 - **Datasets:** `production` holds real content; `development` holds a copy of it and shows a "Development data" banner. Tests create and delete their own documents and never edit copied content.
 - **Location-independent:** paths relative to the repo root; never the folder name or an absolute home path in any file.
