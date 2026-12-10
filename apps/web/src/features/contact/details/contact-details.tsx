@@ -1,6 +1,7 @@
 import { Mail } from "lucide-react";
 
 import type { ContactQueryResult } from "@/sanity/types";
+import { NewTabLink } from "@/shared/components/content/external-link";
 import { Button } from "@/shared/components/ui/button";
 
 export function ContactDetails({
@@ -25,7 +26,7 @@ export function ContactDetails({
         {socialLinks?.map(({ _key, label, url }) => (
           <li key={_key}>
             <Button asChild variant="outline">
-              <a href={url}>{label}</a>
+              <NewTabLink href={url}>{label}</NewTabLink>
             </Button>
           </li>
         ))}
