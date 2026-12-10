@@ -2,21 +2,15 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { Container } from "@/shared/components/layout/container";
-import {
-  type NavItem,
-  NavLinks,
-} from "@/shared/components/layout/header/nav-links";
+import { NavLinks } from "@/shared/components/layout/header/nav-links";
 import { SiteNav } from "@/shared/components/layout/header/site-nav";
+import type { NavItem } from "@/shared/lib/navigation";
 import { routes } from "@/shared/lib/routes";
 
-const NAV_ITEMS: readonly NavItem[] = [
-  { label: "Projects", href: routes.projects },
-  { label: "Blog", href: routes.blog },
-  { label: "Resume", href: routes.resume },
-  { label: "Contact", href: routes.contact },
-];
-
-export function SiteHeader({ name }: Readonly<{ name: string }>) {
+export function SiteHeader({
+  name,
+  navItems,
+}: Readonly<{ name: string; navItems: readonly NavItem[] }>) {
   return (
     <>
       <a
@@ -35,8 +29,8 @@ export function SiteHeader({ name }: Readonly<{ name: string }>) {
           </Link>
           <nav aria-label="Main">
             {/* usePathname suspends on routes with unknown dynamic params (Cache Components). */}
-            <Suspense fallback={<NavLinks items={NAV_ITEMS} />}>
-              <SiteNav items={NAV_ITEMS} />
+            <Suspense fallback={<NavLinks items={navItems} />}>
+              <SiteNav items={navItems} />
             </Suspense>
           </nav>
         </Container>

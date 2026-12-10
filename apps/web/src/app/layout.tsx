@@ -3,10 +3,12 @@ import "./globals.css";
 
 import { assertPublished } from "@/sanity/assert-published";
 import { sanityFetch } from "@/sanity/live";
+import { navigationQuery } from "@/sanity/queries/navigation";
 import { profileNameQuery } from "@/sanity/queries/profile";
 import { SiteFooter } from "@/shared/components/layout/site-footer";
 import { SiteHeader } from "@/shared/components/layout/header/site-header";
 import { SmokeBackground } from "@/shared/components/background/smoke-background";
+import { visibleNavItems } from "@/shared/lib/navigation";
 import { ROOT_HTML_CLASS_NAME } from "@/shared/lib/root-html";
 
 export const metadata: Metadata = {
@@ -15,16 +17,23 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const { data: profile } = await sanityFetch({
-    query: profileNameQuery,
-    perspective: "published",
-    stega: false,
-  });
+  const [{ data: profile }, { data: sections }] = await Promise.all([
+    sanityFetch({
+      query: profileNameQuery,
+      perspective: "published",
+      stega: false,
+    }),
+    sanityFetch({
+      query: navigationQuery,
+      perspective: "published",
+      stega: false,
+    }),
+  ]);
   assertPublished(profile, "profile");
   return (
     <html lang="en" className={ROOT_HTML_CLASS_NAME}>
       <body className="flex min-h-svh flex-col">
-        <SiteHeader name={profile.name} />
+        <SiteHeader name={profile.name} navItems={visibleNavItems(sections)} />
         <main id="main" className="flex-1">
           {children}
         </main>

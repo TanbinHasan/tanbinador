@@ -515,6 +515,15 @@ export type AllSanitySchemaTypes =
   | SanityImageAsset
   | Geopoint;
 
+// Source: ../web/src/sanity/queries/navigation.ts
+// Variable: navigationQuery
+// Query: {  "projects": defined(*[_type == "project"][0]._id),  "blog": defined(*[_type == "post"][0]._id),  "resume": defined(*[_type == "profile" && _id == "profile" && (    defined(resumeFile.asset) ||    defined(experience[0]) ||    defined(education[0]) ||    defined(skillGroups[0]) ||    defined(research[0]) ||    defined(certifications[0]) ||    defined(judgeProfiles[0]) ||    defined(practiceRepos[0]) ||    defined(achievements[0])  )][0]._id)}
+export type NavigationQueryResult = {
+  projects: false | true;
+  blog: false | true;
+  resume: false | true;
+};
+
 // Source: ../web/src/sanity/queries/profile.ts
 // Variable: profileNameQuery
 // Query: *[_type == "profile" && _id == "profile"][0]{ name }
@@ -534,6 +543,7 @@ export type ProfileHeroQueryResult = {
 // Query TypeMap
 declare global {
   interface SanityQueries {
+    '{\n  "projects": defined(*[_type == "project"][0]._id),\n  "blog": defined(*[_type == "post"][0]._id),\n  "resume": defined(*[_type == "profile" && _id == "profile" && (\n    defined(resumeFile.asset) ||\n    defined(experience[0]) ||\n    defined(education[0]) ||\n    defined(skillGroups[0]) ||\n    defined(research[0]) ||\n    defined(certifications[0]) ||\n    defined(judgeProfiles[0]) ||\n    defined(practiceRepos[0]) ||\n    defined(achievements[0])\n  )][0]._id)\n}': NavigationQueryResult;
     '*[_type == "profile" && _id == "profile"][0]{ name }': ProfileNameQueryResult;
     '*[_type == "profile" && _id == "profile"][0]{ name, role, statement }': ProfileHeroQueryResult;
   }
