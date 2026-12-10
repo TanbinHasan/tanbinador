@@ -2,10 +2,10 @@ import { notFound } from "next/navigation";
 
 import { CaseStudy } from "@/features/projects/detail/case-study";
 import { ProjectFacts } from "@/features/projects/detail/project-facts";
-import { ProjectNotes } from "@/features/projects/detail/project-notes";
 import { PROJECT_KIND_LABELS } from "@/features/projects/project-kinds";
 import { sanityFetch } from "@/sanity/live";
 import { projectQuery } from "@/sanity/queries/projects";
+import { PostLinkList } from "@/shared/components/content/post-link-list";
 import { EntriesSection } from "@/shared/components/layout/section";
 
 export async function ProjectDetail({
@@ -53,7 +53,7 @@ export async function ProjectDetail({
           id="notes"
           title="Notes"
           entries={notes}
-          list={ProjectNotes}
+          list={PostLinkList}
         />
       </div>
     </>

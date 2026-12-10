@@ -3,3 +3,10 @@ export const contactFields = /* groq */ `
   location,
   socialLinks[]{ _key, label, url }
 `;
+
+export const postLinkFields = /* groq */ `
+  _id,
+  title,
+  "slug": slug.current,
+  publishedAt
+`;

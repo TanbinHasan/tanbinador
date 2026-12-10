@@ -1,5 +1,8 @@
 import { defineQuery } from "next-sanity";
 
+// Relative: Sanity TypeGen (run from apps/studio) cannot resolve the @/ alias.
+import { postLinkFields } from "./fragments";
+
 export const projectsQuery = defineQuery(
   `*[_type == "project" && defined(slug.current)] | order(orderRank){
     _id,
@@ -32,10 +35,7 @@ export const projectQuery = defineQuery(
     tradeoff,
     outcome,
     "notes": *[_type == "post" && references(^._id) && defined(slug.current)] | order(publishedAt desc){
-      _id,
-      title,
-      "slug": slug.current,
-      publishedAt
+      ${postLinkFields}
     }
   }`,
 );

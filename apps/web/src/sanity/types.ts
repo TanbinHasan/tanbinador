@@ -539,12 +539,22 @@ export type NavigationQueryResult = {
 
 // Source: ../web/src/sanity/queries/posts.ts
 // Variable: postsQuery
-// Query: *[_type == "post" && defined(slug.current)] | order(publishedAt desc){    _id,    title,    "slug": slug.current,    excerpt,    publishedAt  }
+// Query: *[_type == "post" && defined(slug.current)] | order(publishedAt desc){      _id,  title,  "slug": slug.current,  publishedAt,    excerpt  }
 export type PostsQueryResult = Array<{
   _id: string;
   title: string;
   slug: string;
+  publishedAt: string;
   excerpt: string;
+}>;
+
+// Source: ../web/src/sanity/queries/posts.ts
+// Variable: latestPostsQuery
+// Query: *[_type == "post" && defined(slug.current)] | order(publishedAt desc)[0...$limit]{      _id,  title,  "slug": slug.current,  publishedAt  }
+export type LatestPostsQueryResult = Array<{
+  _id: string;
+  title: string;
+  slug: string;
   publishedAt: string;
 }>;
 
@@ -705,7 +715,7 @@ export type ProjectSlugsQueryResult = Array<string>;
 
 // Source: ../web/src/sanity/queries/projects.ts
 // Variable: projectQuery
-// Query: *[_type == "project" && slug.current == $slug][0]{    title,    kind,    summary,    role,    collaborators,    start,    end,    stack,    links[]{ _key, label, url },    responsibilities,    problem,    decision,    tradeoff,    outcome,    "notes": *[_type == "post" && references(^._id) && defined(slug.current)] | order(publishedAt desc){      _id,      title,      "slug": slug.current,      publishedAt    }  }
+// Query: *[_type == "project" && slug.current == $slug][0]{    title,    kind,    summary,    role,    collaborators,    start,    end,    stack,    links[]{ _key, label, url },    responsibilities,    problem,    decision,    tradeoff,    outcome,    "notes": *[_type == "post" && references(^._id) && defined(slug.current)] | order(publishedAt desc){        _id,  title,  "slug": slug.current,  publishedAt    }  }
 export type ProjectQueryResult = {
   title: string;
   kind: "openSource" | "personal" | "professional";
@@ -738,7 +748,8 @@ declare global {
   interface SanityQueries {
     '*[_type == "profile" && _id == "profile"][0]{ \n  email,\n  location,\n  socialLinks[]{ _key, label, url }\n }': ContactQueryResult;
     '{\n  "projects": defined(*[_type == "project"][0]._id),\n  "blog": defined(*[_type == "post"][0]._id),\n  "resume": defined(*[_type == "profile" && _id == "profile" && (\n    defined(resumeFile.asset) ||\n    defined(experience[0]) ||\n    defined(education[0]) ||\n    defined(skillGroups[0]) ||\n    defined(research[0]) ||\n    defined(certifications[0]) ||\n    defined(judgeProfiles[0]) ||\n    defined(practiceRepos[0]) ||\n    defined(achievements[0])\n  )][0]._id)\n}': NavigationQueryResult;
-    '*[_type == "post" && defined(slug.current)] | order(publishedAt desc){\n    _id,\n    title,\n    "slug": slug.current,\n    excerpt,\n    publishedAt\n  }': PostsQueryResult;
+    '*[_type == "post" && defined(slug.current)] | order(publishedAt desc){\n    \n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt\n,\n    excerpt\n  }': PostsQueryResult;
+    '*[_type == "post" && defined(slug.current)] | order(publishedAt desc)[0...$limit]{\n    \n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt\n\n  }': LatestPostsQueryResult;
     '*[_type == "post" && defined(slug.current)].slug.current': PostSlugsQueryResult;
     '*[_type == "post" && slug.current == $slug][0]{\n    title,\n    publishedAt,\n    body[_type != "imageWithAlt"]\n  }': PostQueryResult;
     '*[_type == "profile" && _id == "profile"][0]{ name }': ProfileNameQueryResult;
@@ -746,7 +757,7 @@ declare global {
     '*[_type == "profile" && _id == "profile"][0]{\n    name,\n    role,\n    statement,\n    experience[]{ _key, role, organization, start, end },\n    \n  email,\n  location,\n  socialLinks[]{ _key, label, url }\n\n  }': HomeProfileQueryResult;
     '*[_type == "project" && defined(slug.current)] | order(orderRank){\n    _id,\n    title,\n    "slug": slug.current,\n    kind,\n    summary,\n    stack\n  }': ProjectsQueryResult;
     '*[_type == "project" && defined(slug.current)].slug.current': ProjectSlugsQueryResult;
-    '*[_type == "project" && slug.current == $slug][0]{\n    title,\n    kind,\n    summary,\n    role,\n    collaborators,\n    start,\n    end,\n    stack,\n    links[]{ _key, label, url },\n    responsibilities,\n    problem,\n    decision,\n    tradeoff,\n    outcome,\n    "notes": *[_type == "post" && references(^._id) && defined(slug.current)] | order(publishedAt desc){\n      _id,\n      title,\n      "slug": slug.current,\n      publishedAt\n    }\n  }': ProjectQueryResult;
+    '*[_type == "project" && slug.current == $slug][0]{\n    title,\n    kind,\n    summary,\n    role,\n    collaborators,\n    start,\n    end,\n    stack,\n    links[]{ _key, label, url },\n    responsibilities,\n    problem,\n    decision,\n    tradeoff,\n    outcome,\n    "notes": *[_type == "post" && references(^._id) && defined(slug.current)] | order(publishedAt desc){\n      \n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt\n\n    }\n  }': ProjectQueryResult;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

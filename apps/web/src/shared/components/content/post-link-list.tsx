@@ -1,14 +1,14 @@
 import Link from "next/link";
 
-import type { ProjectQueryResult } from "@/sanity/types";
+import type { LatestPostsQueryResult } from "@/sanity/types";
 import { FullDate } from "@/shared/components/content/date-range";
 import { routes } from "@/shared/lib/routes";
 
-type ProjectNote = NonNullable<ProjectQueryResult>["notes"][number];
+type PostLink = LatestPostsQueryResult[number];
 
-export function ProjectNotes({
+export function PostLinkList({
   entries,
-}: Readonly<{ entries: readonly ProjectNote[] }>) {
+}: Readonly<{ entries: readonly PostLink[] }>) {
   return (
     <ol className="max-w-prose space-y-3">
       {entries.map(({ _id, title, slug, publishedAt }) => (
