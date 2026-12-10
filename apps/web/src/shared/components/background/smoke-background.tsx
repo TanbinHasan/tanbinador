@@ -3,7 +3,7 @@
 import { Pause, Play } from "lucide-react";
 import { type ReactNode, useRef, useState, useSyncExternalStore } from "react";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@/shared/components/ui/button";
 
 const SMOKE_WEBM = "/media/smoke.webm";
 const SMOKE_MP4 = "/media/smoke.mp4";

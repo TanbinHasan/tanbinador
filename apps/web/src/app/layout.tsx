@@ -3,7 +3,7 @@ import "./globals.css";
 import { Geist, Geist_Mono } from "next/font/google";
 import { cn } from "cn";
 
-import { SmokeBackground } from "@/shared/components/smoke-background";
+import { SmokeBackground } from "@/shared/components/background/smoke-background";
 
 const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
 const geistMono = Geist_Mono({
