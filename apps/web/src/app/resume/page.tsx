@@ -11,7 +11,8 @@ import { assertPublished } from "@/sanity/assert-published";
 import { sanityFetch } from "@/sanity/live";
 import { resumeQuery } from "@/sanity/queries/profile";
 import { Container } from "@/shared/components/layout/container";
-import { Section } from "@/shared/components/layout/section";
+import { EntriesSection } from "@/shared/components/layout/section";
+import { hasEntries } from "@/shared/lib/entries";
 
 export default async function ResumePage() {
   const { data: resume } = await sanityFetch({
@@ -31,16 +32,17 @@ export default async function ResumePage() {
     certifications,
     resumePdf,
   } = resume;
-  const hasCompetitiveProgramming = [
-    judgeProfiles,
-    achievements,
-    practiceRepos,
-  ].some((group) => group?.length);
   if (
     !resumePdf &&
-    !hasCompetitiveProgramming &&
-    ![experience, education, research, skillGroups, certifications].some(
-      (group) => group?.length,
+    !hasEntries(
+      experience,
+      education,
+      research,
+      skillGroups,
+      judgeProfiles,
+      achievements,
+      practiceRepos,
+      certifications,
     )
   ) {
     notFound();
@@ -51,40 +53,41 @@ export default async function ResumePage() {
         <h1 className="text-3xl font-semibold tracking-tight">Resume</h1>
         {resumePdf ? <ResumePdfLink {...resumePdf} /> : null}
       </div>
-      {experience?.length ? (
-        <Section id="experience" title="Experience">
-          <ExperienceList entries={experience} />
-        </Section>
-      ) : null}
-      {education?.length ? (
-        <Section id="education" title="Education">
-          <EducationList entries={education} />
-        </Section>
-      ) : null}
-      {research?.length ? (
-        <Section id="research" title="Research">
-          <ResearchList entries={research} />
-        </Section>
-      ) : null}
-      {skillGroups?.length ? (
-        <Section id="skills" title="Skills">
-          <SkillGroups groups={skillGroups} />
-        </Section>
-      ) : null}
-      {hasCompetitiveProgramming ? (
-        <Section id="competitive-programming" title="Competitive Programming">
-          <CompetitiveProgramming
-            judgeProfiles={judgeProfiles}
-            achievements={achievements}
-            practiceRepos={practiceRepos}
-          />
-        </Section>
-      ) : null}
-      {certifications?.length ? (
-        <Section id="certifications" title="Certifications">
-          <CertificationList entries={certifications} />
-        </Section>
-      ) : null}
+      <EntriesSection
+        id="experience"
+        title="Experience"
+        entries={experience}
+        list={ExperienceList}
+      />
+      <EntriesSection
+        id="education"
+        title="Education"
+        entries={education}
+        list={EducationList}
+      />
+      <EntriesSection
+        id="research"
+        title="Research"
+        entries={research}
+        list={ResearchList}
+      />
+      <EntriesSection
+        id="skills"
+        title="Skills"
+        entries={skillGroups}
+        list={SkillGroups}
+      />
+      <CompetitiveProgramming
+        judgeProfiles={judgeProfiles}
+        achievements={achievements}
+        practiceRepos={practiceRepos}
+      />
+      <EntriesSection
+        id="certifications"
+        title="Certifications"
+        entries={certifications}
+        list={CertificationList}
+      />
     </Container>
   );
 }
