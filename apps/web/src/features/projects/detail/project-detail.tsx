@@ -1,0 +1,52 @@
+import { notFound } from "next/navigation";
+
+import { CaseStudy } from "@/features/projects/detail/case-study";
+import { ProjectFacts } from "@/features/projects/detail/project-facts";
+import { PROJECT_KIND_LABELS } from "@/features/projects/project-kinds";
+import { sanityFetch } from "@/sanity/live";
+import { projectQuery } from "@/sanity/queries/projects";
+
+export async function ProjectDetail({
+  params,
+}: Readonly<{ params: PageProps<"/projects/[slug]">["params"] }>) {
+  const { slug } = await params;
+  const { data: project } = await sanityFetch({
+    query: projectQuery,
+    params: { slug },
+    perspective: "published",
+    stega: false,
+  });
+  if (!project) {
+    notFound();
+  }
+  const {
+    title,
+    kind,
+    summary,
+    problem,
+    decision,
+    tradeoff,
+    outcome,
+    ...facts
+  } = project;
+  return (
+    <>
+      <header className="mt-8">
+        <p className="text-xs tracking-wider text-primary uppercase">
+          {PROJECT_KIND_LABELS[kind]}
+        </p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight">{title}</h1>
+        <p className="mt-4 max-w-prose text-muted-foreground">{summary}</p>
+      </header>
+      <div className="grid gap-x-12 lg:grid-cols-[1fr_16rem]">
+        <ProjectFacts {...facts} />
+        <CaseStudy
+          problem={problem}
+          decision={decision}
+          tradeoff={tradeoff}
+          outcome={outcome}
+        />
+      </div>
+    </>
+  );
+}

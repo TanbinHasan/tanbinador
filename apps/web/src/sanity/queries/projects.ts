@@ -10,3 +10,26 @@ export const projectsQuery = defineQuery(
     stack
   }`,
 );
+
+export const projectSlugsQuery = defineQuery(
+  `*[_type == "project" && defined(slug.current)].slug.current`,
+);
+
+export const projectQuery = defineQuery(
+  `*[_type == "project" && slug.current == $slug][0]{
+    title,
+    kind,
+    summary,
+    role,
+    collaborators,
+    start,
+    end,
+    stack,
+    links[]{ _key, label, url },
+    responsibilities,
+    problem,
+    decision,
+    tradeoff,
+    outcome
+  }`,
+);

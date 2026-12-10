@@ -648,6 +648,35 @@ export type ProjectsQueryResult = Array<{
   stack: TagList;
 }>;
 
+// Source: ../web/src/sanity/queries/projects.ts
+// Variable: projectSlugsQuery
+// Query: *[_type == "project" && defined(slug.current)].slug.current
+export type ProjectSlugsQueryResult = Array<string>;
+
+// Source: ../web/src/sanity/queries/projects.ts
+// Variable: projectQuery
+// Query: *[_type == "project" && slug.current == $slug][0]{    title,    kind,    summary,    role,    collaborators,    start,    end,    stack,    links[]{ _key, label, url },    responsibilities,    problem,    decision,    tradeoff,    outcome  }
+export type ProjectQueryResult = {
+  title: string;
+  kind: "openSource" | "personal" | "professional";
+  summary: string;
+  role: string;
+  collaborators: string;
+  start: string;
+  end: string | null;
+  stack: TagList;
+  links: Array<{
+    _key: string;
+    label: string;
+    url: string;
+  }> | null;
+  responsibilities: BulletList;
+  problem: string;
+  decision: string;
+  tradeoff: string;
+  outcome: string;
+} | null;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
@@ -657,6 +686,8 @@ declare global {
     '*[_type == "profile" && _id == "profile"][0]{\n    experience[]{ _key, role, organization, location, start, end, highlights },\n    education[]{ _key, institution, degree, start, end, grade },\n    research[]{ _key, title, kind, institution, start, end, summary, proofUrl },\n    skillGroups[]{ _key, label, skills },\n    certifications[]{ _key, title, issuer, date, credentialUrl },\n    judgeProfiles[]{ _key, platform, handle, maxRating, title, url },\n    achievements[]{ _key, title, event, date, proofUrl },\n    practiceRepos[]{ _key, label, url },\n    "resumePdf": resumeFile.asset->{ url, size }\n  }': ResumeQueryResult;
     '*[_type == "profile" && _id == "profile"][0]{\n    name,\n    role,\n    statement,\n    experience[]{ _key, role, organization, start, end },\n    \n  email,\n  location,\n  socialLinks[]{ _key, label, url }\n\n  }': HomeProfileQueryResult;
     '*[_type == "project" && defined(slug.current)] | order(orderRank){\n    _id,\n    title,\n    "slug": slug.current,\n    kind,\n    summary,\n    stack\n  }': ProjectsQueryResult;
+    '*[_type == "project" && defined(slug.current)].slug.current': ProjectSlugsQueryResult;
+    '*[_type == "project" && slug.current == $slug][0]{\n    title,\n    kind,\n    summary,\n    role,\n    collaborators,\n    start,\n    end,\n    stack,\n    links[]{ _key, label, url },\n    responsibilities,\n    problem,\n    decision,\n    tradeoff,\n    outcome\n  }': ProjectQueryResult;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too
