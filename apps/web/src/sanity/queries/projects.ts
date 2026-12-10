@@ -30,6 +30,12 @@ export const projectQuery = defineQuery(
     problem,
     decision,
     tradeoff,
-    outcome
+    outcome,
+    "notes": *[_type == "post" && references(^._id) && defined(slug.current)] | order(publishedAt desc){
+      _id,
+      title,
+      "slug": slug.current,
+      publishedAt
+    }
   }`,
 );

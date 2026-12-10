@@ -2,9 +2,11 @@ import { notFound } from "next/navigation";
 
 import { CaseStudy } from "@/features/projects/detail/case-study";
 import { ProjectFacts } from "@/features/projects/detail/project-facts";
+import { ProjectNotes } from "@/features/projects/detail/project-notes";
 import { PROJECT_KIND_LABELS } from "@/features/projects/project-kinds";
 import { sanityFetch } from "@/sanity/live";
 import { projectQuery } from "@/sanity/queries/projects";
+import { EntriesSection } from "@/shared/components/layout/section";
 
 export async function ProjectDetail({
   params,
@@ -27,6 +29,7 @@ export async function ProjectDetail({
     decision,
     tradeoff,
     outcome,
+    notes,
     ...facts
   } = project;
   return (
@@ -45,6 +48,12 @@ export async function ProjectDetail({
           decision={decision}
           tradeoff={tradeoff}
           outcome={outcome}
+        />
+        <EntriesSection
+          id="notes"
+          title="Notes"
+          entries={notes}
+          list={ProjectNotes}
         />
       </div>
     </>
