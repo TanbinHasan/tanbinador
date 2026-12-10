@@ -40,7 +40,7 @@ Follow established best practices. On conflict, the generic `AGENTS.md` wins.
 - **Env:** only `apps/web/src/shared/lib/env.ts` (client-safe `NEXT_PUBLIC_*`), `apps/web/src/shared/lib/env.server.ts` (`server-only` secrets) and `apps/studio/env.ts` read `process.env`, with literal reads (bundlers inline them). New key → schema + `.env.example` in the same change.
 - **TypeScript:** `tsc` is TypeScript 7 (`@typescript/native`); `typescript` is the TypeScript 6 API alias for typescript-eslint and `next build`. Keep both until typescript-eslint supports 7.
 - **Next.js:** before writing Next code, read the docs for the installed version in `apps/web/node_modules/next/dist/docs/`. Keep the managed blocks in `apps/web/AGENTS.md`.
-- **Tests:** no unit tests (owner decision). Playwright + axe from P4.
+- **Tests:** none until the owner asks (owner decision): no unit tests, no Playwright, axe or Lighthouse CI. Verify by hand (build + browser).
 - **Sanity** (from P2):
   - Fetch only with `sanityFetch` from `src/sanity/live.ts`, never `client.fetch` in UI. Page (`draftMode()`) → dynamic layer (`params` + preview options) → component calls `sanityFetch` (`live.ts` holds the one `'use cache'` boundary; no extra per-fetch functions)
   - Queries: `src/sanity/queries/<feature>.ts`, wrapped in `defineQuery`, named `<thing>Query`; shared projections only in `queries/fragments.ts`; always project fields, use `$params`, include `_key` in arrays
