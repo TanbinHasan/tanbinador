@@ -3,8 +3,9 @@ import "./globals.css";
 import { Geist, Geist_Mono } from "next/font/google";
 import { cn } from "cn";
 
+import { SmokeBackground } from "@/shared/components/smoke-background";
+
 const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
-// Mono is only for code blocks and small labels, so it is not preloaded on every page.
 const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
@@ -22,7 +23,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={cn("dark antialiased", geistSans.variable, geistMono.variable)}
     >
-      <body>{children}</body>
+      <body>
+        <SmokeBackground />
+        {children}
+      </body>
     </html>
   );
 }
