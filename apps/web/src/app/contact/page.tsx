@@ -1,4 +1,5 @@
 import { ContactDetails } from "@/features/contact/details/contact-details";
+import { BotProtection } from "@/features/contact/form/bot-protection";
 import { ContactForm } from "@/features/contact/form/contact-form";
 import { assertPublished } from "@/sanity/assert-published";
 import { sanityFetch } from "@/sanity/live";
@@ -18,6 +19,7 @@ export default async function ContactPage() {
       <h1 className="text-3xl font-semibold tracking-tight">Contact</h1>
       <ContactDetails {...contact} />
       <Section id="message" title="Send a message">
+        <BotProtection />
         <ContactForm email={contact.email} />
       </Section>
     </Container>
