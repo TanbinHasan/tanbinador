@@ -1,15 +1,14 @@
 import { notFound } from "next/navigation";
 
 import { ProjectList } from "@/features/projects/list/project-list";
-import { sanityFetch } from "@/sanity/live";
+import { previewOptions, sanityFetch } from "@/sanity/live";
 import { projectsQuery } from "@/sanity/queries/projects";
 import { Container } from "@/shared/components/layout/container";
 
 export default async function ProjectsPage() {
   const { data: projects } = await sanityFetch({
     query: projectsQuery,
-    perspective: "published",
-    stega: false,
+    ...(await previewOptions()),
   });
   if (!projects.length) {
     notFound();

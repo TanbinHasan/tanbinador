@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 import { CaseStudy } from "@/features/projects/detail/case-study";
 import { ProjectFacts } from "@/features/projects/detail/project-facts";
 import { ProjectMedia } from "@/features/projects/detail/project-media";
-import { PROJECT_KIND_LABELS } from "@/features/projects/project-kinds";
-import { sanityFetch } from "@/sanity/live";
+import { projectKindLabel } from "@/features/projects/project-kinds";
+import { type PreviewOptions, sanityFetch } from "@/sanity/live";
 import { projectQuery } from "@/sanity/queries/projects";
 import { CoverImage } from "@/shared/components/content/cover-image";
 import { PostLinkList } from "@/shared/components/content/post-link-list";
@@ -15,13 +15,16 @@ const DEEP_DIVE_ID = "deep-dive";
 
 export async function ProjectDetail({
   params,
-}: Readonly<{ params: PageProps<"/projects/[slug]">["params"] }>) {
+  preview,
+}: Readonly<{
+  params: PageProps<"/projects/[slug]">["params"];
+  preview: PreviewOptions;
+}>) {
   const { slug } = await params;
   const { data: project } = await sanityFetch({
     query: projectQuery,
     params: { slug },
-    perspective: "published",
-    stega: false,
+    ...preview,
   });
   if (!project) {
     notFound();
@@ -44,7 +47,7 @@ export async function ProjectDetail({
     <>
       <header className="mt-8">
         <p className="text-xs tracking-wider text-primary uppercase">
-          {PROJECT_KIND_LABELS[kind]}
+          {projectKindLabel(kind)}
         </p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight">{title}</h1>
         <p className="mt-4 max-w-prose text-muted-foreground">{summary}</p>

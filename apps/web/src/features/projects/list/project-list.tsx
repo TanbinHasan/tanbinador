@@ -1,6 +1,7 @@
 import Link from "next/link";
+import type { StegaBranded } from "next-sanity";
 
-import { PROJECT_KIND_LABELS } from "@/features/projects/project-kinds";
+import { projectKindLabel } from "@/features/projects/project-kinds";
 import type { ProjectsQueryResult } from "@/sanity/types";
 import { CoverImage } from "@/shared/components/content/cover-image";
 import { routes } from "@/shared/lib/routes";
@@ -10,7 +11,7 @@ const CARD_IMAGE_SIZES =
 
 export function ProjectList({
   entries,
-}: Readonly<{ entries: ProjectsQueryResult }>) {
+}: Readonly<{ entries: StegaBranded<ProjectsQueryResult> }>) {
   return (
     <ul className="mt-8 grid gap-4 sm:grid-cols-2">
       {entries.map(({ _id, title, slug, kind, summary, stack, coverImage }) => (
@@ -26,7 +27,7 @@ export function ProjectList({
             />
           ) : null}
           <p className="text-xs tracking-wider text-primary uppercase">
-            {PROJECT_KIND_LABELS[kind]}
+            {projectKindLabel(kind)}
           </p>
           <h2 className="mt-2 text-lg font-medium">
             <Link

@@ -31,7 +31,7 @@ const BLOCK_TYPES = {
   ),
   code: ({ value }) => (
     <CodeBlock
-      code={value.code}
+      code={stegaClean(value.code)}
       filename={value.filename}
       language={stegaClean(value.language)}
       highlightedLines={value.highlightedLines}
