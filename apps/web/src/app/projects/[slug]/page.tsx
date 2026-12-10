@@ -8,8 +8,7 @@ import { sanityFetch } from "@/sanity/live";
 import { projectSlugsQuery } from "@/sanity/queries/projects";
 import { Container } from "@/shared/components/layout/container";
 import { routes } from "@/shared/lib/routes";
-
-const PLACEHOLDER_SLUG = "__placeholder__";
+import { slugParams } from "@/shared/lib/static-params";
 
 export async function generateStaticParams() {
   const { data: slugs } = await sanityFetch({
@@ -17,8 +16,7 @@ export async function generateStaticParams() {
     perspective: "published",
     stega: false,
   });
-  // Cache Components fails the build on an empty list; the placeholder renders not-found.
-  return (slugs.length ? slugs : [PLACEHOLDER_SLUG]).map((slug) => ({ slug }));
+  return slugParams(slugs);
 }
 
 export default function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
