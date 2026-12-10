@@ -10,7 +10,11 @@ export const resumeQuery = defineQuery(
     education[]{ _key, institution, degree, start, end, grade },
     research[]{ _key, title, kind, institution, start, end, summary, proofUrl },
     skillGroups[]{ _key, label, skills },
-    certifications[]{ _key, title, issuer, date, credentialUrl }
+    certifications[]{ _key, title, issuer, date, credentialUrl },
+    judgeProfiles[]{ _key, platform, handle, maxRating, title, url },
+    achievements[]{ _key, title, event, date, proofUrl },
+    practiceRepos[]{ _key, label, url },
+    "resumePdf": resumeFile.asset->{ url, size }
   }`,
 );
 

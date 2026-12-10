@@ -533,7 +533,7 @@ export type ProfileNameQueryResult = {
 
 // Source: ../web/src/sanity/queries/profile.ts
 // Variable: resumeQuery
-// Query: *[_type == "profile" && _id == "profile"][0]{    experience[]{ _key, role, organization, location, start, end, highlights },    education[]{ _key, institution, degree, start, end, grade },    research[]{ _key, title, kind, institution, start, end, summary, proofUrl },    skillGroups[]{ _key, label, skills },    certifications[]{ _key, title, issuer, date, credentialUrl }  }
+// Query: *[_type == "profile" && _id == "profile"][0]{    experience[]{ _key, role, organization, location, start, end, highlights },    education[]{ _key, institution, degree, start, end, grade },    research[]{ _key, title, kind, institution, start, end, summary, proofUrl },    skillGroups[]{ _key, label, skills },    certifications[]{ _key, title, issuer, date, credentialUrl },    judgeProfiles[]{ _key, platform, handle, maxRating, title, url },    achievements[]{ _key, title, event, date, proofUrl },    practiceRepos[]{ _key, label, url },    "resumePdf": resumeFile.asset->{ url, size }  }
 export type ResumeQueryResult = {
   experience: Array<{
     _key: string;
@@ -574,6 +574,30 @@ export type ResumeQueryResult = {
     date: string;
     credentialUrl: string | null;
   }> | null;
+  judgeProfiles: Array<{
+    _key: string;
+    platform: string;
+    handle: string;
+    maxRating: number | null;
+    title: string | null;
+    url: string | null;
+  }> | null;
+  achievements: Array<{
+    _key: string;
+    title: string;
+    event: string;
+    date: string;
+    proofUrl: string | null;
+  }> | null;
+  practiceRepos: Array<{
+    _key: string;
+    label: string;
+    url: string;
+  }> | null;
+  resumePdf: {
+    url: string;
+    size: number;
+  } | null;
 } | null;
 
 // Source: ../web/src/sanity/queries/profile.ts
@@ -590,7 +614,7 @@ declare global {
   interface SanityQueries {
     '{\n  "projects": defined(*[_type == "project"][0]._id),\n  "blog": defined(*[_type == "post"][0]._id),\n  "resume": defined(*[_type == "profile" && _id == "profile" && (\n    defined(resumeFile.asset) ||\n    defined(experience[0]) ||\n    defined(education[0]) ||\n    defined(skillGroups[0]) ||\n    defined(research[0]) ||\n    defined(certifications[0]) ||\n    defined(judgeProfiles[0]) ||\n    defined(practiceRepos[0]) ||\n    defined(achievements[0])\n  )][0]._id)\n}': NavigationQueryResult;
     '*[_type == "profile" && _id == "profile"][0]{ name }': ProfileNameQueryResult;
-    '*[_type == "profile" && _id == "profile"][0]{\n    experience[]{ _key, role, organization, location, start, end, highlights },\n    education[]{ _key, institution, degree, start, end, grade },\n    research[]{ _key, title, kind, institution, start, end, summary, proofUrl },\n    skillGroups[]{ _key, label, skills },\n    certifications[]{ _key, title, issuer, date, credentialUrl }\n  }': ResumeQueryResult;
+    '*[_type == "profile" && _id == "profile"][0]{\n    experience[]{ _key, role, organization, location, start, end, highlights },\n    education[]{ _key, institution, degree, start, end, grade },\n    research[]{ _key, title, kind, institution, start, end, summary, proofUrl },\n    skillGroups[]{ _key, label, skills },\n    certifications[]{ _key, title, issuer, date, credentialUrl },\n    judgeProfiles[]{ _key, platform, handle, maxRating, title, url },\n    achievements[]{ _key, title, event, date, proofUrl },\n    practiceRepos[]{ _key, label, url },\n    "resumePdf": resumeFile.asset->{ url, size }\n  }': ResumeQueryResult;
     '*[_type == "profile" && _id == "profile"][0]{ name, role, statement }': ProfileHeroQueryResult;
   }
 }

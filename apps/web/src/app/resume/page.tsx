@@ -1,9 +1,11 @@
 import { notFound } from "next/navigation";
 
 import { CertificationList } from "@/features/profile/certifications/certification-list";
+import { CompetitiveProgramming } from "@/features/profile/competitive-programming/competitive-programming";
 import { EducationList } from "@/features/profile/education/education-list";
 import { ExperienceList } from "@/features/profile/experience/experience-list";
 import { ResearchList } from "@/features/profile/research/research-list";
+import { ResumePdfLink } from "@/features/profile/resume-pdf/resume-pdf-link";
 import { SkillGroups } from "@/features/profile/skills/skill-groups";
 import { assertPublished } from "@/sanity/assert-published";
 import { sanityFetch } from "@/sanity/live";
@@ -18,9 +20,25 @@ export default async function ResumePage() {
     stega: false,
   });
   assertPublished(resume, "profile");
-  const { experience, education, research, skillGroups, certifications } =
-    resume;
+  const {
+    experience,
+    education,
+    research,
+    skillGroups,
+    judgeProfiles,
+    achievements,
+    practiceRepos,
+    certifications,
+    resumePdf,
+  } = resume;
+  const hasCompetitiveProgramming = [
+    judgeProfiles,
+    achievements,
+    practiceRepos,
+  ].some((group) => group?.length);
   if (
+    !resumePdf &&
+    !hasCompetitiveProgramming &&
     ![experience, education, research, skillGroups, certifications].some(
       (group) => group?.length,
     )
@@ -29,7 +47,10 @@ export default async function ResumePage() {
   }
   return (
     <Container className="py-16">
-      <h1 className="text-3xl font-semibold tracking-tight">Resume</h1>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-3xl font-semibold tracking-tight">Resume</h1>
+        {resumePdf ? <ResumePdfLink {...resumePdf} /> : null}
+      </div>
       {experience?.length ? (
         <Section id="experience" title="Experience">
           <ExperienceList entries={experience} />
@@ -48,6 +69,15 @@ export default async function ResumePage() {
       {skillGroups?.length ? (
         <Section id="skills" title="Skills">
           <SkillGroups groups={skillGroups} />
+        </Section>
+      ) : null}
+      {hasCompetitiveProgramming ? (
+        <Section id="competitive-programming" title="Competitive Programming">
+          <CompetitiveProgramming
+            judgeProfiles={judgeProfiles}
+            achievements={achievements}
+            practiceRepos={practiceRepos}
+          />
         </Section>
       ) : null}
       {certifications?.length ? (

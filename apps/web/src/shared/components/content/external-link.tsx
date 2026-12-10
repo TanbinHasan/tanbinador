@@ -3,7 +3,10 @@ import type { ReactNode } from "react";
 export function ExternalLink({
   href,
   children,
-}: Readonly<{ href: string; children: ReactNode }>) {
+}: Readonly<{ href: string | null; children: ReactNode }>) {
+  if (!href) {
+    return children;
+  }
   return (
     <a
       href={href}

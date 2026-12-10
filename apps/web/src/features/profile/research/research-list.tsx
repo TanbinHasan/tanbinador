@@ -21,11 +21,7 @@ export function ResearchList({
         ({ _key, title, kind, institution, start, end, summary, proofUrl }) => (
           <li key={_key}>
             <h3 className="font-medium">
-              {proofUrl ? (
-                <ExternalLink href={proofUrl}>{title}</ExternalLink>
-              ) : (
-                title
-              )}
+              <ExternalLink href={proofUrl}>{title}</ExternalLink>
             </h3>
             <p className="mt-1 text-sm text-muted-foreground">
               {institution

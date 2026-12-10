@@ -14,11 +14,7 @@ export function CertificationList({
       {entries.map(({ _key, title, issuer, date, credentialUrl }) => (
         <li key={_key}>
           <h3 className="font-medium">
-            {credentialUrl ? (
-              <ExternalLink href={credentialUrl}>{title}</ExternalLink>
-            ) : (
-              title
-            )}
+            <ExternalLink href={credentialUrl}>{title}</ExternalLink>
           </h3>
           <p className="mt-1 text-sm text-muted-foreground">
             {issuer}, <MonthYear date={date} />
