@@ -16,3 +16,7 @@ export const dataset = required(
   "SANITY_STUDIO_DATASET",
   process.env.SANITY_STUDIO_DATASET,
 );
+export const previewOrigin = required(
+  "SANITY_STUDIO_PREVIEW_ORIGIN",
+  process.env.SANITY_STUDIO_PREVIEW_ORIGIN,
+);
