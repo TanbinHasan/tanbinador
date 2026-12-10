@@ -11,9 +11,17 @@ export const postLinkFields = /* groq */ `
   publishedAt
 `;
 
+export const imageFields = /* groq */ `
+  alt,
+  crop,
+  hotspot,
+  "asset": asset->{ _id, url, metadata { lqip } }
+`;
+
 export const postListFields = /* groq */ `
   ${postLinkFields},
-  excerpt
+  excerpt,
+  coverImage{ ${imageFields} }
 `;
 
 export const postsNewestFirst = /* groq */ `order(publishedAt desc, _id desc)`;

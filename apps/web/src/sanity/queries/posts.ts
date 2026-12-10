@@ -1,7 +1,12 @@
 import { defineQuery } from "next-sanity";
 
 // Relative: Sanity TypeGen (run from apps/studio) cannot resolve the @/ alias.
-import { postLinkFields, postListFields, postsNewestFirst } from "./fragments";
+import {
+  imageFields,
+  postLinkFields,
+  postListFields,
+  postsNewestFirst,
+} from "./fragments";
 
 export const postsQuery = defineQuery(
   `*[_type == "post" && defined(slug.current)] | ${postsNewestFirst}[0...$limit]{
@@ -33,6 +38,10 @@ export const postQuery = defineQuery(
   `*[_type == "post" && slug.current == $slug][0]{
     title,
     publishedAt,
-    body[_type != "imageWithAlt"]
+    coverImage{ ${imageFields} },
+    body[]{
+      ...,
+      _type == "imageWithAlt" => { ${imageFields} }
+    }
   }`,
 );

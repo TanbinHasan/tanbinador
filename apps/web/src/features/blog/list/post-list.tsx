@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { CoverImage } from "@/features/blog/cover-image";
 import type { PostsQueryResult } from "@/sanity/types";
 import { FullDate } from "@/shared/components/content/date-range";
 import { routes } from "@/shared/lib/routes";
@@ -9,8 +10,11 @@ export function PostList({
 }: Readonly<{ entries: readonly PostsQueryResult[number][] }>) {
   return (
     <ol className="mt-8 max-w-prose space-y-8">
-      {entries.map(({ _id, title, slug, excerpt, publishedAt }) => (
+      {entries.map(({ _id, title, slug, excerpt, publishedAt, coverImage }) => (
         <li key={_id}>
+          {coverImage ? (
+            <CoverImage image={coverImage} className="mb-4" />
+          ) : null}
           <h2 className="text-lg font-medium">
             <Link
               href={routes.post(slug)}

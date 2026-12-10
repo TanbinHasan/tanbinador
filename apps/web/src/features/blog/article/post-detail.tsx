@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 
+import { CoverImage } from "@/features/blog/cover-image";
 import { RichText } from "@/features/blog/rich-text/rich-text";
 import { sanityFetch } from "@/sanity/live";
 import { postQuery } from "@/sanity/queries/posts";
@@ -18,7 +19,7 @@ export async function PostDetail({
   if (!post) {
     notFound();
   }
-  const { title, publishedAt, body } = post;
+  const { title, publishedAt, coverImage, body } = post;
   return (
     <article className="mt-8 max-w-prose">
       <header>
@@ -26,6 +27,9 @@ export async function PostDetail({
         <p className="mt-2 text-sm text-muted-foreground">
           <FullDate date={publishedAt} />
         </p>
+        {coverImage ? (
+          <CoverImage image={coverImage} preload className="mt-8" />
+        ) : null}
       </header>
       <div className="mt-10">
         <RichText value={body} />
