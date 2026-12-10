@@ -50,7 +50,7 @@ Follow established best practices. On conflict, the generic `AGENTS.md` wins.
   - Stega: `stega: false` for metadata, sitemap, RSS, OG and `llms.txt`; `stegaClean()` before using a CMS string in logic
   - `<SanityLive />` and `<VisualEditing />` render only in draft mode
 - **Constants:** Studio validation limits, formats and labels live in `apps/studio/schema-types/shared/constants.ts`, grouped in blocks with a one-line comment each (exception to generic §4 Comments).
-- **Theme:** dark by default; every token in both `:root` and `.dark`; verify UI in both themes.
+- **Theme:** dark only: `<html class="dark">` is fixed, one dark token set, no light theme or toggle.
 - **Datasets:** `production` holds real content; `development` holds a copy of it and shows a "Development data" banner. Tests create and delete their own documents and never edit copied content.
 - **Location-independent:** paths relative to the repo root; never the folder name or an absolute home path in any file.
 - **Commits:** one verified sub-step per commit on `feat/*`; push only when asked.
