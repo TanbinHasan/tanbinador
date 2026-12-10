@@ -5,6 +5,7 @@ import { ProjectFacts } from "@/features/projects/detail/project-facts";
 import { PROJECT_KIND_LABELS } from "@/features/projects/project-kinds";
 import { sanityFetch } from "@/sanity/live";
 import { projectQuery } from "@/sanity/queries/projects";
+import { CoverImage } from "@/shared/components/content/cover-image";
 import { PostLinkList } from "@/shared/components/content/post-link-list";
 import { EntriesSection } from "@/shared/components/layout/section";
 
@@ -25,6 +26,7 @@ export async function ProjectDetail({
     title,
     kind,
     summary,
+    coverImage,
     problem,
     decision,
     tradeoff,
@@ -40,6 +42,9 @@ export async function ProjectDetail({
         </p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight">{title}</h1>
         <p className="mt-4 max-w-prose text-muted-foreground">{summary}</p>
+        {coverImage ? (
+          <CoverImage image={coverImage} preload className="mt-8 max-w-prose" />
+        ) : null}
       </header>
       <div className="grid gap-x-12 lg:grid-cols-[1fr_16rem]">
         <ProjectFacts {...facts} />

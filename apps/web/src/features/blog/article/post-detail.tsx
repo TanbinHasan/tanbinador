@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
 
-import { CoverImage } from "@/features/blog/cover-image";
 import { RichText } from "@/features/blog/rich-text/rich-text";
 import { sanityFetch } from "@/sanity/live";
 import { postQuery } from "@/sanity/queries/posts";
+import { CoverImage } from "@/shared/components/content/cover-image";
 import { FullDate } from "@/shared/components/content/date-range";
 
 export async function PostDetail({

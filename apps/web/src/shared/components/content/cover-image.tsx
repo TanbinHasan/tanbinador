@@ -8,10 +8,12 @@ const COVER_HEIGHT = 720;
 
 export function CoverImage({
   image,
+  sizes = PROSE_IMAGE_SIZES,
   preload = false,
   className,
 }: Readonly<{
   image: SanityImageValue;
+  sizes?: string;
   preload?: boolean;
   className?: string;
 }>) {
@@ -20,7 +22,7 @@ export function CoverImage({
       image={image}
       width={COVER_WIDTH}
       height={COVER_HEIGHT}
-      sizes={PROSE_IMAGE_SIZES}
+      sizes={sizes}
       preload={preload}
       className={cn("h-auto w-full rounded-lg border", className)}
     />

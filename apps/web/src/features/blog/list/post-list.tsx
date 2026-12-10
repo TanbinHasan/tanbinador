@@ -1,7 +1,7 @@
 import Link from "next/link";
 
-import { CoverImage } from "@/features/blog/cover-image";
 import type { PostsQueryResult } from "@/sanity/types";
+import { CoverImage } from "@/shared/components/content/cover-image";
 import { FullDate } from "@/shared/components/content/date-range";
 import { routes } from "@/shared/lib/routes";
 
