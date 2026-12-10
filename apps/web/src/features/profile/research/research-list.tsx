@@ -1,3 +1,5 @@
+import { type StegaBranded, stegaClean } from "next-sanity";
+
 import type { ResumeQueryResult } from "@/sanity/types";
 import { DateRange } from "@/shared/components/content/date-range";
 import { ExternalLink } from "@/shared/components/content/external-link";
@@ -12,9 +14,13 @@ const KIND_LABELS: Readonly<Record<ResearchEntry["kind"], string>> = {
   preprint: "Preprint",
 };
 
+function kindLabel(kind: StegaBranded<ResearchEntry["kind"]>): string {
+  return KIND_LABELS[stegaClean(kind)];
+}
+
 export function ResearchList({
   entries,
-}: Readonly<{ entries: readonly ResearchEntry[] }>) {
+}: Readonly<{ entries: readonly StegaBranded<ResearchEntry>[] }>) {
   return (
     <ol className="space-y-8">
       {entries.map(
@@ -25,8 +31,8 @@ export function ResearchList({
             </h3>
             <p className="mt-1 text-sm text-muted-foreground">
               {institution
-                ? `${KIND_LABELS[kind]}, ${institution}`
-                : KIND_LABELS[kind]}
+                ? `${kindLabel(kind)}, ${institution}`
+                : kindLabel(kind)}
               {", "}
               <DateRange start={start} end={end} />
             </p>

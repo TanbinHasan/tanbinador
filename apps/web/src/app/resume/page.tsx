@@ -8,7 +8,7 @@ import { ResearchList } from "@/features/profile/research/research-list";
 import { ResumePdfLink } from "@/features/profile/resume-pdf/resume-pdf-link";
 import { SkillGroups } from "@/features/profile/skills/skill-groups";
 import { assertPublished } from "@/sanity/assert-published";
-import { sanityFetch } from "@/sanity/live";
+import { previewOptions, sanityFetch } from "@/sanity/live";
 import { resumeQuery } from "@/sanity/queries/profile";
 import { Container } from "@/shared/components/layout/container";
 import { EntriesSection } from "@/shared/components/layout/section";
@@ -17,8 +17,7 @@ import { hasEntries } from "@/shared/lib/entries";
 export default async function ResumePage() {
   const { data: resume } = await sanityFetch({
     query: resumeQuery,
-    perspective: "published",
-    stega: false,
+    ...(await previewOptions()),
   });
   assertPublished(resume, "profile");
   const {

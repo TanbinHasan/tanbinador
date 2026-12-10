@@ -2,7 +2,7 @@ import { ContactDetails } from "@/features/contact/details/contact-details";
 import { BotProtection } from "@/features/contact/form/bot-protection";
 import { ContactForm } from "@/features/contact/form/contact-form";
 import { assertPublished } from "@/sanity/assert-published";
-import { sanityFetch } from "@/sanity/live";
+import { previewOptions, sanityFetch } from "@/sanity/live";
 import { contactQuery } from "@/sanity/queries/contact";
 import { Container } from "@/shared/components/layout/container";
 import { Section } from "@/shared/components/layout/section";
@@ -10,8 +10,7 @@ import { Section } from "@/shared/components/layout/section";
 export default async function ContactPage() {
   const { data: contact } = await sanityFetch({
     query: contactQuery,
-    perspective: "published",
-    stega: false,
+    ...(await previewOptions()),
   });
   assertPublished(contact, "profile");
   return (
