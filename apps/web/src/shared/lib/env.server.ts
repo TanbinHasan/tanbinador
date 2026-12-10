@@ -5,8 +5,14 @@ import { parseEnv } from "./env";
 export const serverEnv = parseEnv(
   z.object({
     SANITY_API_READ_TOKEN: z.string().min(1),
+    RESEND_API_KEY: z.string().optional(),
+    CONTACT_FROM_EMAIL: z.string().optional(),
+    CONTACT_TO_EMAIL: z.string().optional(),
   }),
   {
     SANITY_API_READ_TOKEN: process.env.SANITY_API_READ_TOKEN,
+    RESEND_API_KEY: process.env.RESEND_API_KEY,
+    CONTACT_FROM_EMAIL: process.env.CONTACT_FROM_EMAIL,
+    CONTACT_TO_EMAIL: process.env.CONTACT_TO_EMAIL,
   },
 );

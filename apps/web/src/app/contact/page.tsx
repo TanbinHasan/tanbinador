@@ -1,8 +1,10 @@
 import { ContactDetails } from "@/features/contact/details/contact-details";
+import { ContactForm } from "@/features/contact/form/contact-form";
 import { assertPublished } from "@/sanity/assert-published";
 import { sanityFetch } from "@/sanity/live";
 import { contactQuery } from "@/sanity/queries/contact";
 import { Container } from "@/shared/components/layout/container";
+import { Section } from "@/shared/components/layout/section";
 
 export default async function ContactPage() {
   const { data: contact } = await sanityFetch({
@@ -15,6 +17,9 @@ export default async function ContactPage() {
     <Container className="py-16">
       <h1 className="text-3xl font-semibold tracking-tight">Contact</h1>
       <ContactDetails {...contact} />
+      <Section id="message" title="Send a message">
+        <ContactForm email={contact.email} />
+      </Section>
     </Container>
   );
 }
