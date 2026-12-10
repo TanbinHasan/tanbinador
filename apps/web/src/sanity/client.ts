@@ -11,4 +11,5 @@ export const client = createClient({
   useCdn: true,
   perspective: "published",
   token: serverEnv.SANITY_API_READ_TOKEN,
+  stega: { studioUrl: env.NEXT_PUBLIC_SANITY_STUDIO_URL },
 });

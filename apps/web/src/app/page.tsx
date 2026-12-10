@@ -5,7 +5,7 @@ import { ContactDetails } from "@/features/contact/details/contact-details";
 import { ExperienceSummary } from "@/features/profile/experience/experience-summary";
 import { ProfileHero } from "@/features/profile/hero/profile-hero";
 import { assertPublished } from "@/sanity/assert-published";
-import { sanityFetch } from "@/sanity/live";
+import { previewOptions, sanityFetch } from "@/sanity/live";
 import { navigationQuery } from "@/sanity/queries/navigation";
 import { latestPostsQuery } from "@/sanity/queries/posts";
 import { homeProfileQuery } from "@/sanity/queries/profile";
@@ -18,23 +18,21 @@ import { routes } from "@/shared/lib/routes";
 const LATEST_POSTS_LIMIT = 3;
 
 export default async function HomePage() {
+  const preview = await previewOptions();
   const [{ data: profile }, { data: sections }, { data: latestPosts }] =
     await Promise.all([
       sanityFetch({
         query: homeProfileQuery,
-        perspective: "published",
-        stega: false,
+        ...preview,
       }),
       sanityFetch({
         query: navigationQuery,
-        perspective: "published",
-        stega: false,
+        ...preview,
       }),
       sanityFetch({
         query: latestPostsQuery,
         params: { limit: LATEST_POSTS_LIMIT },
-        perspective: "published",
-        stega: false,
+        ...preview,
       }),
     ]);
   assertPublished(profile, "profile");

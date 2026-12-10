@@ -1,4 +1,9 @@
-import { defineLive, type StrictDefinedFetchType } from "next-sanity/live";
+import { draftMode } from "next/headers";
+import {
+  defineLive,
+  type LivePerspective,
+  type StrictDefinedFetchType,
+} from "next-sanity/live";
 
 import { client } from "@/sanity/client";
 import { serverEnv } from "@/shared/lib/env.server";
@@ -21,3 +26,16 @@ export const sanityFetch: StrictDefinedFetchType = async (options) => {
     tags: [SANITY_CONTENT_TAG, ...(options.tags ?? [])],
   });
 };
+
+export type PreviewOptions = Readonly<{
+  perspective: LivePerspective;
+  stega: boolean;
+}>;
+
+const PUBLISHED: PreviewOptions = { perspective: "published", stega: false };
+const DRAFTS: PreviewOptions = { perspective: "drafts", stega: true };
+
+export async function previewOptions(): Promise<PreviewOptions> {
+  const { isEnabled } = await draftMode();
+  return isEnabled ? DRAFTS : PUBLISHED;
+}

@@ -3,7 +3,7 @@ import "./globals.css";
 
 import { DraftModeTools } from "@/features/draft-mode/draft-mode-tools";
 import { assertPublished } from "@/sanity/assert-published";
-import { sanityFetch } from "@/sanity/live";
+import { previewOptions, sanityFetch } from "@/sanity/live";
 import { navigationQuery } from "@/sanity/queries/navigation";
 import { profileNameQuery } from "@/sanity/queries/profile";
 import { SiteFooter } from "@/shared/components/layout/site-footer";
@@ -18,16 +18,15 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const preview = await previewOptions();
   const [{ data: profile }, { data: sections }] = await Promise.all([
     sanityFetch({
       query: profileNameQuery,
-      perspective: "published",
-      stega: false,
+      ...preview,
     }),
     sanityFetch({
       query: navigationQuery,
-      perspective: "published",
-      stega: false,
+      ...preview,
     }),
   ]);
   assertPublished(profile, "profile");
