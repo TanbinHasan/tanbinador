@@ -548,6 +548,45 @@ export type PostsQueryResult = Array<{
   publishedAt: string;
 }>;
 
+// Source: ../web/src/sanity/queries/posts.ts
+// Variable: postSlugsQuery
+// Query: *[_type == "post" && defined(slug.current)].slug.current
+export type PostSlugsQueryResult = Array<string>;
+
+// Source: ../web/src/sanity/queries/posts.ts
+// Variable: postQuery
+// Query: *[_type == "post" && slug.current == $slug][0]{    title,    publishedAt,    body[_type != "imageWithAlt"]  }
+export type PostQueryResult = {
+  title: string;
+  publishedAt: string;
+  body: Array<
+    | ({
+        _key: string;
+      } & Callout)
+    | ({
+        _key: string;
+      } & Code)
+    | {
+        children?: Array<{
+          marks?: Array<string>;
+          text?: string;
+          _type: "span";
+          _key: string;
+        }>;
+        style?: "h2" | "h3" | "normal";
+        listItem?: "bullet" | "number";
+        markDefs?: Array<{
+          href: string;
+          _type: "link";
+          _key: string;
+        }>;
+        level?: number;
+        _type: "block";
+        _key: string;
+      }
+  >;
+} | null;
+
 // Source: ../web/src/sanity/queries/profile.ts
 // Variable: profileNameQuery
 // Query: *[_type == "profile" && _id == "profile"][0]{ name }
@@ -694,6 +733,8 @@ declare global {
     '*[_type == "profile" && _id == "profile"][0]{ \n  email,\n  location,\n  socialLinks[]{ _key, label, url }\n }': ContactQueryResult;
     '{\n  "projects": defined(*[_type == "project"][0]._id),\n  "blog": defined(*[_type == "post"][0]._id),\n  "resume": defined(*[_type == "profile" && _id == "profile" && (\n    defined(resumeFile.asset) ||\n    defined(experience[0]) ||\n    defined(education[0]) ||\n    defined(skillGroups[0]) ||\n    defined(research[0]) ||\n    defined(certifications[0]) ||\n    defined(judgeProfiles[0]) ||\n    defined(practiceRepos[0]) ||\n    defined(achievements[0])\n  )][0]._id)\n}': NavigationQueryResult;
     '*[_type == "post" && defined(slug.current)] | order(publishedAt desc){\n    _id,\n    title,\n    "slug": slug.current,\n    excerpt,\n    publishedAt\n  }': PostsQueryResult;
+    '*[_type == "post" && defined(slug.current)].slug.current': PostSlugsQueryResult;
+    '*[_type == "post" && slug.current == $slug][0]{\n    title,\n    publishedAt,\n    body[_type != "imageWithAlt"]\n  }': PostQueryResult;
     '*[_type == "profile" && _id == "profile"][0]{ name }': ProfileNameQueryResult;
     '*[_type == "profile" && _id == "profile"][0]{\n    experience[]{ _key, role, organization, location, start, end, highlights },\n    education[]{ _key, institution, degree, start, end, grade },\n    research[]{ _key, title, kind, institution, start, end, summary, proofUrl },\n    skillGroups[]{ _key, label, skills },\n    certifications[]{ _key, title, issuer, date, credentialUrl },\n    judgeProfiles[]{ _key, platform, handle, maxRating, title, url },\n    achievements[]{ _key, title, event, date, proofUrl },\n    practiceRepos[]{ _key, label, url },\n    "resumePdf": resumeFile.asset->{ url, size }\n  }': ResumeQueryResult;
     '*[_type == "profile" && _id == "profile"][0]{\n    name,\n    role,\n    statement,\n    experience[]{ _key, role, organization, start, end },\n    \n  email,\n  location,\n  socialLinks[]{ _key, label, url }\n\n  }': HomeProfileQueryResult;

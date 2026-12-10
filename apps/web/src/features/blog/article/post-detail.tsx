@@ -1,0 +1,35 @@
+import { notFound } from "next/navigation";
+
+import { RichText } from "@/features/blog/rich-text/rich-text";
+import { sanityFetch } from "@/sanity/live";
+import { postQuery } from "@/sanity/queries/posts";
+import { FullDate } from "@/shared/components/content/date-range";
+
+export async function PostDetail({
+  params,
+}: Readonly<{ params: PageProps<"/blog/[slug]">["params"] }>) {
+  const { slug } = await params;
+  const { data: post } = await sanityFetch({
+    query: postQuery,
+    params: { slug },
+    perspective: "published",
+    stega: false,
+  });
+  if (!post) {
+    notFound();
+  }
+  const { title, publishedAt, body } = post;
+  return (
+    <article className="mt-8 max-w-prose">
+      <header>
+        <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          <FullDate date={publishedAt} />
+        </p>
+      </header>
+      <div className="mt-10">
+        <RichText value={body} />
+      </div>
+    </article>
+  );
+}
