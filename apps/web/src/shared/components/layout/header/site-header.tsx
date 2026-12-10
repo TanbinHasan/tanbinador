@@ -29,7 +29,7 @@ export function SiteHeader({ name }: Readonly<{ name: string }>) {
         <Container className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-5">
           <Link
             href={routes.home}
-            className="rounded-sm font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+            className="rounded-sm text-sm font-light tracking-[0.25em] uppercase [text-shadow:0_0_0.6em_var(--color-primary)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
           >
             {name}
           </Link>
