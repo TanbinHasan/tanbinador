@@ -12,6 +12,8 @@ const live = defineLive({
   strict: true,
 });
 
+export const { SanityLive } = live;
+
 export const sanityFetch: StrictDefinedFetchType = async (options) => {
   "use cache";
   return live.sanityFetch({

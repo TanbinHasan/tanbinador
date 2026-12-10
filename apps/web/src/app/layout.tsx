@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+import { DraftModeTools } from "@/features/draft-mode/draft-mode-tools";
 import { assertPublished } from "@/sanity/assert-published";
 import { sanityFetch } from "@/sanity/live";
 import { navigationQuery } from "@/sanity/queries/navigation";
@@ -39,6 +40,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <SiteFooter name={profile.name} />
         <SmokeBackground />
+        <DraftModeTools />
       </body>
     </html>
   );
