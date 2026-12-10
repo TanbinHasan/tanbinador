@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import type { ProfileHeroQueryResult } from "@/sanity/types";
+import type { HomeProfileQueryResult } from "@/sanity/types";
 import { Container } from "@/shared/components/layout/container";
 import { Button } from "@/shared/components/ui/button";
 import type { NavItem } from "@/shared/lib/navigation";
@@ -11,7 +11,9 @@ export function ProfileHero({
   statement,
   links,
 }: Readonly<
-  NonNullable<ProfileHeroQueryResult> & { links: readonly NavItem[] }
+  Pick<NonNullable<HomeProfileQueryResult>, "name" | "role" | "statement"> & {
+    links: readonly NavItem[];
+  }
 >) {
   return (
     <Container className="py-20 sm:py-32">

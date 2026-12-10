@@ -1,14 +1,22 @@
+import Link from "next/link";
+
+import { ContactDetails } from "@/features/contact/details/contact-details";
+import { ExperienceSummary } from "@/features/profile/experience/experience-summary";
 import { ProfileHero } from "@/features/profile/hero/profile-hero";
 import { assertPublished } from "@/sanity/assert-published";
 import { sanityFetch } from "@/sanity/live";
 import { navigationQuery } from "@/sanity/queries/navigation";
-import { profileHeroQuery } from "@/sanity/queries/profile";
+import { homeProfileQuery } from "@/sanity/queries/profile";
+import { Container } from "@/shared/components/layout/container";
+import { EntriesSection, Section } from "@/shared/components/layout/section";
+import { Button } from "@/shared/components/ui/button";
 import { visibleNavItems } from "@/shared/lib/navigation";
+import { routes } from "@/shared/lib/routes";
 
 export default async function HomePage() {
   const [{ data: profile }, { data: sections }] = await Promise.all([
     sanityFetch({
-      query: profileHeroQuery,
+      query: homeProfileQuery,
       perspective: "published",
       stega: false,
     }),
@@ -19,5 +27,29 @@ export default async function HomePage() {
     }),
   ]);
   assertPublished(profile, "profile");
-  return <ProfileHero {...profile} links={visibleNavItems(sections)} />;
+  const { name, role, statement, experience, ...contact } = profile;
+  return (
+    <>
+      <ProfileHero
+        name={name}
+        role={role}
+        statement={statement}
+        links={visibleNavItems(sections)}
+      />
+      <Container className="pb-16">
+        <EntriesSection
+          id="experience"
+          title="Experience"
+          entries={experience}
+          list={ExperienceSummary}
+        />
+        <Section id="contact" title="Contact">
+          <ContactDetails {...contact} />
+          <Button asChild variant="outline" className="mt-6">
+            <Link href={routes.contact}>Send a message</Link>
+          </Button>
+        </Section>
+      </Container>
+    </>
+  );
 }

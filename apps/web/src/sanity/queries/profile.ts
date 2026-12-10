@@ -1,5 +1,8 @@
 import { defineQuery } from "next-sanity";
 
+// Relative: Sanity TypeGen (run from apps/studio) cannot resolve the @/ alias.
+import { contactFields } from "./fragments";
+
 export const profileNameQuery = defineQuery(
   `*[_type == "profile" && _id == "profile"][0]{ name }`,
 );
@@ -18,6 +21,12 @@ export const resumeQuery = defineQuery(
   }`,
 );
 
-export const profileHeroQuery = defineQuery(
-  `*[_type == "profile" && _id == "profile"][0]{ name, role, statement }`,
+export const homeProfileQuery = defineQuery(
+  `*[_type == "profile" && _id == "profile"][0]{
+    name,
+    role,
+    statement,
+    experience[]{ _key, role, organization, start, end },
+    ${contactFields}
+  }`,
 );

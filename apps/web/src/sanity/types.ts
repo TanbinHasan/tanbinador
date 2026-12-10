@@ -517,7 +517,7 @@ export type AllSanitySchemaTypes =
 
 // Source: ../web/src/sanity/queries/contact.ts
 // Variable: contactQuery
-// Query: *[_type == "profile" && _id == "profile"][0]{    email,    location,    socialLinks[]{ _key, label, url }  }
+// Query: *[_type == "profile" && _id == "profile"][0]{   email,  location,  socialLinks[]{ _key, label, url } }
 export type ContactQueryResult = {
   email: string;
   location: string | null;
@@ -614,22 +614,36 @@ export type ResumeQueryResult = {
 } | null;
 
 // Source: ../web/src/sanity/queries/profile.ts
-// Variable: profileHeroQuery
-// Query: *[_type == "profile" && _id == "profile"][0]{ name, role, statement }
-export type ProfileHeroQueryResult = {
+// Variable: homeProfileQuery
+// Query: *[_type == "profile" && _id == "profile"][0]{    name,    role,    statement,    experience[]{ _key, role, organization, start, end },      email,  location,  socialLinks[]{ _key, label, url }  }
+export type HomeProfileQueryResult = {
   name: string;
   role: string;
   statement: string;
+  experience: Array<{
+    _key: string;
+    role: string;
+    organization: string;
+    start: string;
+    end: string | null;
+  }> | null;
+  email: string;
+  location: string | null;
+  socialLinks: Array<{
+    _key: string;
+    label: string;
+    url: string;
+  }> | null;
 } | null;
 
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '*[_type == "profile" && _id == "profile"][0]{\n    email,\n    location,\n    socialLinks[]{ _key, label, url }\n  }': ContactQueryResult;
+    '*[_type == "profile" && _id == "profile"][0]{ \n  email,\n  location,\n  socialLinks[]{ _key, label, url }\n }': ContactQueryResult;
     '{\n  "projects": defined(*[_type == "project"][0]._id),\n  "blog": defined(*[_type == "post"][0]._id),\n  "resume": defined(*[_type == "profile" && _id == "profile" && (\n    defined(resumeFile.asset) ||\n    defined(experience[0]) ||\n    defined(education[0]) ||\n    defined(skillGroups[0]) ||\n    defined(research[0]) ||\n    defined(certifications[0]) ||\n    defined(judgeProfiles[0]) ||\n    defined(practiceRepos[0]) ||\n    defined(achievements[0])\n  )][0]._id)\n}': NavigationQueryResult;
     '*[_type == "profile" && _id == "profile"][0]{ name }': ProfileNameQueryResult;
     '*[_type == "profile" && _id == "profile"][0]{\n    experience[]{ _key, role, organization, location, start, end, highlights },\n    education[]{ _key, institution, degree, start, end, grade },\n    research[]{ _key, title, kind, institution, start, end, summary, proofUrl },\n    skillGroups[]{ _key, label, skills },\n    certifications[]{ _key, title, issuer, date, credentialUrl },\n    judgeProfiles[]{ _key, platform, handle, maxRating, title, url },\n    achievements[]{ _key, title, event, date, proofUrl },\n    practiceRepos[]{ _key, label, url },\n    "resumePdf": resumeFile.asset->{ url, size }\n  }': ResumeQueryResult;
-    '*[_type == "profile" && _id == "profile"][0]{ name, role, statement }': ProfileHeroQueryResult;
+    '*[_type == "profile" && _id == "profile"][0]{\n    name,\n    role,\n    statement,\n    experience[]{ _key, role, organization, start, end },\n    \n  email,\n  location,\n  socialLinks[]{ _key, label, url }\n\n  }': HomeProfileQueryResult;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too
