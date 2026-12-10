@@ -3,7 +3,11 @@ import "./globals.css";
 import { Geist, Geist_Mono } from "next/font/google";
 import { cn } from "cn";
 
+import { SiteFooter } from "@/shared/components/layout/site-footer";
+import { SiteHeader } from "@/shared/components/layout/header/site-header";
 import { SmokeBackground } from "@/shared/components/background/smoke-background";
+
+const SITE_NAME = "Tanbin Hasan Ador";
 
 const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
 const geistMono = Geist_Mono({
@@ -23,9 +27,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={cn("dark antialiased", geistSans.variable, geistMono.variable)}
     >
-      <body>
+      <body className="flex min-h-svh flex-col">
+        <SiteHeader name={SITE_NAME} />
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+        <SiteFooter name={SITE_NAME} />
         <SmokeBackground />
-        {children}
       </body>
     </html>
   );
