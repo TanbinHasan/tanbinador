@@ -4,12 +4,16 @@ import { CaseStudy } from "@/features/projects/detail/case-study";
 import { ProjectFacts } from "@/features/projects/detail/project-facts";
 import { ProjectMedia } from "@/features/projects/detail/project-media";
 import { projectKindLabel } from "@/features/projects/project-kinds";
+import { sharingImage } from "@/sanity/image";
 import { type PreviewOptions, sanityFetch } from "@/sanity/live";
 import { projectQuery } from "@/sanity/queries/projects";
 import { CoverImage } from "@/shared/components/content/cover-image";
 import { PostLinkList } from "@/shared/components/content/post-link-list";
 import { EntriesSection, Section } from "@/shared/components/layout/section";
 import { RichText } from "@/shared/components/rich-text/rich-text";
+import { JsonLd } from "@/shared/components/seo/json-ld";
+import { creativeWorkJsonLd } from "@/shared/lib/json-ld";
+import { routes } from "@/shared/lib/routes";
 
 const DEEP_DIVE_ID = "deep-dive";
 
@@ -41,10 +45,21 @@ export async function ProjectDetail({
     media,
     body,
     notes,
+    seo,
+    author,
     ...facts
   } = project;
   return (
     <>
+      <JsonLd
+        data={creativeWorkJsonLd({
+          path: routes.project(slug),
+          title,
+          description: summary,
+          image: sharingImage(seo?.image, coverImage)?.url,
+          author,
+        })}
+      />
       <header className="mt-8">
         <p className="text-xs tracking-wider text-primary uppercase">
           {projectKindLabel(kind)}

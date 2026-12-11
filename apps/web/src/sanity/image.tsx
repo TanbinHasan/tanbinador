@@ -41,9 +41,13 @@ export function SanityImage({
 }
 
 export function sharingImage(
-  image: SanityImageValue | null | undefined,
+  ...candidates: readonly (SanityImageValue | null | undefined)[]
 ): SharingImage | null {
-  if (!image || !isImageWithAsset(image)) {
+  const image = candidates.find(
+    (candidate): candidate is SanityImageValue =>
+      !!candidate && isImageWithAsset(candidate),
+  );
+  if (!image) {
     return null;
   }
   const { width, height } = SHARING_IMAGE_SIZE;

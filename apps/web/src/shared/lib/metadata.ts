@@ -53,7 +53,7 @@ export function buildMetadata({
 }: PageMetadata): Metadata {
   const pageTitle = seo?.title ?? title;
   const pageDescription = seo?.description ?? description;
-  const pageImage = sharingImage(seo?.image) ?? sharingImage(image);
+  const pageImage = sharingImage(seo?.image, image);
   // A present key, even undefined, replaces the inherited value (title, description, the default sharing image).
   return {
     ...(pageTitle === undefined ? {} : { title: pageTitle }),
