@@ -8,6 +8,7 @@ export const routes = {
   resume: "/resume",
   contact: "/contact",
   sitemap: "/sitemap.xml",
+  feed: "/feed.xml",
   api: "/api/",
   disableDraftMode: "/api/draft-mode/disable",
 } as const;

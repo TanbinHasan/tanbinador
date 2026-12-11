@@ -3,16 +3,18 @@ import type { Metadata } from "next";
 import { type SanityImageValue, sharingImage } from "@/sanity/image";
 import type { SiteMetadataQueryResult } from "@/sanity/types";
 import { env } from "@/shared/lib/env";
+import { routes } from "@/shared/lib/routes";
 
 type SeoFields = NonNullable<SiteMetadataQueryResult["seo"]>;
 
 type Profile = Readonly<{ name: string; role: string }>;
 
-type SiteMetadata = Profile &
-  Readonly<{
-    statement: string;
-    seo: SeoFields | null;
-  }>;
+type SiteDescription = Readonly<{
+  statement: string;
+  seo: SeoFields | null;
+}>;
+
+type SiteMetadata = Profile & SiteDescription;
 
 type PageMetadata = Readonly<{
   path: string;
@@ -28,6 +30,17 @@ export function profileTitle({ name, role }: Profile): string {
   return `${name}${TITLE_SEPARATOR}${role}`;
 }
 
+export function titleWithName({
+  title,
+  name,
+}: Readonly<{ title: string; name: string }>): string {
+  return `${title}${TITLE_SEPARATOR}${name}`;
+}
+
+export function siteDescription({ statement, seo }: SiteDescription): string {
+  return seo?.description ?? statement;
+}
+
 export function buildSiteMetadata({
   name,
   role,
@@ -38,9 +51,9 @@ export function buildSiteMetadata({
     metadataBase: new URL(env.NEXT_PUBLIC_SITE_URL),
     title: {
       default: seo?.title ?? profileTitle({ name, role }),
-      template: `%s${TITLE_SEPARATOR}${name}`,
+      template: titleWithName({ title: "%s", name }),
     },
-    description: seo?.description ?? statement,
+    description: siteDescription({ statement, seo }),
   };
 }
 
@@ -59,6 +72,9 @@ export function buildMetadata({
     ...(pageTitle === undefined ? {} : { title: pageTitle }),
     ...(pageDescription === undefined ? {} : { description: pageDescription }),
     ...(pageImage === null ? {} : { openGraph: { images: [pageImage] } }),
-    alternates: { canonical: path },
+    alternates: {
+      canonical: path,
+      types: { "application/rss+xml": routes.feed },
+    },
   };
 }
