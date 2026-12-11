@@ -12,10 +12,13 @@ import { homeProfileQuery } from "@/sanity/queries/profile";
 import { Container } from "@/shared/components/layout/container";
 import { EntriesSection, Section } from "@/shared/components/layout/section";
 import { Button } from "@/shared/components/ui/button";
+import { buildMetadata } from "@/shared/lib/metadata";
 import { visibleNavItems } from "@/shared/lib/navigation";
 import { routes } from "@/shared/lib/routes";
 
 const LATEST_POSTS_LIMIT = 3;
+
+export const metadata = buildMetadata({ path: routes.home });
 
 export default async function HomePage() {
   const preview = await previewOptions();

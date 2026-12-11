@@ -39,3 +39,7 @@ export async function previewOptions(): Promise<PreviewOptions> {
   const { isEnabled } = await draftMode();
   return isEnabled ? DRAFTS : PUBLISHED;
 }
+
+export async function metadataOptions(): Promise<PreviewOptions> {
+  return { ...(await previewOptions()), stega: false };
+}

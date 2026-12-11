@@ -13,6 +13,10 @@ import { resumeQuery } from "@/sanity/queries/profile";
 import { Container } from "@/shared/components/layout/container";
 import { EntriesSection } from "@/shared/components/layout/section";
 import { hasEntries } from "@/shared/lib/entries";
+import { buildMetadata } from "@/shared/lib/metadata";
+import { routes } from "@/shared/lib/routes";
+
+export const metadata = buildMetadata({ title: "Resume", path: routes.resume });
 
 export default async function ResumePage() {
   const { data: resume } = await sanityFetch({

@@ -7,6 +7,7 @@ import {
   postListFields,
   postsNewestFirst,
   richTextFields,
+  seoFields,
 } from "./fragments";
 
 export const postsQuery = defineQuery(
@@ -38,8 +39,10 @@ export const postSlugsQuery = defineQuery(
 export const postQuery = defineQuery(
   `*[_type == "post" && slug.current == $slug][0]{
     title,
+    excerpt,
     publishedAt,
     coverImage{ ${imageFields} },
-    body[]{ ${richTextFields} }
+    body[]{ ${richTextFields} },
+    seo{ ${seoFields} }
   }`,
 );

@@ -6,6 +6,13 @@ import { previewOptions, sanityFetch } from "@/sanity/live";
 import { contactQuery } from "@/sanity/queries/contact";
 import { Container } from "@/shared/components/layout/container";
 import { Section } from "@/shared/components/layout/section";
+import { buildMetadata } from "@/shared/lib/metadata";
+import { routes } from "@/shared/lib/routes";
+
+export const metadata = buildMetadata({
+  title: "Contact",
+  path: routes.contact,
+});
 
 export default async function ContactPage() {
   const { data: contact } = await sanityFetch({

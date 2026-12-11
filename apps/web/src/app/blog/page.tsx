@@ -9,6 +9,10 @@ import { PostsPagination } from "@/features/blog/list/posts-pagination";
 import { previewOptions, sanityFetch } from "@/sanity/live";
 import { postsQuery } from "@/sanity/queries/posts";
 import { Container } from "@/shared/components/layout/container";
+import { buildMetadata } from "@/shared/lib/metadata";
+import { routes } from "@/shared/lib/routes";
+
+export const metadata = buildMetadata({ title: "Blog", path: routes.blog });
 
 export default async function BlogPage() {
   const { data } = await sanityFetch({
