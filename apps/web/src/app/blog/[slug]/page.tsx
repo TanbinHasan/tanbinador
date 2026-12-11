@@ -37,6 +37,7 @@ export async function generateMetadata({
   return buildMetadata({
     title: post.title,
     description: post.excerpt,
+    image: post.coverImage,
     seo: post.seo,
     path: routes.post(slug),
   });

@@ -243,6 +243,9 @@ importers:
       '@sanity/client':
         specifier: ^8.18.0
         version: 8.18.0
+      '@sanity/image-url':
+        specifier: ^2.2.0
+        version: 2.2.0
       botid:
         specifier: ^1.5.15
         version: 1.5.15(next@16.5.1(@babel/core@7.29.17(supports-color@8.1.1))(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)

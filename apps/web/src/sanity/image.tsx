@@ -1,3 +1,4 @@
+import { createImageUrlBuilder } from "@sanity/image-url";
 import {
   Image,
   type ImageProps,
@@ -5,7 +6,20 @@ import {
   type SanityImageObject,
 } from "next-sanity/image";
 
+import { client } from "@/sanity/client";
+
 export type SanityImageValue = SanityImageObject & Readonly<{ alt: string }>;
+
+type SharingImage = Readonly<{
+  url: string;
+  width: number;
+  height: number;
+  alt: string;
+}>;
+
+export const SHARING_IMAGE_SIZE = { width: 1200, height: 630 } as const;
+
+const imageUrls = createImageUrlBuilder(client);
 
 export function SanityImage({
   image,
@@ -24,4 +38,25 @@ export function SanityImage({
       placeholder={image.asset.metadata?.lqip ? "blur" : "empty"}
     />
   );
+}
+
+export function sharingImage(
+  image: SanityImageValue | null | undefined,
+): SharingImage | null {
+  if (!image || !isImageWithAsset(image)) {
+    return null;
+  }
+  const { width, height } = SHARING_IMAGE_SIZE;
+  return {
+    url: imageUrls
+      .image(image)
+      .width(width)
+      .height(height)
+      .fit("crop")
+      .format("jpg")
+      .url(),
+    width,
+    height,
+    alt: image.alt,
+  };
 }

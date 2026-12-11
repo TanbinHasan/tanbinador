@@ -33,5 +33,6 @@ export const postsNewestFirst = /* groq */ `order(publishedAt desc, _id desc)`;
 
 export const seoFields = /* groq */ `
   title,
-  description
+  description,
+  image{ ${imageFields} }
 `;
