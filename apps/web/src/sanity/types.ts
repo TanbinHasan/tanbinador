@@ -986,6 +986,20 @@ export type SiteMetadataQueryResult = {
   } | null;
 };
 
+// Source: ../web/src/sanity/queries/sitemap.ts
+// Variable: sitemapQuery
+// Query: {  "projects": *[_type == "project" && defined(slug.current)] | order(orderRank){    "slug": slug.current,    _updatedAt  },  "posts": *[_type == "post" && defined(slug.current)] | order(publishedAt desc, _id desc){    "slug": slug.current,    _updatedAt  }}
+export type SitemapQueryResult = {
+  projects: Array<{
+    slug: string;
+    _updatedAt: string;
+  }>;
+  posts: Array<{
+    slug: string;
+    _updatedAt: string;
+  }>;
+};
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
@@ -1004,6 +1018,7 @@ declare global {
     '*[_type == "project" && defined(slug.current)].slug.current': ProjectSlugsQueryResult;
     '*[_type == "project" && slug.current == $slug][0]{\n    title,\n    kind,\n    summary,\n    coverImage{ \n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip } }\n },\n    role,\n    collaborators,\n    start,\n    end,\n    stack,\n    links[]{ _key, label, url },\n    responsibilities,\n    problem,\n    decision,\n    tradeoff,\n    outcome,\n    media[]{\n      _key,\n      _type,\n      _type == "imageWithAlt" => { \n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip } }\n },\n      _type == "video" => { url, title, transcript }\n    },\n    body[]{ \n  ...,\n  _type == "imageWithAlt" => { \n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip } }\n }\n },\n    "notes": *[_type == "post" && references(^._id) && defined(slug.current)] | order(publishedAt desc, _id desc){\n      \n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt\n\n    },\n    seo{ \n  title,\n  description,\n  image{ \n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip } }\n }\n },\n    \n  "author": *[_type == "profile" && _id == "profile"][0].name\n\n  }': ProjectQueryResult;
     '{\n  "profile": *[_type == "profile" && _id == "profile"][0]{ name, role, statement },\n  "seo": *[_type == "siteSettings" && _id == "siteSettings"][0].seo{ \n  title,\n  description,\n  image{ \n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip } }\n }\n }\n}': SiteMetadataQueryResult;
+    '{\n  "projects": *[_type == "project" && defined(slug.current)] | order(orderRank){\n    "slug": slug.current,\n    _updatedAt\n  },\n  "posts": *[_type == "post" && defined(slug.current)] | order(publishedAt desc, _id desc){\n    "slug": slug.current,\n    _updatedAt\n  }\n}': SitemapQueryResult;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

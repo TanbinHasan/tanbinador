@@ -7,5 +7,7 @@ export const routes = {
   olderPosts: (slug: string) => `/blog/before/${slug}`,
   resume: "/resume",
   contact: "/contact",
+  sitemap: "/sitemap.xml",
+  api: "/api/",
   disableDraftMode: "/api/draft-mode/disable",
 } as const;
