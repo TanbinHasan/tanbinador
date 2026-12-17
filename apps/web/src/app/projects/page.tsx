@@ -4,6 +4,13 @@ import { ProjectList } from "@/features/projects/list/project-list";
 import { previewOptions, sanityFetch } from "@/sanity/live";
 import { projectsQuery } from "@/sanity/queries/projects";
 import { Container } from "@/shared/components/layout/container";
+import { buildMetadata } from "@/shared/lib/metadata";
+import { routes } from "@/shared/lib/routes";
+
+export const metadata = buildMetadata({
+  title: "Projects",
+  path: routes.projects,
+});
 
 export default async function ProjectsPage() {
   const { data: projects } = await sanityFetch({

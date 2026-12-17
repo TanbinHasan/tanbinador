@@ -1,12 +1,15 @@
 import { ArrowLeft } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { ProjectDetail } from "@/features/projects/detail/project-detail";
 import { ProjectDetailSkeleton } from "@/features/projects/detail/project-detail-skeleton";
-import { previewOptions, sanityFetch } from "@/sanity/live";
-import { projectSlugsQuery } from "@/sanity/queries/projects";
+import { metadataOptions, previewOptions, sanityFetch } from "@/sanity/live";
+import { projectQuery, projectSlugsQuery } from "@/sanity/queries/projects";
 import { Container } from "@/shared/components/layout/container";
+import { buildMetadata } from "@/shared/lib/metadata";
 import { routes } from "@/shared/lib/routes";
 import { slugParams } from "@/shared/lib/static-params";
 
@@ -17,6 +20,27 @@ export async function generateStaticParams() {
     stega: false,
   });
   return slugParams(slugs);
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/projects/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const { data: project } = await sanityFetch({
+    query: projectQuery,
+    params: { slug },
+    ...(await metadataOptions()),
+  });
+  if (!project) {
+    notFound();
+  }
+  return buildMetadata({
+    title: project.title,
+    description: project.summary,
+    image: project.coverImage,
+    seo: project.seo,
+    path: routes.project(slug),
+  });
 }
 
 export default async function ProjectPage({

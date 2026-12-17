@@ -11,7 +11,8 @@ import { serverEnv } from "@/shared/lib/env.server";
 export const SANITY_CONTENT_TAG = "sanity-content";
 
 const live = defineLive({
-  client,
+  // Keeps builds from reusing old raw fetches; next-sanity offers no per-call option.
+  client: client.withConfig({ fetch: { cache: "no-store" } }),
   serverToken: serverEnv.SANITY_API_READ_TOKEN,
   browserToken: false,
   strict: true,
@@ -38,4 +39,8 @@ const DRAFTS: PreviewOptions = { perspective: "drafts", stega: true };
 export async function previewOptions(): Promise<PreviewOptions> {
   const { isEnabled } = await draftMode();
   return isEnabled ? DRAFTS : PUBLISHED;
+}
+
+export async function metadataOptions(): Promise<PreviewOptions> {
+  return { ...(await previewOptions()), stega: false };
 }

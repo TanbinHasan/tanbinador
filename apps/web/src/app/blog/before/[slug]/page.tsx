@@ -1,11 +1,18 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { OlderPosts } from "@/features/blog/list/older-posts";
-import { pageCursors } from "@/features/blog/list/pagination";
+import {
+  pageCursors,
+  POSTS_FETCH_LIMIT,
+} from "@/features/blog/list/pagination";
 import { PostListSkeleton } from "@/features/blog/list/post-list-skeleton";
-import { previewOptions, sanityFetch } from "@/sanity/live";
-import { postSlugsQuery } from "@/sanity/queries/posts";
+import { metadataOptions, previewOptions, sanityFetch } from "@/sanity/live";
+import { olderPostsQuery, postSlugsQuery } from "@/sanity/queries/posts";
 import { Container } from "@/shared/components/layout/container";
+import { buildMetadata } from "@/shared/lib/metadata";
+import { routes } from "@/shared/lib/routes";
 import { slugParams } from "@/shared/lib/static-params";
 
 export async function generateStaticParams() {
@@ -15,6 +22,21 @@ export async function generateStaticParams() {
     stega: false,
   });
   return slugParams(pageCursors(slugs));
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/blog/before/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const { data } = await sanityFetch({
+    query: olderPostsQuery,
+    params: { before: slug, limit: POSTS_FETCH_LIMIT },
+    ...(await metadataOptions()),
+  });
+  if (!data?.posts.length) {
+    notFound();
+  }
+  return buildMetadata({ title: "Older posts", path: routes.olderPosts(slug) });
 }
 
 export default async function OlderPostsPage({

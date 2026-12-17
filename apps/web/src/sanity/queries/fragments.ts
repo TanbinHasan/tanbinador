@@ -30,3 +30,13 @@ export const postListFields = /* groq */ `
 `;
 
 export const postsNewestFirst = /* groq */ `order(publishedAt desc, _id desc)`;
+
+export const authorField = /* groq */ `
+  "author": *[_type == "profile" && _id == "profile"][0].name
+`;
+
+export const seoFields = /* groq */ `
+  title,
+  description,
+  image{ ${imageFields} }
+`;

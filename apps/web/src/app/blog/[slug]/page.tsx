@@ -1,12 +1,15 @@
 import { ArrowLeft } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { PostDetail } from "@/features/blog/article/post-detail";
 import { PostDetailSkeleton } from "@/features/blog/article/post-detail-skeleton";
-import { previewOptions, sanityFetch } from "@/sanity/live";
-import { postSlugsQuery } from "@/sanity/queries/posts";
+import { metadataOptions, previewOptions, sanityFetch } from "@/sanity/live";
+import { postQuery, postSlugsQuery } from "@/sanity/queries/posts";
 import { Container } from "@/shared/components/layout/container";
+import { buildMetadata } from "@/shared/lib/metadata";
 import { routes } from "@/shared/lib/routes";
 import { slugParams } from "@/shared/lib/static-params";
 
@@ -17,6 +20,27 @@ export async function generateStaticParams() {
     stega: false,
   });
   return slugParams(slugs);
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/blog/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const { data: post } = await sanityFetch({
+    query: postQuery,
+    params: { slug },
+    ...(await metadataOptions()),
+  });
+  if (!post) {
+    notFound();
+  }
+  return buildMetadata({
+    title: post.title,
+    description: post.excerpt,
+    image: post.coverImage,
+    seo: post.seo,
+    path: routes.post(slug),
+  });
 }
 
 export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
