@@ -14,6 +14,8 @@ type SiteDescription = Readonly<{
   seo: SeoFields | null;
 }>;
 
+type SiteTitle = Profile & Pick<SiteDescription, "seo">;
+
 type SiteMetadata = Profile & SiteDescription;
 
 type PageMetadata = Readonly<{
@@ -37,6 +39,10 @@ export function titleWithName({
   return `${title}${TITLE_SEPARATOR}${name}`;
 }
 
+export function siteTitle({ name, role, seo }: SiteTitle): string {
+  return seo?.title ?? profileTitle({ name, role });
+}
+
 export function siteDescription({ statement, seo }: SiteDescription): string {
   return seo?.description ?? statement;
 }
@@ -50,7 +56,7 @@ export function buildSiteMetadata({
   return {
     metadataBase: new URL(env.NEXT_PUBLIC_SITE_URL),
     title: {
-      default: seo?.title ?? profileTitle({ name, role }),
+      default: siteTitle({ name, role, seo }),
       template: titleWithName({ title: "%s", name }),
     },
     description: siteDescription({ statement, seo }),

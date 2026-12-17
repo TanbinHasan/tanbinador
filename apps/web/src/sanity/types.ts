@@ -528,6 +528,22 @@ export type ContactQueryResult = {
   }> | null;
 } | null;
 
+// Source: ../web/src/sanity/queries/llms-txt.ts
+// Variable: llmsTxtQuery
+// Query: {  "projects": *[_type == "project" && defined(slug.current)] | order(orderRank){    title,    "slug": slug.current,    summary  },  "posts": *[_type == "post" && defined(slug.current)] | order(publishedAt desc, _id desc){    title,    "slug": slug.current,    excerpt  }}
+export type LlmsTxtQueryResult = {
+  projects: Array<{
+    title: string;
+    slug: string;
+    summary: string;
+  }>;
+  posts: Array<{
+    title: string;
+    slug: string;
+    excerpt: string;
+  }>;
+};
+
 // Source: ../web/src/sanity/queries/navigation.ts
 // Variable: navigationQuery
 // Query: {  "projects": defined(*[_type == "project"][0]._id),  "blog": defined(*[_type == "post"][0]._id),  "resume": defined(*[_type == "profile" && _id == "profile" && (    defined(resumeFile.asset) ||    defined(experience[0]) ||    defined(education[0]) ||    defined(skillGroups[0]) ||    defined(research[0]) ||    defined(certifications[0]) ||    defined(judgeProfiles[0]) ||    defined(practiceRepos[0]) ||    defined(achievements[0])  )][0]._id)}
@@ -1004,6 +1020,7 @@ export type SitemapQueryResult = {
 declare global {
   interface SanityQueries {
     '*[_type == "profile" && _id == "profile"][0]{ \n  email,\n  location,\n  socialLinks[]{ _key, label, url }\n }': ContactQueryResult;
+    '{\n  "projects": *[_type == "project" && defined(slug.current)] | order(orderRank){\n    title,\n    "slug": slug.current,\n    summary\n  },\n  "posts": *[_type == "post" && defined(slug.current)] | order(publishedAt desc, _id desc){\n    title,\n    "slug": slug.current,\n    excerpt\n  }\n}': LlmsTxtQueryResult;
     '{\n  "projects": defined(*[_type == "project"][0]._id),\n  "blog": defined(*[_type == "post"][0]._id),\n  "resume": defined(*[_type == "profile" && _id == "profile" && (\n    defined(resumeFile.asset) ||\n    defined(experience[0]) ||\n    defined(education[0]) ||\n    defined(skillGroups[0]) ||\n    defined(research[0]) ||\n    defined(certifications[0]) ||\n    defined(judgeProfiles[0]) ||\n    defined(practiceRepos[0]) ||\n    defined(achievements[0])\n  )][0]._id)\n}': NavigationQueryResult;
     '*[_type == "post" && defined(slug.current)] | order(publishedAt desc, _id desc)[0...$limit]{\n    \n  \n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt\n,\n  excerpt,\n  coverImage{ \n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip } }\n }\n\n  }': PostsQueryResult;
     '*[_type == "post" && slug.current == $before][0]{\n    "posts": *[_type == "post" && defined(slug.current) && (\n      publishedAt < ^.publishedAt || (publishedAt == ^.publishedAt && _id < ^._id)\n    )] | order(publishedAt desc, _id desc)[0...$limit]{\n      \n  \n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt\n,\n  excerpt,\n  coverImage{ \n  alt,\n  crop,\n  hotspot,\n  "asset": asset->{ _id, url, metadata { lqip } }\n }\n\n    }\n  }': OlderPostsQueryResult;
