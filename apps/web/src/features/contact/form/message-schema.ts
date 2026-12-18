@@ -1,10 +1,6 @@
 import { z } from "zod";
 
-export const MESSAGE_LIMITS = {
-  nameMax: 100,
-  messageMin: 10,
-  messageMax: 5000,
-} as const;
+import { MESSAGE_LIMITS } from "@/features/contact/form/message-limits";
 
 export const messageSchema = z.object({
   name: z
