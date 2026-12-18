@@ -53,7 +53,7 @@ Follow established best practices. On conflict, the generic `AGENTS.md` wins.
 - **Theme:** dark only: `<html class="dark">` is fixed, one dark token set, no light theme or toggle.
 - **Caching:** Cache Components defaults only; no opt-out route segment config (`instant = false`, `dynamic`, `revalidate`). Read URL data inside `<Suspense>`.
 - **External links:** every link to another site opens in a new tab, only through `NewTabLink` / `ExternalLink` in `apps/web/src/shared/components/content/external-link.tsx`. Internal links, `mailto:` and downloads stay in the same tab.
-- **Datasets:** `production` holds real content; `development` holds a copy of it and shows a "Development data" banner. Tests create and delete their own documents and never edit copied content.
+- **Dataset:** one private `production` dataset, used locally and on every deployment. Tests create temporary drafts and delete them in the same run; they never edit owner content.
 - **Location-independent:** paths relative to the repo root; never the folder name or an absolute home path in any file.
 - **Commits:** one verified sub-step per commit on `feat/*`; push only when asked.
 
@@ -68,5 +68,5 @@ Follow established best practices. On conflict, the generic `AGENTS.md` wins.
 
 ## Guardrails
 
-- **Ask first:** any change on Sanity (tokens, CORS, datasets, deploy), Vercel, DNS or Resend; any write to `production`; importing content into either dataset.
-- **Never:** print, log or commit a token; put fictional data in `production`; build plan §2 "Later" items without an approved plan change; remove the TypeScript 6 alias early.
+- **Ask first:** any change on Sanity (tokens, CORS, datasets, deploy), Vercel, DNS or Resend; any write to `production`; importing content.
+- **Never:** print, log or commit a token; publish fictional data or leave test documents behind; build plan §2 "Later" items without an approved plan change; remove the TypeScript 6 alias early.

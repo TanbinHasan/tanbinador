@@ -14,7 +14,7 @@ Agents and contributors: start with [`AGENTS.md`](AGENTS.md).
 1. **Node:** the latest LTS, read from `.nvmrc`. With [fnm](https://github.com/Schniz/fnm): `brew install fnm`, add `eval "$(fnm env --use-on-cd --shell zsh)"` to `~/.zshrc`, then run `fnm install` in the repo.
 2. **pnpm:** `brew install pnpm`. It switches to the version pinned in `package.json` by itself.
 3. **Dependencies:** `pnpm install`.
-4. **Environment:** copy `apps/web/.env.example` and `apps/studio/.env.example` to `.env.local` in the same folder and fill them in. Each key is explained in its file. Locally, both apps use the `development` dataset.
+4. **Environment:** copy `apps/web/.env.example` and `apps/studio/.env.example` to `.env.local` in the same folder and fill them in. Each key is explained in its file. Both apps read the one `production` dataset.
    - `SANITY_API_READ_TOKEN`: a Viewer token. Create it with `pnpm --filter @tanbinador/studio exec sanity tokens add web-local --role viewer`; it is shown once.
    - `SANITY_REVALIDATE_SECRET`: any random string of at least 32 characters, e.g. `openssl rand -hex 32`.
    - The Resend keys can stay empty locally. The contact form then reports a failure and sends nothing.
@@ -38,7 +38,7 @@ Agents and contributors: start with [`AGENTS.md`](AGENTS.md).
 - **Project order:** drag projects in the Studio list.
 - **Slugs** become permanent after the first publish, because they are the page URLs.
 - **Videos:** a direct `.mp4`/`.webm` link plays on the page; any other host (YouTube, Vimeo, ...) shows a "Watch on ..." link. Every video needs a title and transcript.
-- **Datasets:** `production` holds the real content. `development` is a copy for local work and previews.
+- **Dataset:** one `production` dataset holds the real content, for local work and every deployment.
 
 After changing a Studio schema or a site query, run `pnpm typegen` and commit the updated types.
 
