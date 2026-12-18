@@ -2,10 +2,8 @@
 
 import { useActionState } from "react";
 
-import {
-  MESSAGE_LIMITS,
-  type SendMessageState,
-} from "@/features/contact/form/message-schema";
+import { MESSAGE_LIMITS } from "@/features/contact/form/message-limits";
+import type { SendMessageState } from "@/features/contact/form/message-schema";
 import { sendMessage } from "@/features/contact/form/send-message";
 import { Button } from "@/shared/components/ui/button";
 import {
