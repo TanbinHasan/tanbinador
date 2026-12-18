@@ -12,10 +12,6 @@ export const projectId = required(
   "SANITY_STUDIO_PROJECT_ID",
   process.env.SANITY_STUDIO_PROJECT_ID,
 );
-export const dataset = required(
-  "SANITY_STUDIO_DATASET",
-  process.env.SANITY_STUDIO_DATASET,
-);
 export const previewOrigin = required(
   "SANITY_STUDIO_PREVIEW_ORIGIN",
   process.env.SANITY_STUDIO_PREVIEW_ORIGIN,
