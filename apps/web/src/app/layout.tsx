@@ -1,3 +1,5 @@
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
 import "./globals.css";
 
@@ -48,6 +50,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <SiteFooter name={profile.name} />
         <SmokeBackground />
         <DraftModeTools />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

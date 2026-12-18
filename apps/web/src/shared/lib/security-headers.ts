@@ -8,6 +8,8 @@ type SecurityHeadersOptions = Readonly<{ isDevelopment: boolean }>;
 const SELF = "'self'";
 const UNSAFE_INLINE = "'unsafe-inline'";
 const SANITY_CDN = "https://cdn.sanity.io";
+// Vercel Analytics and Speed Insights load debug scripts from here in development; deployed, they are same-origin.
+const VERCEL_DEBUG_SCRIPTS = "https://va.vercel-scripts.com";
 const HSTS_MAX_AGE_SECONDS = 63_072_000;
 
 function contentSecurityPolicy({
@@ -18,7 +20,7 @@ function contentSecurityPolicy({
     "script-src": [
       SELF,
       UNSAFE_INLINE,
-      ...(isDevelopment ? ["'unsafe-eval'"] : []),
+      ...(isDevelopment ? ["'unsafe-eval'", VERCEL_DEBUG_SCRIPTS] : []),
     ],
     "style-src": [SELF, UNSAFE_INLINE],
     "img-src": [SELF, "data:", SANITY_CDN],
